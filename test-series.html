@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <meta name="description" content="Explore LEARNOVA.AI exam-wise test series and practice assessments.">
+  <title>Test Series | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .test-page{max-width:1150px;margin:auto;padding:28px 18px 110px}
+    .test-hero{padding:30px;border-radius:22px;background:linear-gradient(125deg,#28104d,#5423a0 60%,#25134d);color:white;margin-bottom:25px}
+    .test-hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+    .test-hero p{max-width:680px;color:#e5dafa;line-height:1.65;margin:0}
+    .test-tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+    .test-tools input,.test-tools select{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line, #7774);border-radius:12px;background:var(--card-bg,transparent);color:inherit}
+    .test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .test-card{padding:20px;border:1px solid var(--line, #7774);border-radius:18px;background:var(--card-bg,rgba(120,90,170,.08));display:flex;flex-direction:column;gap:12px}
+    .test-card h2{font-size:19px;margin:0}
+    .test-card p{margin:0;line-height:1.55;opacity:.8}
+    .test-tags{display:flex;gap:7px;flex-wrap:wrap}
+    .test-tag{font-size:12px;padding:6px 9px;border-radius:30px;background:rgba(139,92,246,.15);color:inherit}
+    .test-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:5px}
+    .test-meta div{padding:10px;border-radius:11px;background:rgba(139,92,246,.09)}
+    .test-meta strong{display:block;font-size:17px}
+    .test-meta small{opacity:.7}
+    .test-btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:12px 16px;border-radius:12px;background:#8b5cf6;color:white;font-weight:700;margin-top:auto}
+    .test-btn:hover{background:#7543dc}
+    .test-note{font-size:13px;opacity:.75;line-height:1.6;margin-top:20px}
+    .empty-state{padding:25px;text-align:center;opacity:.75;display:none}
+    @media(max-width:650px){.test-grid{grid-template-columns:1fr}.test-hero{padding:23px}.test-page{padding-left:14px;padding-right:14px}.test-meta{gap:5px}.test-meta div{padding:8px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="test-series.html" aria-current="page">Test Series</a>
+    </nav>
+    <a class="header-cta" href="login.html">Login</a>
+  </header>
+
+  <main class="test-page">
+    <section class="test-hero">
+      <h1>Test Series</h1>
+      <p>Build exam confidence with structured practice tests. Choose an examination, attempt a test and review your performance.</p>
+    </section>
+
+    <h2>Explore test series</h2>
+    <p>Choose a test series to begin your preparation.</p>
+
+    <div class="test-tools">
+      <input id="testSearch" type="search" placeholder="Search examination or test series..." aria-label="Search test series">
+      <select id="examFilter" aria-label="Filter by examination">
+        <option value="all">All examinations</option>
+        <option value="JEE Main">JEE Main</option>
+        <option value="JEE Advanced">JEE Advanced</option>
+        <option value="NEET UG">NEET UG</option>
+        <option value="MHT CET">MHT CET</option>
+        <option value="Other">Other examinations</option>
+      </select>
+    </div>
+
+    <section class="test-grid" id="testGrid">
+      <article class="test-card" data-exam="JEE Main">
+        <div class="test-tags"><span class="test-tag">Engineering</span><span class="test-tag">Demo series</span></div>
+        <h2>JEE Main Practice Series</h2>
+        <p>Practice Physics, Chemistry and Mathematics through structured chapter and mixed-question tests.</p>
+        <div class="test-meta">
+          <div><strong>30</strong><small>Questions</small></div>
+          <div><strong>60 min</strong><small>Duration</small></div>
+          <div><strong>3</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="test-instructions.html?test=jee-main-demo">View test details</a>
+      </article>
+
+      <article class="test-card" data-exam="JEE Advanced">
+        <div class="test-tags"><span class="test-tag">Engineering</span><span class="test-tag">Demo series</span></div>
+        <h2>JEE Advanced Practice Series</h2>
+        <p>Develop conceptual understanding with mixed-topic practice for Physics, Chemistry and Mathematics.</p>
+        <div class="test-meta">
+          <div><strong>20</strong><small>Questions</small></div>
+          <div><strong>60 min</strong><small>Duration</small></div>
+          <div><strong>3</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="test-instructions.html?test=jee-advanced-demo">View test details</a>
+      </article>
+
+      <article class="test-card" data-exam="NEET UG">
+        <div class="test-tags"><span class="test-tag">Medical</span><span class="test-tag">Demo series</span></div>
+        <h2>NEET UG Practice Series</h2>
+        <p>Revise Biology, Physics and Chemistry with practice questions and performance review.</p>
+        <div class="test-meta">
+          <div><strong>30</strong><small>Questions</small></div>
+          <div><strong>60 min</strong><small>Duration</small></div>
+          <div><strong>3</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="test-instructions.html?test=neet-ug-demo">View test details</a>
+      </article>
+
+      <article class="test-card" data-exam="MHT CET">
+        <div class="test-tags"><span class="test-tag">Maharashtra</span><span class="test-tag">Demo series</span></div>
+        <h2>MHT CET Practice Series</h2>
+        <p>Prepare with PCM or PCB practice. Exam-specific question patterns can be configured during content integration.</p>
+        <div class="test-meta">
+          <div><strong>30</strong><small>Questions</small></div>
+          <div><strong>60 min</strong><small>Duration</small></div>
+          <div><strong>3</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="test-instructions.html?test=mht-cet-demo">View test details</a>
+      </article>
+
+      <article class="test-card" data-exam="Other">
+        <div class="test-tags"><span class="test-tag">School</span><span class="test-tag">Coming soon</span></div>
+        <h2>Board Examination Practice</h2>
+        <p>Practice resources for Maharashtra State Board, CBSE and ICSE will be added as content is prepared.</p>
+        <div class="test-meta">
+          <div><strong>—</strong><small>Questions</small></div>
+          <div><strong>—</strong><small>Duration</small></div>
+          <div><strong>—</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="examinations.html">Explore examinations</a>
+      </article>
+
+      <article class="test-card" data-exam="Other">
+        <div class="test-tags"><span class="test-tag">General</span><span class="test-tag">Coming soon</span></div>
+        <h2>Foundation Practice Series</h2>
+        <p>Build strong fundamentals with topic-wise learning and practice assessments.</p>
+        <div class="test-meta">
+          <div><strong>—</strong><small>Questions</small></div>
+          <div><strong>—</strong><small>Duration</small></div>
+          <div><strong>—</strong><small>Subjects</small></div>
+        </div>
+        <a class="test-btn" href="courses.html">Explore courses</a>
+      </article>
+    </section>
+
+    <div class="empty-state" id="emptyState">No test series match your search.</div>
+    <p class="test-note">Demo notice: The test details and question counts above are illustrative. They are not official exam patterns or verified exam simulations. Actual test content, marking rules and exam-specific patterns will be configured before launch.</p>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const search = document.getElementById("testSearch");
+      const filter = document.getElementById("examFilter");
+      const cards = Array.from(document.querySelectorAll(".test-card"));
+      const empty = document.getElementById("emptyState");
+
+      function updateCards() {
+        const query = search.value.trim().toLowerCase();
+        const selected = filter.value;
+        let visible = 0;
+
+        cards.forEach(card => {
+          const matchesText = card.textContent.toLowerCase().includes(query);
+          const matchesExam = selected === "all" || card.dataset.exam === selected;
+          const show = matchesText && matchesExam;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        empty.style.display = visible ? "none" : "block";
+      }
+
+      search.addEventListener("input", updateCards);
+      filter.addEventListener("change", updateCards);
+    })();
+  </script>
+</body>
+</html>
