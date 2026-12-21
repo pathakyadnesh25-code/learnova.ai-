@@ -21,25 +21,45 @@
       --hero-bg: #080512;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       overflow-x: hidden;
     }
 
+    /* =====================================================
+       HERO SECTION
+    ===================================================== */
+
     .hero {
       position: relative;
-      min-height: 690px;
+      min-height: 710px;
       padding: 85px 0 70px;
       display: flex;
       align-items: center;
       isolation: isolate;
       overflow: hidden;
+
       background:
-        radial-gradient(ellipse at 70% 45%, rgba(110,48,190,.17), transparent 48%),
-        radial-gradient(ellipse at 10% 80%, rgba(0,190,255,.09), transparent 45%),
-        var(--hero-bg);
+        radial-gradient(
+          ellipse at 72% 42%,
+          rgba(110,48,190,.20),
+          transparent 48%
+        ),
+        radial-gradient(
+          ellipse at 10% 80%,
+          rgba(0,190,255,.10),
+          transparent 45%
+        ),
+        linear-gradient(
+          135deg,
+          #080512 0%,
+          #10091f 48%,
+          #080512 100%
+        );
     }
 
     .hero::before,
@@ -47,41 +67,47 @@
       content: "";
       position: absolute;
       border-radius: 50%;
-      filter: blur(90px);
+      filter: blur(95px);
       pointer-events: none;
       z-index: -1;
     }
 
     .hero::before {
-      width: 350px;
-      height: 350px;
-      background: rgba(139,50,255,.13);
-      top: -120px;
-      right: 5%;
+      width: 400px;
+      height: 400px;
+      background: rgba(139,50,255,.17);
+      top: -130px;
+      right: 4%;
       animation: heroGlow 9s ease-in-out infinite alternate;
     }
 
     .hero::after {
-      width: 300px;
-      height: 300px;
-      background: rgba(0,195,255,.10);
+      width: 350px;
+      height: 350px;
+      background: rgba(0,195,255,.12);
       bottom: -140px;
-      left: 15%;
+      left: 12%;
       animation: heroGlow 11s ease-in-out infinite alternate-reverse;
     }
 
     @keyframes heroGlow {
-      from { transform: translate(0,0) scale(.85); }
-      to { transform: translate(35px,-25px) scale(1.2); }
+      from {
+        transform: translate(0,0) scale(.85);
+      }
+
+      to {
+        transform: translate(35px,-25px) scale(1.2);
+      }
     }
 
     .hero-inner {
       position: relative;
       z-index: 3;
-      width: min(1180px, calc(100% - 40px));
+      width: min(1240px, calc(100% - 40px));
       margin: auto;
+
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
+      grid-template-columns: .92fr 1.08fr;
       align-items: center;
       gap: 35px;
     }
@@ -123,7 +149,13 @@
     }
 
     .hero-gradient-text {
-      background: linear-gradient(100deg,#b47aff,#62e5ff,#ff78c9);
+      background: linear-gradient(
+        100deg,
+        #b47aff,
+        #62e5ff,
+        #ff78c9
+      );
+
       background-size: 200% auto;
       color: transparent;
       background-clip: text;
@@ -132,7 +164,9 @@
     }
 
     @keyframes gradientFlow {
-      to { background-position: 200% center; }
+      to {
+        background-position: 200% center;
+      }
     }
 
     .hero-description {
@@ -172,58 +206,117 @@
       opacity: .65;
     }
 
-    /* 3D animation stage */
+    /* =====================================================
+       3D ANIMATION STAGE
+       TRANSPARENT BACKGROUND — IMPORTANT FIX
+    ===================================================== */
 
     .hero-visual {
       position: relative;
-      min-height: 500px;
-      width: 100%;
       isolation: isolate;
+      min-height: 550px;
+      width: 100%;
+
       overflow: hidden;
-      border: 1px solid rgba(168,85,247,.25);
+
+      border: 1px solid rgba(168,85,247,.32);
       border-radius: 28px;
+
+      /*
+        IMPORTANT:
+        No opaque black background.
+        The 3D canvas and atmospheric lighting
+        remain visible without a dark sheet.
+      */
+
       background:
-        radial-gradient(circle at 50% 48%,rgba(112,55,205,.19),transparent 55%),
-        rgba(8,5,20,.85);
+        radial-gradient(
+          circle at 50% 48%,
+          rgba(112,55,205,.16),
+          transparent 48%
+        ),
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(98,229,255,.07),
+          transparent 40%
+        ),
+        radial-gradient(
+          circle at 85% 80%,
+          rgba(255,99,195,.07),
+          transparent 42% 
+        );
+
       box-shadow:
-        0 25px 100px rgba(0,0,0,.3),
-        inset 0 0 50px rgba(168,85,247,.06);
+        0 25px 100px rgba(0,0,0,.20),
+        inset 0 0 65px rgba(168,85,247,.045);
     }
+
+    /*
+      Transparent animation container.
+      The canvas sits above the glow but below
+      all the controls and labels.
+    */
 
     #learnova3D {
       position: absolute;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: transparent;
     }
 
     #learnova3D canvas {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
+      background: transparent !important;
     }
+
+    /* =====================================================
+       ATMOSPHERIC LIGHTING
+    ===================================================== */
 
     .scene-glow {
       position: absolute;
-      width: 230px;
-      height: 230px;
+      width: 270px;
+      height: 270px;
       border-radius: 50%;
       top: 50%;
       left: 50%;
       transform: translate(-50%,-50%);
-      background: radial-gradient(circle,rgba(168,85,247,.13),transparent 70%);
-      filter: blur(12px);
-      animation: scenePulse 4s ease-in-out infinite;
+
+      background: radial-gradient(
+        circle,
+        rgba(168,85,247,.13),
+        rgba(98,229,255,.045) 45%,
+        transparent 72%
+      );
+
+      filter: blur(16px);
+      animation: scenePulse 5s ease-in-out infinite;
       pointer-events: none;
-      z-index: 1;
+      z-index: 0;
     }
 
     @keyframes scenePulse {
-      0%,100% { scale: .8; opacity: .55; }
-      50% { scale: 1.25; opacity: 1; }
+      0%,100% {
+        scale: .85;
+        opacity: .55;
+      }
+
+      50% {
+        scale: 1.3;
+        opacity: 1;
+      }
     }
+
+    /* =====================================================
+       SCENE DESCRIPTION
+    ===================================================== */
 
     .scene-description {
       position: absolute;
@@ -231,74 +324,172 @@
       left: 18px;
       right: 18px;
       z-index: 5;
+
       text-align: center;
-      color: #e7dcff;
+      color: #f0e6ff;
       font-size: 12px;
-      letter-spacing: .4px;
+      font-weight: 600;
+      letter-spacing: .5px;
+
       pointer-events: none;
-      text-shadow: 0 2px 10px #080512;
+
+      text-shadow:
+        0 2px 8px #080512,
+        0 0 18px rgba(168,85,247,.4);
     }
+
+    /* =====================================================
+       FLOATING EDUCATIONAL LABELS
+       LIGHT GLASS EFFECT INSTEAD OF DARK PANELS
+    ===================================================== */
 
     .scene-label {
       position: absolute;
       z-index: 4;
+
       padding: 9px 13px;
-      border: 1px solid rgba(168,85,247,.3);
+
+      border: 1px solid rgba(190,145,255,.35);
       border-radius: 12px;
-      background: rgba(15,9,32,.78);
-      backdrop-filter: blur(10px);
-      color: #eee5ff;
+
+      /*
+        Reduced opacity:
+        Animation remains visible behind labels.
+      */
+
+      background: rgba(22,12,42,.25);
+
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+
+      color: #f1eaff;
       font-size: 12px;
-      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      font-weight: 600;
+
+      box-shadow:
+        0 5px 20px rgba(0,0,0,.10),
+        inset 0 0 15px rgba(168,85,247,.05);
+
       animation: labelFloat 5s ease-in-out infinite;
+
       pointer-events: none;
     }
 
     @keyframes labelFloat {
-      0%,100% { translate: 0 0; }
-      50% { translate: 0 -8px; }
+      0%,100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -8px;
+      }
     }
 
-    .label-one { top: 20%; left: 7%; }
-    .label-two { top: 24%; right: 7%; animation-delay: 1s; }
-    .label-three { bottom: 25%; left: 7%; animation-delay: 2s; }
-    .label-four { bottom: 17%; right: 7%; animation-delay: 1.5s; }
+    .label-one {
+      top: 20%;
+      left: 6%;
+    }
+
+    .label-two {
+      top: 24%;
+      right: 6%;
+      animation-delay: 1s;
+    }
+
+    .label-three {
+      bottom: 25%;
+      left: 6%;
+      animation-delay: 2s;
+    }
+
+    .label-four {
+      bottom: 17%;
+      right: 6%;
+      animation-delay: 1.5s;
+    }
+
+    /* =====================================================
+       SCENE SELECTOR
+       TRANSLUCENT CONTROLS
+    ===================================================== */
 
     .scene-selector {
       position: absolute;
-      bottom: 17px;
+      bottom: 16px;
       left: 12px;
       right: 12px;
       z-index: 6;
+
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 7px;
+
+      pointer-events: auto;
     }
 
     .scene-button {
-      border: 1px solid rgba(168,85,247,.3);
-      color: #d9c9f5;
-      background: rgba(17,10,36,.9);
-      padding: 8px 11px;
+      border: 1px solid rgba(190,145,255,.38);
+
+      color: #e8ddff;
+
+      /*
+        Reduced opacity:
+        No opaque button background.
+      */
+
+      background: rgba(18,10,36,.30);
+
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+
+      padding: 9px 13px;
       border-radius: 30px;
       font-size: 11px;
+      font-weight: 650;
+
       cursor: pointer;
-      transition: .25s;
+
+      transition:
+        background .25s,
+        border-color .25s,
+        box-shadow .25s,
+        transform .25s;
     }
 
-    .scene-button:hover,
-    .scene-button.active {
-      color: white;
+    .scene-button:hover {
+      color: #fff;
       border-color: #a855f7;
-      background: rgba(132,69,211,.5);
-      box-shadow: 0 0 15px rgba(168,85,247,.2);
+      background: rgba(132,69,211,.32);
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 0 18px rgba(168,85,247,.2);
+    }
+
+    .scene-button.active {
+      color: #fff;
+      border-color: rgba(190,145,255,.9);
+
+      background: linear-gradient(
+        120deg,
+        rgba(132,69,211,.55),
+        rgba(67,151,220,.28)
+      );
+
+      box-shadow:
+        0 0 20px rgba(168,85,247,.25),
+        inset 0 0 12px rgba(255,255,255,.06);
     }
 
     .scene-button:focus-visible {
       outline: 2px solid #62e5ff;
       outline-offset: 3px;
     }
+
+    /* =====================================================
+       SCENE COLOUR THEMES
+    ===================================================== */
 
     .hero-visual[data-scene="neet"] {
       --hero-purple: #48d6a5;
@@ -330,7 +521,9 @@
       --hero-pink: #d99aff;
     }
 
-    /* Educational sections */
+    /* =====================================================
+       EDUCATIONAL SECTIONS
+    ===================================================== */
 
     .section-heading {
       text-align: center;
@@ -361,14 +554,23 @@
     .exam-card {
       position: relative;
       overflow: hidden;
+
       display: flex;
       flex-direction: column;
+
       min-height: 230px;
       padding: 24px;
+
       border: 1px solid rgba(168,85,247,.2);
       border-radius: 19px;
+
       background: rgba(255,255,255,.035);
-      transition: transform .3s,border-color .3s,box-shadow .3s;
+
+      transition:
+        transform .3s,
+        border-color .3s,
+        box-shadow .3s;
+
       text-decoration: none;
       color: inherit;
     }
@@ -382,17 +584,36 @@
     .exam-icon {
       display: grid;
       place-items: center;
+
       width: 53px;
       height: 53px;
       margin-bottom: 18px;
+
       border-radius: 15px;
       background: rgba(168,85,247,.13);
+
       font-size: 26px;
     }
 
-    .exam-card h3 { margin: 0 0 9px; font-size: 19px; }
-    .exam-card p { margin: 0; opacity: .7; font-size: 13px; line-height: 1.7; }
-    .exam-card .exam-link { margin-top: auto; padding-top: 18px; color: #c5a3ff; font-size: 13px; font-weight: 700; }
+    .exam-card h3 {
+      margin: 0 0 9px;
+      font-size: 19px;
+    }
+
+    .exam-card p {
+      margin: 0;
+      opacity: .7;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .exam-card .exam-link {
+      margin-top: auto;
+      padding-top: 18px;
+      color: #c5a3ff;
+      font-size: 13px;
+      font-weight: 700;
+    }
 
     .feature-grid {
       display: grid;
@@ -405,7 +626,10 @@
       border: 1px solid rgba(168,85,247,.17);
       border-radius: 17px;
       background: rgba(255,255,255,.025);
-      transition: transform .25s,border-color .25s;
+
+      transition:
+        transform .25s,
+        border-color .25s;
     }
 
     .feature-card:hover {
@@ -413,54 +637,226 @@
       border-color: rgba(168,85,247,.5);
     }
 
-    .feature-card .feature-icon { font-size: 27px; margin-bottom: 13px; }
-    .feature-card h3 { margin: 0 0 8px; font-size: 17px; }
-    .feature-card p { margin: 0; font-size: 13px; line-height: 1.7; opacity: .7; }
+    .feature-card .feature-icon {
+      font-size: 27px;
+      margin-bottom: 13px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: .7;
+    }
+
+    /* =====================================================
+       FINAL CTA
+    ===================================================== */
 
     .final-cta {
       margin: 30px 0 75px;
       padding: 50px 25px;
       text-align: center;
+
       border-radius: 25px;
       border: 1px solid rgba(168,85,247,.25);
-      background: radial-gradient(circle at 50% 0%,rgba(139,80,255,.2),transparent 65%),rgba(255,255,255,.025);
+
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(139,80,255,.2),
+          transparent 65%
+        ),
+        rgba(255,255,255,.025);
     }
 
-    .final-cta h2 { font-size: clamp(26px,4vw,37px); margin: 0 0 12px; }
-    .final-cta p { opacity: .7; line-height: 1.7; }
+    .final-cta h2 {
+      font-size: clamp(26px,4vw,37px);
+      margin: 0 0 12px;
+    }
+
+    .final-cta p {
+      opacity: .7;
+      line-height: 1.7;
+    }
+
+    /* =====================================================
+       TABLET
+    ===================================================== */
 
     @media(max-width:900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero { padding: 65px 0 50px; }
-      .hero-content { text-align: center; }
-      .hero-description { margin-left: auto; margin-right: auto; }
-      .hero-buttons,.hero-stats { justify-content: center; }
-      .hero-visual { min-height: 460px; max-width: 650px; margin: auto; }
-      .exam-grid,.feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0 50px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons,
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 510px;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      .exam-grid,
+      .feature-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
     }
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
 
     @media(max-width:560px) {
-      .hero { padding: 45px 0 35px; min-height: auto; }
-      .hero-inner { width: calc(100% - 28px); gap: 30px; }
-      .hero-content h1 { font-size: 42px; letter-spacing: -1.5px; }
-      .hero-description { font-size: 14px; }
-      .hero-stats { gap: 18px; }
-      .hero-stat strong { font-size: 18px; }
-      .hero-visual { min-height: 390px; border-radius: 19px; }
-      .scene-label { font-size: 10px; padding: 7px 9px; }
-      .label-one { top: 22%; left: 3%; }
-      .label-two { top: 25%; right: 3%; }
-      .label-three { bottom: 30%; left: 3%; }
-      .label-four { bottom: 23%; right: 3%; }
-      .scene-selector { bottom: 12px; gap: 5px; }
-      .scene-button { padding: 7px 9px; font-size: 10px; }
-      .exam-grid,.feature-grid { grid-template-columns: 1fr; }
-      .exam-section { padding: 48px 0; }
-      .final-cta { padding: 35px 18px; }
+      .hero {
+        padding: 45px 0 35px;
+        min-height: auto;
+      }
+
+      .hero-inner {
+        width: calc(100% - 28px);
+        gap: 30px;
+      }
+
+      .hero-content h1 {
+        font-size: 42px;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-stats {
+        gap: 18px;
+      }
+
+      .hero-stat strong {
+        font-size: 18px;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+        border-radius: 19px;
+      }
+
+      .scene-description {
+        top: 13px;
+        font-size: 10px;
+      }
+
+      .scene-label {
+        font-size: 9px;
+        padding: 6px 8px;
+        border-radius: 9px;
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+      }
+
+      .label-one {
+        top: 20%;
+        left: 3%;
+      }
+
+      .label-two {
+        top: 23%;
+        right: 3%;
+      }
+
+      .label-three {
+        bottom: 29%;
+        left: 3%;
+      }
+
+      .label-four {
+        bottom: 22%;
+        right: 3%;
+      }
+
+      .scene-selector {
+        bottom: 10px;
+        left: 7px;
+        right: 7px;
+        gap: 5px;
+      }
+
+      .scene-button {
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+
+      .scene-glow {
+        width: 190px;
+        height: 190px;
+      }
+
+      .exam-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exam-section {
+        padding: 48px 0;
+      }
+
+      .final-cta {
+        padding: 35px 18px;
+      }
     }
 
+    /* =====================================================
+       SMALL MOBILE SCREENS
+    ===================================================== */
+
+    @media(max-width:380px) {
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .scene-label {
+        font-size: 8px;
+        padding: 5px 7px;
+      }
+
+      .scene-button {
+        padding: 6px 7px;
+        font-size: 9px;
+      }
+    }
+
+    /* =====================================================
+       REDUCED MOTION ACCESSIBILITY
+    ===================================================== */
+
     @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
@@ -497,10 +893,15 @@
 
 <main>
 
+  <!-- ===================================================
+       HERO
+  ==================================================== -->
+
   <section class="hero">
     <div class="hero-inner">
 
       <div class="hero-content">
+
         <div class="hero-label">
           <span class="hero-label-dot"></span>
           THE FUTURE OF LEARNING
@@ -518,61 +919,170 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="examinations.html" class="btn btn-primary">Explore Examinations →</a>
-          <a href="courses.html" class="btn btn-outline">Explore Courses</a>
+          <a href="examinations.html" class="btn btn-primary">
+            Explore Examinations →
+          </a>
+
+          <a href="courses.html" class="btn btn-outline">
+            Explore Courses
+          </a>
         </div>
 
         <div class="hero-stats">
+
           <div class="hero-stat">
             <strong>Learn</strong>
             <span>Understand concepts</span>
           </div>
+
           <div class="hero-stat">
             <strong>Practise</strong>
             <span>Build confidence</span>
           </div>
+
           <div class="hero-stat">
             <strong>Progress</strong>
             <span>Track improvement</span>
           </div>
+
         </div>
       </div>
 
-      <div class="hero-visual" id="learnovaScene" data-scene="galaxy">
+      <!-- =================================================
+           INTERACTIVE 3D ANIMATION STAGE
+      ================================================== -->
 
-        <div id="learnova3D" aria-label="Interactive three-dimensional educational animation">
-          <noscript>Enable JavaScript to view the interactive 3D animation.</noscript>
+      <div
+        class="hero-visual"
+        id="learnovaScene"
+        data-scene="galaxy"
+      >
+
+        <div
+          id="learnova3D"
+          aria-label="Interactive three-dimensional educational animation"
+        >
+          <noscript>
+            Enable JavaScript to view the interactive 3D animation.
+          </noscript>
         </div>
 
         <div class="scene-glow" aria-hidden="true"></div>
 
-        <div class="scene-description" id="sceneDescription">
+        <div
+          class="scene-description"
+          id="sceneDescription"
+          aria-live="polite"
+        >
           Explore the universe of knowledge
         </div>
 
-        <div class="scene-label label-one" id="sceneLabelOne">Knowledge</div>
-        <div class="scene-label label-two" id="sceneLabelTwo">Discovery</div>
-        <div class="scene-label label-three" id="sceneLabelThree">Learning</div>
-        <div class="scene-label label-four" id="sceneLabelFour">Innovation</div>
+        <div
+          class="scene-label label-one"
+          id="sceneLabelOne"
+        >
+          Knowledge
+        </div>
 
-        <div class="scene-selector" aria-label="Choose a 3D educational environment">
-          <button class="scene-button active" type="button" data-scene-select="galaxy" aria-pressed="true">Galaxy</button>
-          <button class="scene-button" type="button" data-scene-select="neet" aria-pressed="false">NEET</button>
-          <button class="scene-button" type="button" data-scene-select="jee" aria-pressed="false">JEE</button>
-          <button class="scene-button" type="button" data-scene-select="mhtcet-pcm" aria-pressed="false">PCM</button>
-          <button class="scene-button" type="button" data-scene-select="mhtcet-pcb" aria-pressed="false">PCB</button>
-          <button class="scene-button" type="button" data-scene-select="boards" aria-pressed="false">Boards</button>
+        <div
+          class="scene-label label-two"
+          id="sceneLabelTwo"
+        >
+          Discovery
+        </div>
+
+        <div
+          class="scene-label label-three"
+          id="sceneLabelThree"
+        >
+          Learning
+        </div>
+
+        <div
+          class="scene-label label-four"
+          id="sceneLabelFour"
+        >
+          Innovation
+        </div>
+
+        <div
+          class="scene-selector"
+          aria-label="Choose a 3D educational environment"
+        >
+
+          <button
+            class="scene-button active"
+            type="button"
+            data-scene-select="galaxy"
+            aria-pressed="true"
+          >
+            Galaxy
+          </button>
+
+          <button
+            class="scene-button"
+            type="button"
+            data-scene-select="neet"
+            aria-pressed="false"
+          >
+            NEET
+          </button>
+
+          <button
+            class="scene-button"
+            type="button"
+            data-scene-select="jee"
+            aria-pressed="false"
+          >
+            JEE
+          </button>
+
+          <button
+            class="scene-button"
+            type="button"
+            data-scene-select="mhtcet-pcm"
+            aria-pressed="false"
+          >
+            PCM
+          </button>
+
+          <button
+            class="scene-button"
+            type="button"
+            data-scene-select="mhtcet-pcb"
+            aria-pressed="false"
+          >
+            PCB
+          </button>
+
+          <button
+            class="scene-button"
+            type="button"
+            data-scene-select="boards"
+            aria-pressed="false"
+          >
+            Boards
+          </button>
+
         </div>
 
       </div>
     </div>
   </section>
 
+  <!-- ===================================================
+       EXAMINATIONS
+  ==================================================== -->
+
   <section class="exam-section" id="examinations">
     <div class="container">
 
       <div class="section-heading">
-        <h2>Choose Your <span class="hero-gradient-text">Examination</span></h2>
+        <h2>
+          Choose Your
+          <span class="hero-gradient-text">Examination</span>
+        </h2>
+
         <p>
           Prepare with organised learning resources, practice material
           and progress tracking for your examination.
@@ -581,56 +1091,88 @@
 
       <div class="exam-grid">
 
-        <a class="exam-card" href="subjects.html?exam=jee-main" data-exam-card="jee">
+        <a
+          class="exam-card"
+          href="subjects.html?exam=jee-main"
+          data-exam-card="jee"
+        >
           <div class="exam-icon">⚛️</div>
           <h3>JEE Main</h3>
           <p>Physics, Chemistry and Mathematics preparation for engineering aspirants.</p>
           <span class="exam-link">Explore JEE Main →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?exam=jee-advanced" data-exam-card="jee">
+        <a
+          class="exam-card"
+          href="subjects.html?exam=jee-advanced"
+          data-exam-card="jee"
+        >
           <div class="exam-icon">🧪</div>
           <h3>JEE Advanced</h3>
           <p>Conceptual learning and challenging engineering entrance preparation.</p>
           <span class="exam-link">Explore JEE Advanced →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?exam=neet-ug" data-exam-card="neet">
+        <a
+          class="exam-card"
+          href="subjects.html?exam=neet-ug"
+          data-exam-card="neet"
+        >
           <div class="exam-icon">🧬</div>
           <h3>NEET UG</h3>
           <p>Biology, Physics and Chemistry learning for medical aspirants.</p>
           <span class="exam-link">Explore NEET UG →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?exam=mht-cet-pcm" data-exam-card="mhtcet-pcm">
+        <a
+          class="exam-card"
+          href="subjects.html?exam=mht-cet-pcm"
+          data-exam-card="mhtcet-pcm"
+        >
           <div class="exam-icon">📐</div>
           <h3>MHT-CET PCM</h3>
           <p>Physics, Chemistry and Mathematics for Maharashtra engineering admissions.</p>
           <span class="exam-link">Explore PCM →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?exam=mht-cet-pcb" data-exam-card="mhtcet-pcb">
+        <a
+          class="exam-card"
+          href="subjects.html?exam=mht-cet-pcb"
+          data-exam-card="mhtcet-pcb"
+        >
           <div class="exam-icon">🧫</div>
           <h3>MHT-CET PCB</h3>
           <p>Biology, Physics and Chemistry for health science aspirants.</p>
           <span class="exam-link">Explore PCB →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?board=maharashtra" data-exam-card="boards">
+        <a
+          class="exam-card"
+          href="subjects.html?board=maharashtra"
+          data-exam-card="boards"
+        >
           <div class="exam-icon">📚</div>
           <h3>Maharashtra Board</h3>
           <p>Structured school learning for Maharashtra State Board students.</p>
           <span class="exam-link">Explore Maharashtra Board →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?board=cbse" data-exam-card="boards">
+        <a
+          class="exam-card"
+          href="subjects.html?board=cbse"
+          data-exam-card="boards"
+        >
           <div class="exam-icon">🎓</div>
           <h3>CBSE</h3>
           <p>Explore school subjects and chapter-wise learning resources.</p>
           <span class="exam-link">Explore CBSE →</span>
         </a>
 
-        <a class="exam-card" href="subjects.html?board=icse" data-exam-card="boards">
+        <a
+          class="exam-card"
+          href="subjects.html?board=icse"
+          data-exam-card="boards"
+        >
           <div class="exam-icon">📖</div>
           <h3>ICSE</h3>
           <p>Build strong academic foundations with organised study material.</p>
@@ -641,12 +1183,22 @@
     </div>
   </section>
 
+  <!-- ===================================================
+       FEATURES
+  ==================================================== -->
+
   <section class="exam-section">
     <div class="container">
 
       <div class="section-heading">
-        <h2>Everything You Need to <span class="hero-gradient-text">Learn Better</span></h2>
-        <p>A learning platform designed to support your preparation at every stage.</p>
+        <h2>
+          Everything You Need to
+          <span class="hero-gradient-text">Learn Better</span>
+        </h2>
+
+        <p>
+          A learning platform designed to support your preparation at every stage.
+        </p>
       </div>
 
       <div class="feature-grid">
@@ -691,21 +1243,45 @@
     </div>
   </section>
 
+  <!-- ===================================================
+       FINAL CALL TO ACTION
+  ==================================================== -->
+
   <section class="container">
     <div class="final-cta">
+
       <h2>Your Learning Journey Starts Here</h2>
-      <p>Explore your examination, choose your subjects and take the next step towards your goals.</p>
-      <a href="examinations.html" class="btn btn-primary">Start Learning Now →</a>
+
+      <p>
+        Explore your examination, choose your subjects
+        and take the next step towards your goals.
+      </p>
+
+      <a href="examinations.html" class="btn btn-primary">
+        Start Learning Now →
+      </a>
+
     </div>
   </section>
 
 </main>
 
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
 <footer class="footer">
   <div class="container">
-    <p>© <span id="footerYear">2026</span> LEARNOVA.AI — A new era of learning.</p>
+    <p>
+      © <span id="footerYear">2026</span>
+      LEARNOVA.AI — A new era of learning.
+    </p>
   </div>
 </footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
 
 <script src="script.js" defer></script>
 <script type="module" src="3d-animations.js"></script>
