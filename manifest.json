@@ -1,0 +1,19 @@
+
+{
+  "id": "./",
+  "name": "LEARNOVA.AI",
+  "short_name": "LEARNOVA",
+  "description": "A new era of learning.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#100b24",
+  "theme_color": "#100b24",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": []
+}
