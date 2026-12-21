@@ -1,150 +1,614 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080512">
-<meta name="description" content="Explore and revise formulas on LEARNOVA.AI.">
+<meta name="description" content="Explore and revise chapter-specific formulas on LEARNOVA.AI.">
 <title>Formula Sheet | LEARNOVA.AI</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.formula-page{padding:30px 0 110px}
-.formula-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
-.formula-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
-.formula-hero p{opacity:.75}
+.formula-page{padding:30px 0 100px}
+.formula-hero{
+  padding:27px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(113,56,216,.23),rgba(98,229,255,.07));
+  border:1px solid rgba(168,85,247,.25);
+  position:relative;overflow:hidden
+}
+.formula-hero:after{
+  content:"";position:absolute;width:210px;height:210px;
+  right:-75px;top:-100px;border-radius:50%;
+  background:rgba(168,85,247,.12);filter:blur(8px);
+  pointer-events:none
+}
 .breadcrumb{font-size:13px;opacity:.7}
-.formula-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.formula-toolbar input{flex:1;min-width:180px;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.filter-btn{padding:8px 13px;border:1px solid rgba(168,85,247,.3);border-radius:30px;background:transparent;color:inherit;cursor:pointer}
-.filter-btn.active{background:#7138D8;color:white}
-.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px}
-.formula-card{padding:17px;border-radius:16px;border:1px solid rgba(168,85,247,.22);background:rgba(255,255,255,.035)}
-.formula-card h3{font-size:15px;margin:0 0 10px}
-.formula-expression{padding:14px;border-radius:10px;background:rgba(113,56,216,.13);font-size:20px;text-align:center;font-family:Georgia,serif;overflow-wrap:anywhere;margin:10px 0}
-.formula-card p{font-size:12px;opacity:.7}
-.formula-card button{cursor:pointer}
-.formula-category{font-size:11px;color:#C4A7FF;text-transform:uppercase;letter-spacing:.6px}
-.empty-state{text-align:center;display:none;padding:25px;opacity:.7}
-.formula-note{font-size:12px;opacity:.65;margin:18px 0}
-.mobile-nav{display:none}
-@media(max-width:700px){.formula-page{padding-top:18px}.formula-grid{grid-template-columns:1fr}.formula-toolbar{display:block}.formula-toolbar input{width:100%;box-sizing:border-box}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
-@media print{header,.mobile-nav,.footer,.formula-toolbar,.filters,.formula-card button{display:none!important}.formula-card{break-inside:avoid}}
+.breadcrumb a{color:inherit;text-decoration:none}
+.formula-label{
+  display:inline-block;margin-top:20px;
+  color:#C4A7FF;font-size:12px;font-weight:800;
+  letter-spacing:1.5px
+}
+.formula-hero h1{font-size:clamp(26px,5vw,39px);margin:10px 0}
+.formula-hero p{opacity:.78;line-height:1.7}
+.formula-meta{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.formula-meta span{
+  padding:7px 11px;border-radius:30px;
+  border:1px solid rgba(168,85,247,.2);
+  background:rgba(255,255,255,.04);font-size:12px
+}
+.formula-toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin:22px 0 15px
+}
+.formula-search-wrap{flex:1;min-width:220px;position:relative}
+.formula-search-wrap input{
+  width:100%;box-sizing:border-box;padding:14px 15px;
+  border-radius:12px;border:1px solid rgba(168,85,247,.3);
+  background:rgba(255,255,255,.05);color:inherit;
+  font:inherit;outline:none
+}
+.formula-search-wrap input:focus{
+  border-color:#A855F7;
+  box-shadow:0 0 0 3px rgba(168,85,247,.12)
+}
+.formula-toolbar button{white-space:nowrap}
+.formula-stats{
+  display:flex;flex-wrap:wrap;gap:12px;
+  margin-bottom:18px
+}
+.formula-stat{
+  padding:11px 15px;border-radius:12px;
+  border:1px solid rgba(168,85,247,.16);
+  background:rgba(255,255,255,.025);
+  font-size:12px;opacity:.85
+}
+.filters{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-bottom:20px
+}
+.filter-btn{
+  padding:9px 14px;border:1px solid rgba(168,85,247,.3);
+  border-radius:30px;background:transparent;
+  color:inherit;cursor:pointer;font:inherit;font-size:12px
+}
+.filter-btn.active{background:#7138D8;color:white;border-color:#7138D8}
+.formula-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:14px
+}
+.formula-card{
+  padding:18px;border-radius:17px;
+  border:1px solid rgba(168,85,247,.2);
+  background:rgba(255,255,255,.035);
+  min-width:0
+}
+.formula-card h3{font-size:16px;margin:9px 0}
+.formula-category{
+  font-size:10px;color:#C4A7FF;
+  text-transform:uppercase;letter-spacing:1px;
+  font-weight:800
+}
+.formula-expression{
+  padding:16px 10px;border-radius:12px;
+  background:rgba(113,56,216,.13);
+  border:1px solid rgba(168,85,247,.12);
+  font-size:21px;text-align:center;
+  font-family:Georgia,serif;overflow-wrap:anywhere;
+  margin:13px 0
+}
+.formula-card p{
+  font-size:13px;line-height:1.7;opacity:.75;
+  margin:9px 0
+}
+.formula-condition{
+  font-size:11px!important;
+  padding:9px 10px;border-radius:9px;
+  background:rgba(98,229,255,.06);
+  border:1px solid rgba(98,229,255,.12)
+}
+.formula-card button{margin-top:10px;cursor:pointer}
+.empty-state{
+  display:none;text-align:center;padding:35px 18px;
+  border:1px dashed rgba(168,85,247,.3);
+  border-radius:16px;opacity:.75
+}
+.formula-note{
+  font-size:12px;line-height:1.7;opacity:.7;
+  margin:20px 0;padding:14px;
+  border:1px solid rgba(245,158,11,.2);
+  border-radius:12px;background:rgba(245,158,11,.05)
+}
+.formula-bottom{
+  display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-top:25px
+}
+.formula-bottom>*{text-align:center}
+@media(max-width:700px){
+  .formula-page{padding-top:18px}
+  .formula-hero{padding:20px}
+  .formula-toolbar{display:flex}
+  .formula-search-wrap{flex-basis:100%}
+  .formula-grid{grid-template-columns:1fr}
+  .formula-bottom>*{flex:1}
+}
+@media print{
+  body{background:white!important;color:#111!important}
+  header,.mobile-nav,.footer,.formula-toolbar,.filters,
+  .formula-card button,.formula-bottom{display:none!important}
+  .formula-page{padding:0}
+  .formula-hero,.formula-card{
+    background:white!important;color:#111!important;
+    border:1px solid #ddd!important
+  }
+  .formula-card{break-inside:avoid}
+  .formula-card p{color:#333!important;opacity:1}
+  .formula-expression{background:#f4f0fa!important;color:#111!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
 <div class="container navbar">
-<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
-<nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a></nav>
-<div class="nav-actions"><a class="btn btn-outline" href="subjects.html">Subjects</a><button class="btn btn-secondary" id="themeToggle" type="button">☼</button><button class="menu-toggle" type="button" aria-label="Open menu">☰</button></div>
+<a class="brand" href="index.html">
+<span class="brand-mark">L</span>
+<span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
+</a>
+
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="examinations.html">Examinations</a>
+<a href="courses.html">Courses</a>
+<a href="features.html">Features</a>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+
+<div class="nav-actions">
+<a class="btn btn-outline" href="subjects.html">Subjects</a>
+<button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
 </div>
 </header>
 
 <main class="container formula-page">
+
 <section class="formula-hero">
-<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / Formula Sheet</div>
-<p style="color:#C4A7FF;font-weight:700">SMART FORMULA REVISION</p>
+<div class="breadcrumb">
+<a href="subjects.html">Subjects</a> /
+<a id="chapterBack" href="chapters.html">Chapters</a> /
+Formula Sheet
+</div>
+
+<span class="formula-label">SMART FORMULA REVISION</span>
+
 <h1 id="formulaTitle">Chapter Formula Sheet</h1>
-<p id="formulaSubtitle">Search, revise and copy important formulas.</p>
-<a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
+
+<p id="formulaSubtitle">
+Search, understand and revise important formulas.
+</p>
+
+<div class="formula-meta">
+<span id="examBadge">Examination</span>
+<span id="subjectBadge">Subject</span>
+<span id="chapterBadge">Chapter 1</span>
+</div>
+
+<a class="btn btn-outline" id="backLearning" href="chapter-learning.html">
+← Back to Chapter
+</a>
 </section>
 
 <div class="formula-toolbar">
-<input type="search" id="formulaSearch" placeholder="Search formula or concept...">
-<button class="btn btn-primary" onclick="window.print()" type="button">Print / Save PDF</button>
+<div class="formula-search-wrap">
+<input
+type="search"
+id="formulaSearch"
+placeholder="Search formula, concept or keyword..."
+aria-label="Search formulas"
+>
 </div>
 
-<div class="filters" id="filters">
-<button class="filter-btn active" data-category="all">All</button>
-<button class="filter-btn" data-category="mechanics">Mechanics</button>
-<button class="filter-btn" data-category="electricity">Electricity</button>
-<button class="filter-btn" data-category="mathematics">Mathematics</button>
-<button class="filter-btn" data-category="chemistry">Chemistry</button>
-<button class="filter-btn" data-category="biology">Biology</button>
+<button class="btn btn-primary" id="printFormulas" type="button">
+Print / Save PDF
+</button>
 </div>
+
+<div class="formula-stats">
+<div class="formula-stat">Available formulas: <strong id="formulaCount">0</strong></div>
+<div class="formula-stat">Showing: <strong id="showingCount">0</strong></div>
+</div>
+
+<div class="filters" id="filters" aria-label="Formula categories"></div>
 
 <div class="formula-grid" id="formulaGrid"></div>
-<div class="empty-state" id="emptyState">No matching formulas found.</div>
-<p class="formula-note">Content status: Illustrative sample formulas. This is not a complete verified formula sheet. Chapter-specific formulas and conditions will be published after content verification and database integration.</p>
+
+<div class="empty-state" id="emptyState">
+<h3>No formulas found</h3>
+<p>Try another search term or select a different category.</p>
+</div>
+
+<p class="formula-note">
+<strong>Content status: Illustrative sample formulas.</strong>
+The sample formulas below demonstrate the interface and are not a complete
+verified formula sheet. Actual chapter-specific formulas, explanations,
+units and applicable conditions must be loaded from the verified LEARNOVA.AI
+content database before publication.
+</p>
+
+<div class="formula-bottom">
+<a class="btn btn-outline" id="previousPage" href="notes.html">← Chapter Notes</a>
+<a class="btn btn-primary" id="nextPage" href="practice.html">Continue to Practice →</a>
+</div>
+
 </main>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
-<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="subjects.html"><span>▦</span>Learn</a>
+<a href="test-series.html"><span>✎</span>Tests</a>
+<a href="my-progress.html"><span>▥</span>Progress</a>
+<a href="profile.html"><span>♙</span>Profile</a>
 </nav>
-<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<footer class="footer">
+<div class="container">
+<p>© 2026 LEARNOVA.AI — A new era of learning.</p>
+</div>
+</footer>
 
 <script src="script.js" defer></script>
+
 <script>
 (function(){
-const p=new URLSearchParams(location.search);
-const exam=p.get("exam")||"jee-main";
-const subject=p.get("subject")||"Physics";
-const chapter=p.get("chapter")||"Chapter Formula Sheet";
-const number=p.get("number")||"1";
-document.title=chapter+" Formulas | LEARNOVA.AI";
-document.getElementById("formulaTitle").textContent=chapter+" — Formula Sheet";
-document.getElementById("formulaSubtitle").textContent=exam.toUpperCase().replaceAll("-"," ")+" · "+subject+" · Chapter "+number;
-const q="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
-const full=q+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
-document.getElementById("chapterBack").href="chapters.html"+q;
-document.getElementById("backLearning").href="chapter-learning.html"+full;
+"use strict";
 
-const sample=[
-{title:"Speed",formula:"Speed = Distance / Time",description:"Average speed for a journey.",category:"mechanics",subjects:["physics"]},
-{title:"Velocity",formula:"v = Displacement / Time",description:"Average velocity over a time interval.",category:"mechanics",subjects:["physics"]},
-{title:"Acceleration",formula:"a = (v − u) / t",description:"Average acceleration for constant time interval.",category:"mechanics",subjects:["physics"]},
-{title:"Newton's Second Law",formula:"F = ma",description:"Net force equals mass multiplied by acceleration.",category:"mechanics",subjects:["physics"]},
-{title:"Work",formula:"W = F s cos θ",description:"Work by a constant force over displacement.",category:"mechanics",subjects:["physics"]},
-{title:"Kinetic Energy",formula:"KE = ½ mv²",description:"Translational kinetic energy.",category:"mechanics",subjects:["physics"]},
-{title:"Potential Energy",formula:"PE = mgh",description:"Gravitational potential energy near Earth's surface.",category:"mechanics",subjects:["physics"]},
-{title:"Ohm's Law",formula:"V = IR",description:"For an ohmic conductor under suitable conditions.",category:"electricity",subjects:["physics"]},
-{title:"Electric Power",formula:"P = VI",description:"Electrical power in a circuit.",category:"electricity",subjects:["physics"]},
-{title:"Quadratic Equation",formula:"x = (−b ± √(b²−4ac)) / 2a",description:"Roots of ax² + bx + c = 0, where a ≠ 0.",category:"mathematics",subjects:["mathematics"]},
-{title:"Arithmetic Progression",formula:"aₙ = a + (n−1)d",description:"Nth term of an arithmetic progression.",category:"mathematics",subjects:["mathematics"]},
-{title:"Mole Calculation",formula:"n = m / M",description:"Number of moles from mass and molar mass.",category:"chemistry",subjects:["chemistry"]},
-{title:"Molarity",formula:"M = n / V",description:"Moles of solute per litre of solution.",category:"chemistry",subjects:["chemistry"]},
-{title:"Photosynthesis",formula:"6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",description:"Simplified overall photosynthesis equation.",category:"biology",subjects:["biology"]}
-];
-const subjectKey=subject.toLowerCase();
-const relevant=sample.filter(item=>item.subjects.includes(subjectKey));
-const data=relevant.length?relevant:sample;
-const grid=document.getElementById("formulaGrid");
-let category="all";
-function render(){
-const term=document.getElementById("formulaSearch").value.toLowerCase().trim();
-const items=data.filter(item=>(category==="all"||item.category===category)&&(item.title+" "+item.formula+" "+item.description).toLowerCase().includes(term));
-grid.innerHTML="";
-items.forEach(item=>{
-const card=document.createElement("article");
-card.className="formula-card";
-const label=document.createElement("div");label.className="formula-category";label.textContent=item.category;
-const heading=document.createElement("h3");heading.textContent=item.title;
-const expression=document.createElement("div");expression.className="formula-expression";expression.textContent=item.formula;
-const desc=document.createElement("p");desc.textContent=item.description;
-const button=document.createElement("button");button.className="btn btn-outline";button.type="button";button.textContent="Copy Formula";
-button.addEventListener("click",async()=>{
-try{await navigator.clipboard.writeText(item.formula);button.textContent="Copied ✓";setTimeout(()=>button.textContent="Copy Formula",1400);}
-catch(e){button.textContent="Copy unavailable";}
+const params = new URLSearchParams(window.location.search);
+
+const exam = params.get("exam") || "jee-main";
+const subject = params.get("subject") || "Physics";
+const chapter = params.get("chapter") || "Chapter Formula Sheet";
+const number = params.get("number") || "1";
+
+const examNames = {
+"jee-main":"JEE Main",
+"jee-advanced":"JEE Advanced",
+"neet-ug":"NEET UG",
+"mht-cet-pcm":"MHT-CET PCM",
+"mht-cet-pcb":"MHT-CET PCB",
+"maharashtra":"Maharashtra Board",
+"cbse":"CBSE",
+"icse":"ICSE"
+};
+
+const examName = examNames[exam] || exam;
+
+const get = id => document.getElementById(id);
+
+document.title = chapter + " Formulas | LEARNOVA.AI";
+
+get("formulaTitle").textContent = chapter + " — Formula Sheet";
+get("formulaSubtitle").textContent =
+"Revise important " + subject + " formulas for " + examName + ".";
+
+get("examBadge").textContent = examName;
+get("subjectBadge").textContent = subject;
+get("chapterBadge").textContent = "Chapter " + number;
+
+const query =
+"?exam=" + encodeURIComponent(exam) +
+"&subject=" + encodeURIComponent(subject);
+
+const fullQuery =
+query +
+"&chapter=" + encodeURIComponent(chapter) +
+"&number=" + encodeURIComponent(number);
+
+get("chapterBack").href = "chapters.html" + query;
+get("backLearning").href = "chapter-learning.html" + fullQuery;
+get("previousPage").href = "notes.html" + fullQuery;
+get("nextPage").href = "practice.html" + fullQuery;
+
+get("printFormulas").addEventListener("click",function(){
+window.print();
 });
-card.append(label,heading,expression,desc,button);
-grid.appendChild(card);
-});
-document.getElementById("emptyState").style.display=items.length?"none":"block";
+
+// Illustrative formulas only.
+// Replace these with verified database records during integration.
+const sample = [
+{
+title:"Speed",
+formula:"Speed = Distance / Time",
+description:"Average speed is the total distance travelled divided by total time taken.",
+condition:"Use consistent distance and time units.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Velocity",
+formula:"v = Displacement / Time",
+description:"Average velocity is displacement divided by the time interval.",
+condition:"Velocity includes direction.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Acceleration",
+formula:"a = (v − u) / t",
+description:"Average acceleration is the change in velocity divided by elapsed time.",
+condition:"For constant acceleration, this is the acceleration value throughout the interval.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Newton's Second Law",
+formula:"F = ma",
+description:"The net force on an object equals its mass multiplied by its acceleration.",
+condition:"Use SI units: newton, kilogram and metre per second squared.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Work",
+formula:"W = F s cos θ",
+description:"Work done by a constant force during displacement.",
+condition:"θ is the angle between force and displacement.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Kinetic Energy",
+formula:"KE = ½ mv²",
+description:"Translational kinetic energy of a moving object.",
+condition:"Applicable in classical mechanics at speeds much smaller than the speed of light.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Gravitational Potential Energy",
+formula:"PE = mgh",
+description:"Gravitational potential energy near Earth's surface.",
+condition:"Assumes approximately constant gravitational acceleration.",
+category:"mechanics",
+subjects:["physics"]
+},
+{
+title:"Ohm's Law",
+formula:"V = IR",
+description:"Potential difference equals current multiplied by resistance.",
+condition:"For an ohmic conductor under suitable physical conditions.",
+category:"electricity",
+subjects:["physics"]
+},
+{
+title:"Electric Power",
+formula:"P = VI",
+description:"Electrical power equals potential difference multiplied by current.",
+condition:"For DC circuits; appropriate instantaneous or average values are needed for AC.",
+category:"electricity",
+subjects:["physics"]
+},
+{
+title:"Quadratic Formula",
+formula:"x = (−b ± √(b² − 4ac)) / 2a",
+description:"Solutions of the quadratic equation ax² + bx + c = 0.",
+condition:"a must not equal zero.",
+category:"mathematics",
+subjects:["mathematics"]
+},
+{
+title:"Arithmetic Progression",
+formula:"aₙ = a + (n − 1)d",
+description:"The nth term of an arithmetic progression.",
+condition:"a is the first term and d is the common difference.",
+category:"mathematics",
+subjects:["mathematics"]
+},
+{
+title:"Sum of an Arithmetic Progression",
+formula:"Sₙ = n/2 [2a + (n − 1)d]",
+description:"Sum of the first n terms of an arithmetic progression.",
+condition:"a is the first term and d is the common difference.",
+category:"mathematics",
+subjects:["mathematics"]
+},
+{
+title:"Number of Moles",
+formula:"n = m / M",
+description:"Number of moles calculated from the mass of a substance.",
+condition:"m is sample mass and M is molar mass.",
+category:"chemistry",
+subjects:["chemistry"]
+},
+{
+title:"Molarity",
+formula:"M = n / V",
+description:"Molar concentration is the amount of solute divided by solution volume.",
+condition:"Volume V must be in litres for molarity in mol/L.",
+category:"chemistry",
+subjects:["chemistry"]
+},
+{
+title:"Photosynthesis",
+formula:"6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+description:"Simplified overall equation representing oxygenic photosynthesis.",
+condition:"This is an overall equation, not a single-step reaction.",
+category:"biology",
+subjects:["biology"]
 }
-document.getElementById("formulaSearch").addEventListener("input",render);
-document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
-document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");category=btn.dataset.category;render();
-}));
-render();
-document.getElementById("themeToggle").addEventListener("click",()=>{
-const next=document.documentElement.dataset.theme==="light"?"dark":"light";
-document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
+];
+
+const subjectKey = subject.trim().toLowerCase();
+
+const categoryNames = {
+mechanics:"Mechanics",
+electricity:"Electricity",
+mathematics:"Mathematics",
+chemistry:"Chemistry",
+biology:"Biology"
+};
+
+const subjectCategories = {
+physics:["mechanics","electricity"],
+mathematics:["mathematics"],
+maths:["mathematics"],
+chemistry:["chemistry"],
+biology:["biology"],
+botany:["biology"],
+zoology:["biology"]
+};
+
+const availableCategories = subjectCategories[subjectKey] || [];
+
+const data = sample.filter(item =>
+item.subjects.includes(subjectKey)
+);
+
+let activeCategory = "all";
+
+const grid = get("formulaGrid");
+const filters = get("filters");
+
+function createFilterButtons(){
+filters.innerHTML = "";
+
+const categories = ["all",...availableCategories];
+
+categories.forEach(category => {
+const button = document.createElement("button");
+button.type = "button";
+button.className = "filter-btn" +
+(category === "all" ? " active" : "");
+
+button.dataset.category = category;
+button.textContent = category === "all"
+? "All"
+: categoryNames[category];
+
+button.addEventListener("click",function(){
+activeCategory = category;
+
+filters.querySelectorAll(".filter-btn").forEach(item => {
+item.classList.toggle("active",item === button);
 });
-const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
+
+render();
+});
+
+filters.appendChild(button);
+});
+}
+
+function createFormulaCard(item){
+const card = document.createElement("article");
+card.className = "formula-card";
+
+const label = document.createElement("div");
+label.className = "formula-category";
+label.textContent = categoryNames[item.category] || item.category;
+
+const heading = document.createElement("h3");
+heading.textContent = item.title;
+
+const expression = document.createElement("div");
+expression.className = "formula-expression";
+expression.textContent = item.formula;
+
+const description = document.createElement("p");
+description.textContent = item.description;
+
+const condition = document.createElement("p");
+condition.className = "formula-condition";
+condition.textContent = "Condition: " + item.condition;
+
+const copyButton = document.createElement("button");
+copyButton.type = "button";
+copyButton.className = "btn btn-outline";
+copyButton.textContent = "Copy Formula";
+
+copyButton.addEventListener("click",async function(){
+try{
+if(navigator.clipboard && window.isSecureContext){
+await navigator.clipboard.writeText(item.formula);
+}else{
+const temporary = document.createElement("textarea");
+temporary.value = item.formula;
+temporary.style.position = "fixed";
+temporary.style.opacity = "0";
+document.body.appendChild(temporary);
+temporary.select();
+const successful = document.execCommand("copy");
+temporary.remove();
+if(!successful) throw new Error("Copy failed");
+}
+
+copyButton.textContent = "Copied ✓";
+}catch(error){
+copyButton.textContent = "Copy unavailable";
+}
+
+window.setTimeout(function(){
+copyButton.textContent = "Copy Formula";
+},1500);
+});
+
+card.append(
+label,
+heading,
+expression,
+description,
+condition,
+copyButton
+);
+
+return card;
+}
+
+function render(){
+const term = get("formulaSearch").value.trim().toLowerCase();
+
+const results = data.filter(item => {
+const matchesCategory =
+activeCategory === "all" || item.category === activeCategory;
+
+const searchableText = [
+item.title,
+item.formula,
+item.description,
+item.condition,
+item.category
+].join(" ").toLowerCase();
+
+return matchesCategory && searchableText.includes(term);
+});
+
+grid.replaceChildren();
+
+results.forEach(item => {
+grid.appendChild(createFormulaCard(item));
+});
+
+get("formulaCount").textContent = data.length;
+get("showingCount").textContent = results.length;
+
+get("emptyState").style.display =
+results.length ? "none" : "block";
+}
+
+get("formulaSearch").addEventListener("input",render);
+
+createFilterButtons();
+render();
+
 })();
 </script>
+
 </body>
 </html>
