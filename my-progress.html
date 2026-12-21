@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <meta name="description" content="Track your LEARNOVA.AI learning progress.">
+  <title>My Progress | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1180px;margin:auto;padding:28px 18px 100px}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .student-nav a.active{background:var(--primary);color:white}
+    .page-heading{margin-bottom:22px}
+    .page-heading h1{margin:0 0 7px;font-size:clamp(25px,5vw,34px)}
+    .page-heading p{margin:0;color:var(--muted)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}
+    .stat-value{font-size:27px;font-weight:800;margin:8px 0}
+    .muted{font-size:13px;color:var(--muted)}
+    .analytics-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:17px;margin-top:17px}
+    .bar-chart{height:190px;display:flex;align-items:end;gap:clamp(8px,2vw,19px);padding:15px 5px 0;border-bottom:1px solid var(--line)}
+    .bar-column{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}
+    .bar{width:min(100%,35px);border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#c084fc,#7546b8);min-height:3px}
+    .bar-label{font-size:11px;color:var(--muted)}
+    .subject-row{margin:17px 0}
+    .subject-row-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}
+    .track{height:9px;border-radius:20px;background:var(--surface-2);overflow:hidden}
+    .fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8b5cf6,#c084fc)}
+    .notice{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:440px}
+    th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}
+    th{color:var(--muted);font-weight:600}
+    @media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.student-page{padding:20px 13px 100px}.panel{padding:15px}.stat-value{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+      <a class="header-cta" href="profile.html">My Profile</a>
+    </div>
+  </header>
+
+  <main class="student-page">
+    <nav class="student-nav" aria-label="Student navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="my-courses.html">My Courses</a>
+      <a class="active" href="my-progress.html">My Progress</a>
+      <a href="study-planner.html">Study Planner</a>
+      <a href="bookmarks.html">Bookmarks</a>
+      <a href="my-tests.html">My Tests</a>
+    </nav>
+
+    <section class="page-heading">
+      <h1>My Learning Progress 📊</h1>
+      <p>Understand your study habits, consistency and performance.</p>
+    </section>
+
+    <div class="notice">
+      <strong>Sample analytics:</strong> All figures and charts on this page are demonstration data. Real analytics will be calculated from your study sessions, practice attempts and test results after backend integration.
+    </div>
+
+    <section class="stats-grid">
+      <article class="panel">
+        <div class="muted">Total study time</div>
+        <div class="stat-value">42h 15m</div>
+        <div class="muted">Sample total</div>
+      </article>
+      <article class="panel">
+        <div class="muted">Chapters completed</div>
+        <div class="stat-value">18</div>
+        <div class="muted">Sample completion</div>
+      </article>
+      <article class="panel">
+        <div class="muted">Questions attempted</div>
+        <div class="stat-value">1,240</div>
+        <div class="muted">Practice and tests</div>
+      </article>
+      <article class="panel">
+        <div class="muted">Overall accuracy</div>
+        <div class="stat-value">76%</div>
+        <div class="muted">Sample accuracy</div>
+      </article>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel">
+        <h3>Study time this week</h3>
+        <p class="muted">Sample hours studied each day</p>
+        <div class="bar-chart" role="img" aria-label="Sample study time chart: Monday 1.5 hours, Tuesday 2 hours, Wednesday 1 hour, Thursday 2.5 hours, Friday 1.5 hours, Saturday 3 hours, Sunday 1 hour.">
+          <div class="bar-column"><div class="bar" style="height:50%"></div><span class="bar-label">Mon</span></div>
+          <div class="bar-column"><div class="bar" style="height:67%"></div><span class="bar-label">Tue</span></div>
+          <div class="bar-column"><div class="bar" style="height:33%"></div><span class="bar-label">Wed</span></div>
+          <div class="bar-column"><div class="bar" style="height:83%"></div><span class="bar-label">Thu</span></div>
+          <div class="bar-column"><div class="bar" style="height:50%"></div><span class="bar-label">Fri</span></div>
+          <div class="bar-column"><div class="bar" style="height:100%"></div><span class="bar-label">Sat</span></div>
+          <div class="bar-column"><div class="bar" style="height:33%"></div><span class="bar-label">Sun</span></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Subject performance</h3>
+        <p class="muted">Sample accuracy by subject</p>
+        <div class="subject-row">
+          <div class="subject-row-top"><span>Physics</span><strong>72%</strong></div>
+          <div class="track"><div class="fill" style="width:72%"></div></div>
+        </div>
+        <div class="subject-row">
+          <div class="subject-row-top"><span>Chemistry</span><strong>84%</strong></div>
+          <div class="track"><div class="fill" style="width:84%"></div></div>
+        </div>
+        <div class="subject-row">
+          <div class="subject-row-top"><span>Mathematics</span><strong>65%</strong></div>
+          <div class="track"><div class="fill" style="width:65%"></div></div>
+        </div>
+        <div class="subject-row">
+          <div class="subject-row-top"><span>Biology</span><strong>91%</strong></div>
+          <div class="track"><div class="fill" style="width:91%"></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel">
+        <h3>Strengths to maintain</h3>
+        <div class="subject-row">
+          <strong>Biology — Cell Structure</strong>
+          <p class="muted">Sample accuracy: 91%</p>
+        </div>
+        <div class="subject-row">
+          <strong>Chemistry — Atomic Structure</strong>
+          <p class="muted">Sample accuracy: 84%</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Topics to improve</h3>
+        <div class="subject-row">
+          <strong>Mathematics — Trigonometry</strong>
+          <p class="muted">Sample accuracy: 48%</p>
+        </div>
+        <div class="subject-row">
+          <strong>Physics — Laws of Motion</strong>
+          <p class="muted">Sample accuracy: 56%</p>
+        </div>
+        <a href="study-planner.html">Plan your revision →</a>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top:17px">
+      <h3>Recent learning activity</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Activity</th><th>Subject</th><th>Time</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chapter revision</td><td>Physics</td><td>35 min</td><td>Completed</td></tr>
+            <tr><td>Practice questions</td><td>Chemistry</td><td>25 min</td><td>Completed</td></tr>
+            <tr><td>Concept lesson</td><td>Mathematics</td><td>40 min</td><td>In progress</td></tr>
+            <tr><td>Mock test</td><td>NEET UG</td><td>60 min</td><td>Sample attempt</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html">⌂<span>Home</span></a>
+    <a href="my-courses.html">▤<span>Learn</span></a>
+    <a href="my-tests.html">✎<span>Tests</span></a>
+    <a href="my-progress.html" aria-current="page">▥<span>Progress</span></a>
+    <a href="profile.html">◉<span>Profile</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
