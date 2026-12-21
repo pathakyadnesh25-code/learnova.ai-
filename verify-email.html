@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <meta name="description" content="Email verification information for LEARNOVA.AI accounts.">
+  <title>Verify Email | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrapper{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:40px 18px 80px}
+    .auth-card{width:100%;max-width:470px;padding:35px;border:1px solid var(--line);border-radius:22px;background:var(--surface);text-align:center}
+    .auth-icon{width:72px;height:72px;margin:0 auto 20px;display:grid;place-items:center;border-radius:22px;background:var(--surface-2);color:var(--primary);font-size:34px}
+    .auth-card h1{font-family:"Space Grotesk",sans-serif;font-size:30px;letter-spacing:-1px}
+    .auth-card>p{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.8}
+    .verification-note{margin:25px 0;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--bg);text-align:left}
+    .verification-note strong{font-size:12px}
+    .verification-note p{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.7}
+    .auth-card .button{width:100%;margin-top:12px}
+    .auth-switch{margin-top:22px;font-size:12px}
+    .auth-switch a{color:var(--primary);font-weight:700}
+    .auth-message{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
+      <a href="login.html" class="header-login">Log in</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-icon">✉</div>
+      <span class="section-kicker">EMAIL VERIFICATION</span>
+      <h1>Check your <span class="gradient-text">inbox.</span></h1>
+      <p>When registration is connected, LEARNOVA.AI will send a verification link to the email address you provide. Follow that link to verify your account.</p>
+
+      <div class="verification-note">
+        <strong>What should you do?</strong>
+        <p>1. Open your email inbox.</p>
+        <p>2. Look for the LEARNOVA.AI verification email.</p>
+        <p>3. Open the message and follow its verification link.</p>
+        <p>4. If you cannot find it, check your spam or junk folder.</p>
+      </div>
+
+      <p class="auth-message" id="verificationMessage" role="status" aria-live="polite">
+        Email verification is not connected yet. No verification email has been sent.
+      </p>
+
+      <button class="button button-primary" id="resendButton" type="button">Resend verification email</button>
+      <p class="auth-switch"><a href="login.html">Go to login</a></p>
+      <p class="auth-switch"><a href="index.html">← Back to home</a></p>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+"use strict";
+document.getElementById("resendButton").addEventListener("click", () => {
+  document.getElementById("verificationMessage").textContent =
+    "Resending is not available yet. Email verification will be activated after Supabase authentication is integrated.";
+});
+</script>
+</body>
+</html>
