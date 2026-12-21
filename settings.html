@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <title>Settings | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1000px;margin:auto;padding:28px 18px 100px}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .heading{margin-bottom:22px}
+    .heading h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
+    .muted{font-size:13px;color:var(--muted)}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:17px}
+    .setting-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+    .setting-row:last-child{border-bottom:0}
+    .setting-info{flex:1;min-width:0}
+    .setting-info strong{display:block;margin-bottom:5px}
+    .setting-control select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);max-width:150px}
+    .switch{width:46px;height:26px;position:relative;display:inline-block;flex-shrink:0}
+    .switch input{opacity:0;width:0;height:0}
+    .switch span{position:absolute;inset:0;background:#777;border-radius:30px;cursor:pointer;transition:.2s}
+    .switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+    .switch input:checked+span{background:var(--primary)}
+    .switch input:checked+span:before{transform:translateX(20px)}
+    .switch input:focus-visible+span{outline:3px solid #b58aff;outline-offset:3px}
+    .notice{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    .btn{padding:11px 15px;border:0;border-radius:10px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+    .btn.danger{background:#a93245}
+    @media(max-width:560px){.student-page{padding:20px 13px 100px}.panel{padding:15px}.setting-row{align-items:flex-start}.setting-control select{max-width:125px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a>
+  </nav>
+  <div class="header-actions">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+    <a class="header-cta" href="profile.html">My Profile</a>
+  </div>
+</header>
+
+<main class="student-page">
+  <nav class="student-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="my-progress.html">My Progress</a>
+    <a href="study-planner.html">Study Planner</a>
+    <a href="bookmarks.html">Bookmarks</a>
+    <a href="my-tests.html">My Tests</a>
+  </nav>
+
+  <section class="heading">
+    <h1>Account Settings ⚙️</h1>
+    <p>Customise your LEARNOVA.AI experience.</p>
+  </section>
+
+  <div class="notice">
+    Preferences on this page are stored in your browser. Account security, notification delivery and cross-device preferences will be connected after backend integration.
+  </div>
+
+  <section class="panel">
+    <h2>Appearance</h2>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Dark / Light theme</strong>
+        <span class="muted">Switch between the Purple Galaxy dark theme and light theme.</span>
+      </div>
+      <div class="setting-control">
+        <select id="themePreference" aria-label="Theme preference">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Language</strong>
+        <span class="muted">Choose your preferred learning language.</span>
+      </div>
+      <div class="setting-control">
+        <select id="languagePreference" aria-label="Language preference">
+          <option value="en">English</option>
+          <option value="hi">Hindi (planned)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Learning preferences</h2>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Study reminders</strong>
+        <span class="muted">Preference for future study reminder notifications.</span>
+      </div>
+      <label class="switch">
+        <input id="studyReminders" type="checkbox">
+        <span></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Weekly progress summary</strong>
+        <span class="muted">Preference for a weekly learning summary.</span>
+      </div>
+      <label class="switch">
+        <input id="weeklySummary" type="checkbox">
+        <span></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Low-data mode</strong>
+        <span class="muted">Preference for reduced data usage where supported.</span>
+      </div>
+      <label class="switch">
+        <input id="lowDataMode" type="checkbox">
+        <span></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Privacy and account</h2>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Profile information</strong>
+        <span class="muted">Review your personal details.</span>
+      </div>
+      <a href="profile.html">Open profile →</a>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Password assistance</strong>
+        <span class="muted">Use the password recovery process.</span>
+      </div>
+      <a href="forgot-password.html">Reset password →</a>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Subscription</strong>
+        <span class="muted">View your membership information.</span>
+      </div>
+      <a href="subscription.html">View subscription →</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Save preferences</h2>
+    <p class="muted">Your choices will be saved locally in this browser.</p>
+    <button id="saveSettings" class="btn" type="button">Save settings</button>
+    <p id="saveMessage" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Reset demo preferences</h2>
+    <p class="muted">This resets only the preferences stored by this settings page. It does not delete your profile, planner or bookmarks.</p>
+    <button id="resetSettings" class="btn danger" type="button">Reset settings</button>
+  </section>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="dashboard.html">⌂<span>Home</span></a>
+  <a href="my-courses.html">▤<span>Learn</span></a>
+  <a href="my-tests.html">✎<span>Tests</span></a>
+  <a href="my-progress.html">▥<span>Progress</span></a>
+  <a href="profile.html">◉<span>Profile</span></a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+(() => {
+  const KEY = "learnova_settings_demo_v1";
+  const ids = ["themePreference","languagePreference","studyReminders","weeklySummary","lowDataMode"];
+  const controls = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+
+  function applyTheme(theme) {
+    const safeTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = safeTheme;
+    document.body.dataset.theme = safeTheme;
+
+    // Use the shared theme button so the existing site theme system stays in sync.
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    if (currentTheme !== safeTheme) {
+      document.documentElement.setAttribute("data-theme", safeTheme);
+    }
+  }
+
+  function loadSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!saved || typeof saved !== "object") return;
+
+      ids.forEach(id => {
+        if (!(id in saved)) return;
+        if (controls[id].type === "checkbox") {
+          controls[id].checked = saved[id] === true;
+        } else if ([...controls[id].options].some(option => option.value === saved[id])) {
+          controls[id].value = saved[id];
+        }
+      });
+    } catch {}
+  }
+
+  function saveSettings() {
+    const settings = {};
+    ids.forEach(id => {
+      settings[id] = controls[id].type === "checkbox"
+        ? controls[id].checked
+        : controls[id].value;
+    });
+
+    try {
+      localStorage.setItem(KEY, JSON.stringify(settings));
+      applyTheme(settings.themePreference);
+      document.getElementById("saveMessage").textContent =
+        "Your demo preferences have been saved in this browser.";
+    } catch {
+      document.getElementById("saveMessage").textContent =
+        "Could not save settings. Check your browser storage.";
+    }
+  }
+
+  loadSettings();
+  applyTheme(controls.themePreference.value);
+
+  document.getElementById("saveSettings").addEventListener("click", saveSettings);
+
+  document.getElementById("resetSettings").addEventListener("click", () => {
+    if (!confirm("Reset the preferences saved by this settings page?")) return;
+
+    localStorage.removeItem(KEY);
+    controls.themePreference.value = "dark";
+    controls.languagePreference.value = "en";
+    controls.studyReminders.checked = false;
+    controls.weeklySummary.checked = false;
+    controls.lowDataMode.checked = false;
+    applyTheme("dark");
+    document.getElementById("saveMessage").textContent = "Demo settings have been reset.";
+  });
+
+  controls.themePreference.addEventListener("change", () => {
+    applyTheme(controls.themePreference.value);
+  });
+})();
+</script>
+</body>
+</html>
