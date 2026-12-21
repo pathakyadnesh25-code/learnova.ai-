@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Explore subjects and learning resources on LEARNOVA.AI.">
+  <title>Subjects | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learning-page{padding:35px 0 110px}
+    .learning-hero{padding:28px;border:1px solid rgba(168,85,247,.25);border-radius:22px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.07));margin-bottom:25px}
+    .learning-hero h1{margin:0 0 10px;font-size:clamp(27px,5vw,42px)}
+    .learning-hero p{max-width:680px;opacity:.8;margin:0}
+    .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .filter-chip{border:1px solid rgba(168,85,247,.35);background:rgba(113,56,216,.10);padding:9px 15px;border-radius:30px;color:inherit;cursor:pointer}
+    .filter-chip.active{background:#7138D8;color:white}
+    .exam-section{margin:28px 0}
+    .exam-section h2{font-size:21px;margin-bottom:14px}
+    .subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .subject-card{display:block;text-decoration:none;color:inherit;padding:20px;border:1px solid rgba(168,85,247,.23);border-radius:18px;background:rgba(255,255,255,.035);transition:.2s}
+    .subject-card:hover{transform:translateY(-3px);border-color:#A855F7}
+    .subject-icon{font-size:27px;margin-bottom:12px}
+    .subject-card h3{margin:0 0 7px;font-size:18px}
+    .subject-card p{font-size:13px;opacity:.72;margin:0 0 13px}
+    .subject-meta{font-size:12px;opacity:.7}
+    .empty-state{display:none;padding:25px;text-align:center;opacity:.7}
+    .mobile-learning-nav{display:none}
+    @media(max-width:700px){.learning-page{padding-top:20px}.learning-hero{padding:22px}.mobile-learning-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25);backdrop-filter:blur(15px)}.mobile-learning-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-learning-nav span{display:block;font-size:19px;margin-bottom:3px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="features.html">Features</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="profile.html">Profile</a>
+      <button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="container learning-page">
+  <section class="learning-hero">
+    <p style="color:#C4A7FF;font-weight:700;margin-bottom:8px">YOUR LEARNING LIBRARY</p>
+    <h1>Choose your subject</h1>
+    <p>Select your examination and subject to explore chapters, notes, formulas, practice questions, previous-year questions and revision resources.</p>
+  </section>
+
+  <label for="subjectSearch"><strong>Search subjects or examinations</strong></label>
+  <input id="subjectSearch" type="search" placeholder="Example: JEE Physics, NEET Biology..." style="width:100%;padding:14px;margin-top:9px;border-radius:12px;border:1px solid rgba(168,85,247,.35);background:rgba(255,255,255,.05);color:inherit">
+
+  <div class="filter-row" id="examFilters">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="engineering">Engineering</button>
+    <button class="filter-chip" data-filter="medical">Medical</button>
+    <button class="filter-chip" data-filter="state">State Board</button>
+    <button class="filter-chip" data-filter="cbse">CBSE</button>
+    <button class="filter-chip" data-filter="icse">ICSE</button>
+  </div>
+
+  <div id="subjectSections">
+    <section class="exam-section" data-category="engineering">
+      <h2>Engineering Entrance Examinations</h2>
+      <div class="subject-grid">
+        <a class="subject-card" href="chapters.html?exam=jee-main&amp;subject=Physics" data-search="jee main physics engineering">
+          <div class="subject-icon">⚛️</div><h3>JEE Main — Physics</h3><p>Mechanics, electricity, optics, modern physics and more.</p><div class="subject-meta">Explore Physics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=jee-main&amp;subject=Chemistry" data-search="jee main chemistry engineering">
+          <div class="subject-icon">🧪</div><h3>JEE Main — Chemistry</h3><p>Physical, organic and inorganic chemistry.</p><div class="subject-meta">Explore Chemistry chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=jee-main&amp;subject=Mathematics" data-search="jee main mathematics maths engineering">
+          <div class="subject-icon">📐</div><h3>JEE Main — Mathematics</h3><p>Algebra, calculus, coordinate geometry and more.</p><div class="subject-meta">Explore Mathematics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=jee-advanced&amp;subject=Physics" data-search="jee advanced physics">
+          <div class="subject-icon">🚀</div><h3>JEE Advanced — Physics</h3><p>Concept-focused advanced physics preparation.</p><div class="subject-meta">Explore Physics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=jee-advanced&amp;subject=Chemistry" data-search="jee advanced chemistry">
+          <div class="subject-icon">🧬</div><h3>JEE Advanced — Chemistry</h3><p>Advanced chemistry concepts and problem solving.</p><div class="subject-meta">Explore Chemistry chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=jee-advanced&amp;subject=Mathematics" data-search="jee advanced mathematics">
+          <div class="subject-icon">📊</div><h3>JEE Advanced — Mathematics</h3><p>Higher-level mathematical concepts and problems.</p><div class="subject-meta">Explore Mathematics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcm&amp;subject=Physics" data-search="mht cet pcm physics">
+          <div class="subject-icon">⚡</div><h3>MHT-CET PCM — Physics</h3><p>Physics preparation for the PCM group.</p><div class="subject-meta">Explore Physics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcm&amp;subject=Chemistry" data-search="mht cet pcm chemistry">
+          <div class="subject-icon">🧫</div><h3>MHT-CET PCM — Chemistry</h3><p>Chemistry preparation for the PCM group.</p><div class="subject-meta">Explore Chemistry chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcm&amp;subject=Mathematics" data-search="mht cet pcm mathematics">
+          <div class="subject-icon">📏</div><h3>MHT-CET PCM — Mathematics</h3><p>Mathematics preparation for the PCM group.</p><div class="subject-meta">Explore Mathematics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcb&amp;subject=Physics" data-search="mht cet pcb physics">
+          <div class="subject-icon">⚛️</div><h3>MHT-CET PCB — Physics</h3><p>Physics preparation for the PCB group.</p><div class="subject-meta">Explore Physics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcb&amp;subject=Chemistry" data-search="mht cet pcb chemistry">
+          <div class="subject-icon">🧪</div><h3>MHT-CET PCB — Chemistry</h3><p>Chemistry preparation for the PCB group.</p><div class="subject-meta">Explore Chemistry chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=mht-cet-pcb&amp;subject=Biology" data-search="mht cet pcb biology">
+          <div class="subject-icon">🌱</div><h3>MHT-CET PCB — Biology</h3><p>Biology preparation for the PCB group.</p><div class="subject-meta">Explore Biology chapters →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-section" data-category="medical">
+      <h2>Medical Entrance Examination</h2>
+      <div class="subject-grid">
+        <a class="subject-card" href="chapters.html?exam=neet-ug&amp;subject=Physics" data-search="neet ug physics medical">
+          <div class="subject-icon">⚛️</div><h3>NEET UG — Physics</h3><p>Physics concepts, numericals and exam preparation.</p><div class="subject-meta">Explore Physics chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=neet-ug&amp;subject=Chemistry" data-search="neet ug chemistry medical">
+          <div class="subject-icon">🧪</div><h3>NEET UG — Chemistry</h3><p>Physical, organic and inorganic chemistry.</p><div class="subject-meta">Explore Chemistry chapters →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=neet-ug&amp;subject=Biology" data-search="neet ug biology medical">
+          <div class="subject-icon">🧬</div><h3>NEET UG — Biology</h3><p>Botany, zoology and life science concepts.</p><div class="subject-meta">Explore Biology chapters →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-section" data-category="state">
+      <h2>Maharashtra State Board</h2>
+      <div class="subject-grid">
+        <a class="subject-card" href="chapters.html?exam=maharashtra-8&amp;subject=All" data-search="maharashtra board class 8 standard 8">
+          <div class="subject-icon">📘</div><h3>Standard 8</h3><p>Explore your Class 8 subjects and chapters.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=maharashtra-9&amp;subject=All" data-search="maharashtra board class 9 standard 9">
+          <div class="subject-icon">📗</div><h3>Standard 9</h3><p>Explore your Class 9 subjects and chapters.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=maharashtra-10&amp;subject=All" data-search="maharashtra board class 10 standard 10">
+          <div class="subject-icon">📕</div><h3>Standard 10</h3><p>Explore your Class 10 subjects and chapters.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-section" data-category="cbse">
+      <h2>CBSE</h2>
+      <div class="subject-grid">
+        <a class="subject-card" href="chapters.html?exam=cbse-8&amp;subject=All" data-search="cbse class 8 standard 8">
+          <div class="subject-icon">📘</div><h3>CBSE — Class 8</h3><p>Explore Class 8 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=cbse-9&amp;subject=All" data-search="cbse class 9 standard 9">
+          <div class="subject-icon">📗</div><h3>CBSE — Class 9</h3><p>Explore Class 9 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=cbse-10&amp;subject=All" data-search="cbse class 10 standard 10">
+          <div class="subject-icon">📕</div><h3>CBSE — Class 10</h3><p>Explore Class 10 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-section" data-category="icse">
+      <h2>ICSE</h2>
+      <div class="subject-grid">
+        <a class="subject-card" href="chapters.html?exam=icse-8&amp;subject=All" data-search="icse class 8 standard 8">
+          <div class="subject-icon">📘</div><h3>ICSE — Class 8</h3><p>Explore Class 8 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=icse-9&amp;subject=All" data-search="icse class 9 standard 9">
+          <div class="subject-icon">📗</div><h3>ICSE — Class 9</h3><p>Explore Class 9 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+        <a class="subject-card" href="chapters.html?exam=icse-10&amp;subject=All" data-search="icse class 10 standard 10">
+          <div class="subject-icon">📕</div><h3>ICSE — Class 10</h3><p>Explore Class 10 learning resources.</p><div class="subject-meta">Explore subjects →</div>
+        </a>
+      </div>
+    </section>
+  </div>
+  <p class="empty-state" id="emptyState">No matching subjects found. Try another search.</p>
+</main>
+
+<nav class="mobile-learning-nav" aria-label="Mobile navigation">
+  <a href="index.html"><span>⌂</span>Home</a>
+  <a href="subjects.html"><span>▦</span>Learn</a>
+  <a href="test-series.html"><span>✎</span>Tests</a>
+  <a href="my-progress.html"><span>▥</span>Progress</a>
+  <a href="profile.html"><span>♙</span>Profile</a>
+</nav>
+
+<footer class="footer">
+  <div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div>
+</footer>
+
+<script src="script.js" defer></script>
+<script>
+(function(){
+  const search=document.getElementById("subjectSearch");
+  const cards=[...document.querySelectorAll(".subject-card")];
+  const sections=[...document.querySelectorAll(".exam-section")];
+  const filters=[...document.querySelectorAll(".filter-chip")];
+  let category="all";
+  function update(){
+    const term=search.value.toLowerCase().trim();
+    let visible=0;
+    cards.forEach(card=>{
+      const section=card.closest(".exam-section");
+      const matchesCategory=category==="all"||section.dataset.category===category;
+      const matchesText=(card.innerText+" "+(card.dataset.search||"")).toLowerCase().includes(term);
+      card.style.display=matchesCategory&&matchesText?"block":"none";
+      if(matchesCategory&&matchesText)visible++;
+    });
+    sections.forEach(section=>{
+      section.style.display=[...section.querySelectorAll(".subject-card")].some(card=>card.style.display!=="none")?"block":"none";
+    });
+    document.getElementById("emptyState").style.display=visible?"none":"block";
+  }
+  search.addEventListener("input",update);
+  filters.forEach(button=>button.addEventListener("click",()=>{
+    filters.forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    category=button.dataset.filter;
+    update();
+  }));
+  const themeButton=document.getElementById("themeToggle");
+  themeButton.addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem("learnova_theme",next);
+  });
+  const saved=localStorage.getItem("learnova_theme");
+  if(saved)document.documentElement.dataset.theme=saved;
+})();
+</script>
+</body>
+</html>
