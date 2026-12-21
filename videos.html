@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080512">
+<meta name="description" content="Explore video lessons and learning resources on LEARNOVA.AI.">
+<title>Video Lessons | LEARNOVA.AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.video-page{padding:30px 0 110px}
+.video-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
+.video-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
+.video-hero p{opacity:.75}
+.breadcrumb{font-size:13px;opacity:.7}
+.video-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.video-toolbar input{flex:1;min-width:180px;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
+.video-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.video-filter{padding:8px 13px;border:1px solid rgba(168,85,247,.3);border-radius:30px;background:transparent;color:inherit;cursor:pointer}
+.video-filter.active{background:#7138D8;color:white}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.video-card{overflow:hidden;border:1px solid rgba(168,85,247,.22);border-radius:17px;background:rgba(255,255,255,.035)}
+.video-thumb{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#32136D,#17112D 65%,#126071);font-size:43px}
+.video-body{padding:15px}
+.video-body h3{font-size:16px;margin:8px 0}
+.video-body p{font-size:12px;opacity:.7;line-height:1.6}
+.video-meta{font-size:11px;opacity:.65;margin:10px 0}
+.video-actions{display:flex;gap:8px;flex-wrap:wrap}
+.video-actions button,.video-actions a{cursor:pointer;text-decoration:none}
+.video-status{font-size:11px;color:#8DEBFF}
+.empty-state{display:none;text-align:center;padding:25px;opacity:.7}
+.video-note{font-size:12px;opacity:.65;margin-top:18px}
+.mobile-nav{display:none}
+@media(max-width:700px){.video-page{padding-top:18px}.video-grid{grid-template-columns:1fr}.video-toolbar input{min-width:100%;box-sizing:border-box}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="container navbar">
+<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a></nav>
+<div class="nav-actions"><a class="btn btn-outline" href="subjects.html">Subjects</a><button class="btn btn-secondary" id="themeToggle" type="button">☼</button><button class="menu-toggle" type="button" aria-label="Open menu">☰</button></div>
+</div>
+</header>
+
+<main class="container video-page">
+<section class="video-hero">
+<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / Videos</div>
+<p style="color:#C4A7FF;font-weight:700">WATCH AND UNDERSTAND</p>
+<h1 id="videoTitle">Video Lessons</h1>
+<p id="videoSubtitle">Learn concepts through carefully organised video lessons.</p>
+<a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
+</section>
+
+<div class="video-toolbar">
+<input id="videoSearch" type="search" placeholder="Search video lessons...">
+</div>
+
+<div class="video-filters">
+<button class="video-filter active" data-category="all">All</button>
+<button class="video-filter" data-category="physics">Physics</button>
+<button class="video-filter" data-category="chemistry">Chemistry</button>
+<button class="video-filter" data-category="mathematics">Mathematics</button>
+<button class="video-filter" data-category="biology">Biology</button>
+</div>
+
+<div class="video-grid" id="videoGrid"></div>
+<div class="empty-state" id="emptyState">No video lessons match your search.</div>
+<p class="video-note">These are sample lesson entries. Verified video URLs, creator details and lesson durations will be added after content curation. LEARNOVA.AI will link to videos; it does not claim ownership of third-party videos.</p>
+</main>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+</nav>
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<script src="script.js" defer></script>
+<script>
+(function(){
+const p=new URLSearchParams(location.search);
+const exam=p.get("exam")||"jee-main";
+const subject=p.get("subject")||"Physics";
+const chapter=p.get("chapter")||"Selected Chapter";
+const number=p.get("number")||"1";
+document.getElementById("videoTitle").textContent=chapter+" — Video Lessons";
+document.getElementById("videoSubtitle").textContent=exam.toUpperCase().replaceAll("-"," ")+" · "+subject+" · Chapter "+number;
+const base="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
+const full=base+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
+document.getElementById("chapterBack").href="chapters.html"+base;
+document.getElementById("backLearning").href="chapter-learning.html"+full;
+
+const videoData=[
+{title:"Understanding the Basics",category:"physics",description:"Introduction to fundamental concepts and terminology.",duration:"Sample lesson",url:"",icon:"⚛️"},
+{title:"Concept Explanation and Examples",category:"physics",description:"Learn how to apply concepts to simple examples.",duration:"Sample lesson",url:"",icon:"📘"},
+{title:"Important Reactions and Concepts",category:"chemistry",description:"Explore essential chemistry concepts and their applications.",duration:"Sample lesson",url:"",icon:"🧪"},
+{title:"Problem Solving Techniques",category:"mathematics",description:"Build your mathematical problem-solving approach.",duration:"Sample lesson",url:"",icon:"📐"},
+{title:"Introduction to Biological Concepts",category:"biology",description:"Understand important biological structures and processes.",duration:"Sample lesson",url:"",icon:"🧬"}
+];
+const grid=document.getElementById("videoGrid");
+const search=document.getElementById("videoSearch");
+let category="all";
+function render(){
+const term=search.value.toLowerCase().trim();
+const items=videoData.filter(v=>(category==="all"||v.category===category)&&(v.title+" "+v.description+" "+v.category).toLowerCase().includes(term));
+grid.innerHTML="";
+items.forEach((v,index)=>{
+const card=document.createElement("article");card.className="video-card";
+const thumb=document.createElement("div");thumb.className="video-thumb";thumb.textContent=v.icon;
+const body=document.createElement("div");body.className="video-body";
+const cat=document.createElement("div");cat.className="video-status";cat.textContent=v.category.toUpperCase();
+const title=document.createElement("h3");title.textContent=v.title;
+const desc=document.createElement("p");desc.textContent=v.description;
+const meta=document.createElement("div");meta.className="video-meta";meta.textContent=v.duration+" · "+chapter;
+const actions=document.createElement("div");actions.className="video-actions";
+const watch=document.createElement("a");watch.className="btn btn-primary";watch.textContent="Video Coming Soon";watch.href="#";
+watch.addEventListener("click",e=>{e.preventDefault();alert("This lesson video will be available after video links are added.");});
+const status=document.createElement("button");status.className="btn btn-outline";status.type="button";
+const key="learnova_video_watched_"+exam+"_"+subject+"_"+chapter+"_"+index;
+function updateStatus(){status.textContent=localStorage.getItem(key)==="true"?"Watched ✓":"Mark Watched";}
+updateStatus();
+status.addEventListener("click",()=>{const done=localStorage.getItem(key)==="true";localStorage.setItem(key,String(!done));updateStatus();});
+actions.append(watch,status);body.append(cat,title,desc,meta,actions);card.append(thumb,body);grid.appendChild(card);
+});
+document.getElementById("emptyState").style.display=items.length?"none":"block";
+}
+search.addEventListener("input",render);
+document.querySelectorAll(".video-filter").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll(".video-filter").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");category=btn.dataset.category;render();
+}));
+document.getElementById("themeToggle").addEventListener("click",()=>{
+const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
+});
+const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
+render();
+})();
+</script>
+</body>
+</html>
