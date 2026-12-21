@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Admin Login | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-login-page{min-height:75vh;display:grid;place-items:center;padding:25px 15px 100px}
+    .admin-login-card{width:100%;max-width:460px;padding:30px;border:1px solid var(--line,#7774);border-radius:22px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .admin-symbol{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:rgba(139,92,246,.18);font-size:27px;margin-bottom:20px}
+    .admin-login-card h1{font-size:28px;margin:0 0 8px}
+    .admin-login-card>p{opacity:.7;line-height:1.6;margin-bottom:23px}
+    .admin-field{margin-bottom:17px}
+    .admin-field label{display:block;font-weight:650;margin-bottom:8px;font-size:14px}
+    .admin-field input{width:100%;padding:13px 14px;border:1px solid var(--line,#7774);border-radius:11px;background:transparent;color:inherit;font-size:15px}
+    .admin-field input:focus{outline:2px solid #8b5cf6;outline-offset:2px}
+    .admin-submit{width:100%;padding:14px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:15px;font-weight:750;cursor:pointer}
+    .admin-submit:hover{background:#7543dc}
+    .admin-alert{padding:13px;border-radius:11px;background:rgba(245,158,11,.13);font-size:13px;line-height:1.6;margin-bottom:20px}
+    .admin-message{font-size:13px;line-height:1.5;margin-top:15px;display:none}
+    .admin-back{display:inline-block;margin-top:19px;color:inherit;font-size:14px}
+    .admin-footer{text-align:center;font-size:12px;opacity:.6;margin-top:23px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="header-cta" href="login.html">Student Login</a>
+  </header>
+
+  <main class="admin-login-page">
+    <section class="admin-login-card">
+      <div class="admin-symbol">🔐</div>
+      <h1>Admin Portal</h1>
+      <p>Sign-in interface for authorised LEARNOVA.AI platform administrators.</p>
+
+      <div class="admin-alert">
+        <strong>Development mode:</strong> Secure admin authentication is not connected yet. This demonstration does not grant real administrative access.
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminEmail">Admin email</label>
+          <input type="email" id="adminEmail" placeholder="admin@example.com" autocomplete="username" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password" required>
+        </div>
+
+        <button class="admin-submit" type="submit">Continue to admin demo</button>
+        <p class="admin-message" id="adminMessage" role="status"></p>
+      </form>
+
+      <a class="admin-back" href="index.html">← Back to LEARNOVA.AI</a>
+      <div class="admin-footer">LEARNOVA.AI · Administration Interface</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("adminLoginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const message = document.getElementById("adminMessage");
+      message.style.display = "block";
+      message.textContent = "Demo only: secure admin authentication is not available yet. No credentials were verified and no admin session was created.";
+      message.style.color = "#d97706";
+    });
+  </script>
+</body>
+</html>
