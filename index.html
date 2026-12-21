@@ -4,904 +4,856 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b24">
+  <meta name="theme-color" content="#080512">
   <meta name="description" content="LEARNOVA.AI — A new era of learning. Learn smarter, practise better and track your academic progress.">
   <meta name="application-name" content="LEARNOVA.AI">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
+  <meta name="color-scheme" content="dark light">
   <title>LEARNOVA.AI | A New Era of Learning</title>
-
-  <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
   <style>
-    /* =====================================
-       LEARNOVA.AI ANIMATED HERO EXPERIENCE
-    ====================================== */
+    :root {
+      --hero-purple: #a855f7;
+      --hero-cyan: #62e5ff;
+      --hero-pink: #ff63c3;
+      --hero-bg: #080512;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+    }
 
     .hero {
       position: relative;
-      isolation: isolate;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-    }
-
-    .hero-visual {
-      position: relative;
+      min-height: 690px;
+      padding: 85px 0 70px;
+      display: flex;
+      align-items: center;
       isolation: isolate;
       overflow: hidden;
-      min-height: 430px;
-    }
-
-    .galaxy-scene {
-      position: absolute;
-      inset: -25px;
-      z-index: 0;
-      overflow: hidden;
-      border-radius: 30px;
-      pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 50%, rgba(112, 55, 210, .22), transparent 65%),
-        radial-gradient(ellipse at 80% 20%, rgba(37, 91, 180, .15), transparent 55%);
+        radial-gradient(ellipse at 70% 45%, rgba(110,48,190,.17), transparent 48%),
+        radial-gradient(ellipse at 10% 80%, rgba(0,190,255,.09), transparent 45%),
+        var(--hero-bg);
     }
 
-    #learnovaGalaxy {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .galaxy-nebula {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: .28;
-      background: #853bff;
-      left: 35%;
-      top: 28%;
-      animation: nebulaFloat 12s ease-in-out infinite alternate;
-    }
-
-    .galaxy-nebula.nebula-two {
-      width: 190px;
-      height: 190px;
-      background: #286de8;
-      left: 65%;
-      top: 60%;
-      animation-delay: -5s;
-    }
-
-    .galaxy-core {
-      position: absolute;
-      width: 115px;
-      height: 115px;
-      border-radius: 50%;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -50%);
-      background:
-        radial-gradient(circle at 35% 30%, #f4eaff, #b78aff 18%, #7335d8 48%, #241047 75%);
-      box-shadow:
-        0 0 30px rgba(164, 102, 255, .75),
-        0 0 85px rgba(117, 60, 220, .55),
-        0 0 150px rgba(117, 60, 220, .2);
-      animation: corePulse 5s ease-in-out infinite;
-      transition: background 1s ease, box-shadow 1s ease;
-    }
-
-    .galaxy-core::before,
-    .galaxy-core::after {
+    .hero::before,
+    .hero::after {
       content: "";
       position: absolute;
-      inset: -25px;
-      border: 1px solid rgba(195, 157, 255, .35);
       border-radius: 50%;
-      transform: rotateX(68deg);
-      animation: coreRing 12s linear infinite;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: -1;
     }
 
-    .galaxy-core::after {
-      inset: -43px;
-      border-color: rgba(131, 164, 255, .2);
-      animation-duration: 19s;
-      animation-direction: reverse;
-    }
-
-    .galaxy-orbit {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      width: 290px;
-      height: 125px;
-      border: 1px solid rgba(181, 142, 255, .32);
-      border-radius: 50%;
-      transform: translate(-50%, -50%) rotate(-25deg);
-      animation: galaxyOrbit 18s linear infinite;
-    }
-
-    .galaxy-orbit.orbit-b {
+    .hero::before {
       width: 350px;
-      height: 155px;
-      transform: translate(-50%, -50%) rotate(42deg);
-      animation-duration: 24s;
-      border-color: rgba(93, 156, 255, .25);
+      height: 350px;
+      background: rgba(139,50,255,.13);
+      top: -120px;
+      right: 5%;
+      animation: heroGlow 9s ease-in-out infinite alternate;
     }
 
-    .galaxy-orbit.orbit-c {
-      width: 420px;
-      height: 190px;
-      transform: translate(-50%, -50%) rotate(80deg);
-      animation-duration: 32s;
-      border-color: rgba(205, 143, 255, .16);
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      background: rgba(0,195,255,.10);
+      bottom: -140px;
+      left: 15%;
+      animation: heroGlow 11s ease-in-out infinite alternate-reverse;
     }
 
-    .galaxy-orbit span {
-      position: absolute;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      top: 50%;
-      right: -5px;
-      background: #d9baff;
-      box-shadow: 0 0 15px #a66cff, 0 0 30px #a66cff;
+    @keyframes heroGlow {
+      from { transform: translate(0,0) scale(.85); }
+      to { transform: translate(35px,-25px) scale(1.2); }
     }
 
-    .galaxy-orbit.orbit-b span {
-      background: #8bc4ff;
-      box-shadow: 0 0 15px #4d9dff;
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 35px;
     }
 
-    .galaxy-label {
-      position: absolute;
-      left: 50%;
-      top: calc(48% + 105px);
-      transform: translateX(-50%);
-      color: rgba(225, 207, 255, .8);
-      font-size: 10px;
-      letter-spacing: 3px;
-      white-space: nowrap;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
+    .hero-content { position: relative; z-index: 4; }
 
-    /* Examination selector */
-
-    .hero-exam-selector {
-      margin-top: 28px;
-      max-width: 530px;
-    }
-
-    .hero-exam-selector > p {
-      margin: 0 0 12px;
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(168,85,247,.35);
+      background: rgba(168,85,247,.10);
+      border-radius: 50px;
+      color: #d9bdff;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      opacity: .7;
     }
 
-    .hero-exam-buttons {
+    .hero-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #62e5ff;
+      box-shadow: 0 0 12px #62e5ff;
+    }
+
+    .hero-content h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      font-weight: 850;
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(100deg,#b47aff,#62e5ff,#ff78c9);
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: gradientFlow 6s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 200% center; }
+    }
+
+    .hero-description {
+      max-width: 560px;
+      color: var(--text-muted, #aaa2bb);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 13px;
+      margin-top: 28px;
     }
 
-    .hero-exam-button {
-      padding: 9px 14px;
-      border: 1px solid rgba(167, 126, 255, .28);
-      border-radius: 30px;
-      background: rgba(112, 67, 175, .1);
-      color: inherit;
-      font: inherit;
+    .hero-buttons .btn {
+      padding: 14px 22px;
+      border-radius: 12px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 35px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 22px;
+      color: var(--text-primary, #fff);
+    }
+
+    .hero-stat span {
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .25s ease;
-      backdrop-filter: blur(10px);
+      opacity: .65;
     }
 
-    .hero-exam-button:hover {
-      border-color: #a77aff;
-      transform: translateY(-2px);
-      background: rgba(135, 83, 220, .2);
-    }
+    /* Examination animation stage */
 
-    .hero-exam-button.active {
-      background: linear-gradient(120deg, #7135c9, #a04be7);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 5px 22px rgba(139, 72, 224, .35);
-    }
-
-    .hero-scene-description {
-      margin-top: 12px;
-      min-height: 20px;
-      font-size: 12px;
-      opacity: .7;
-    }
-
-    /* Examination-specific colour changes */
-
-    .hero-visual[data-scene="neet"] .galaxy-core {
-      background:
-        radial-gradient(circle at 35% 30%, #eafff5, #74e8b2 20%, #168e9d 55%, #123e5d 80%);
-      box-shadow:
-        0 0 35px rgba(73, 236, 180, .7),
-        0 0 100px rgba(39, 174, 190, .35);
-    }
-
-    .hero-visual[data-scene="jee"] .galaxy-core,
-    .hero-visual[data-scene="mhtcet"] .galaxy-core {
-      background:
-        radial-gradient(circle at 35% 30%, #f4f4ff, #92aaff 20%, #5354d9 55%, #171b55 80%);
-      box-shadow:
-        0 0 35px rgba(112, 144, 255, .8),
-        0 0 100px rgba(76, 96, 222, .4);
-    }
-
-    .hero-visual[data-scene="boards"] .galaxy-core {
-      background:
-        radial-gradient(circle at 35% 30%, #fff8dc, #ffd57a 20%, #db8a39 55%, #64351e 80%);
-      box-shadow:
-        0 0 35px rgba(255, 190, 87, .75),
-        0 0 100px rgba(238, 143, 56, .35);
-    }
-
-    .hero-visual[data-scene="jee"] .galaxy-nebula,
-    .hero-visual[data-scene="mhtcet"] .galaxy-nebula {
-      background: #465be8;
-    }
-
-    .hero-visual[data-scene="neet"] .galaxy-nebula {
-      background: #25b99d;
-    }
-
-    .hero-visual[data-scene="boards"] .galaxy-nebula {
-      background: #d88a3a;
-    }
-
-    /* Existing preview cards above animation */
-
-    .hero-visual > .orbit,
-    .hero-visual > .hero-glow,
-    .hero-visual > .preview-card,
-    .hero-visual > .floating-chip {
+    .hero-visual {
       position: relative;
+      min-height: 500px;
+      width: 100%;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(168,85,247,.18);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 48%,rgba(112,55,205,.19),transparent 55%),
+        rgba(255,255,255,.018);
+      box-shadow: 0 25px 100px rgba(0,0,0,.25);
+    }
+
+    #learnovaGalaxy {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .scene-glow {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(circle,rgba(168,85,247,.2),transparent 70%);
+      filter: blur(12px);
+      animation: scenePulse 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes scenePulse {
+      0%,100% { transform: translate(-50%,-50%) scale(.8); opacity:.55; }
+      50% { transform: translate(-50%,-50%) scale(1.25); opacity:1; }
+    }
+
+    .scene-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 112px;
+      height: 112px;
+      transform: translate(-50%,-50%);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 43px;
+      background: radial-gradient(circle at 35% 30%,rgba(255,255,255,.23),rgba(117,52,210,.25) 45%,rgba(14,8,32,.9));
+      border: 1px solid rgba(190,143,255,.65);
+      box-shadow: 0 0 25px rgba(168,85,247,.35), inset 0 0 25px rgba(168,85,247,.2);
+      z-index: 3;
+      animation: coreFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes coreFloat {
+      0%,100% { margin-top: 0; }
+      50% { margin-top: -12px; }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 285px;
+      height: 115px;
+      border: 1px solid rgba(168,85,247,.35);
+      border-radius: 50%;
+      transform: translate(-50%,-50%) rotate(-25deg);
       z-index: 2;
+      animation: orbitRotate 12s linear infinite;
     }
 
-    .hero-visual > .orbit {
+    .orbit-ring.ring-two {
+      width: 350px;
+      height: 155px;
+      border-color: rgba(98,229,255,.27);
+      transform: translate(-50%,-50%) rotate(55deg);
+      animation-duration: 17s;
+      animation-direction: reverse;
+    }
+
+    .orbit-ring.ring-three {
+      width: 220px;
+      height: 220px;
+      border-style: dashed;
+      border-color: rgba(255,99,195,.2);
+      animation-duration: 25s;
+    }
+
+    @keyframes orbitRotate {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    .orbit-node {
       position: absolute;
+      width: 12px;
+      height: 12px;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      background: var(--hero-cyan);
+      box-shadow: 0 0 16px var(--hero-cyan);
+      transform: translate(-50%,-50%);
     }
 
-    .hero-visual > .hero-glow {
+    .scene-label {
       position: absolute;
+      z-index: 4;
+      padding: 9px 13px;
+      border: 1px solid rgba(168,85,247,.24);
+      border-radius: 12px;
+      background: rgba(15,9,32,.83);
+      backdrop-filter: blur(10px);
+      color: #eee5ff;
+      font-size: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      animation: labelFloat 5s ease-in-out infinite;
     }
 
-    .hero-visual > .preview-card {
+    @keyframes labelFloat {
+      0%,100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    .label-one { top: 20%; left: 8%; }
+    .label-two { top: 24%; right: 7%; animation-delay: 1s; }
+    .label-three { bottom: 25%; left: 7%; animation-delay: 2s; }
+    .label-four { bottom: 17%; right: 8%; animation-delay: 1.5s; }
+
+    .scene-selector {
+      position: absolute;
+      bottom: 18px;
+      left: 15px;
+      right: 15px;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .scene-button {
+      border: 1px solid rgba(168,85,247,.28);
+      color: #d9c9f5;
+      background: rgba(17,10,36,.83);
+      padding: 8px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .scene-button:hover,
+    .scene-button.active {
+      color: white;
+      border-color: #a855f7;
+      background: rgba(132,69,211,.45);
+      box-shadow: 0 0 15px rgba(168,85,247,.2);
+    }
+
+    /* Examination-specific visual scenes */
+
+    .hero-visual[data-scene="neet"] {
+      --hero-purple: #48d6a5;
+      --hero-cyan: #7fffd4;
+      --hero-pink: #7baaff;
+    }
+
+    .hero-visual[data-scene="jee"] {
+      --hero-purple: #ff9c48;
+      --hero-cyan: #70dfff;
+      --hero-pink: #d58aff;
+    }
+
+    .hero-visual[data-scene="mhtcet-pcm"] {
+      --hero-purple: #5d9cff;
+      --hero-cyan: #75e8ff;
+      --hero-pink: #a78bfa;
+    }
+
+    .hero-visual[data-scene="mhtcet-pcb"] {
+      --hero-purple: #3ed5ad;
+      --hero-cyan: #8df5cb;
+      --hero-pink: #79baff;
+    }
+
+    .hero-visual[data-scene="boards"] {
+      --hero-purple: #e8b35d;
+      --hero-cyan: #83d9ff;
+      --hero-pink: #d99aff;
+    }
+
+    .hero-visual[data-scene="neet"] .scene-core {
+      border-color: rgba(72,214,165,.75);
+      box-shadow: 0 0 30px rgba(72,214,165,.3);
+    }
+
+    .hero-visual[data-scene="jee"] .scene-core {
+      border-color: rgba(255,156,72,.75);
+      box-shadow: 0 0 30px rgba(255,156,72,.3);
+    }
+
+    .hero-visual[data-scene="boards"] .scene-core {
+      border-color: rgba(232,179,93,.75);
+      box-shadow: 0 0 30px rgba(232,179,93,.3);
+    }
+
+    .scene-description {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 5;
+      text-align: center;
+      color: #e7dcff;
+      font-size: 12px;
+      letter-spacing: .4px;
+    }
+
+    /* Additional educational sections */
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 35px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px,4vw,39px);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      opacity: .7;
+      line-height: 1.7;
+    }
+
+    .exam-section {
+      padding: 75px 0;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .exam-card {
       position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      padding: 24px;
+      border: 1px solid rgba(168,85,247,.2);
+      border-radius: 19px;
+      background: rgba(255,255,255,.035);
+      transition: transform .3s,border-color .3s,box-shadow .3s;
+      text-decoration: none;
+      color: inherit;
     }
 
-    .hero-visual > .floating-chip {
-      position: absolute;
+    .exam-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(168,85,247,.65);
+      box-shadow: 0 15px 40px rgba(91,40,160,.16);
     }
 
-    @keyframes nebulaFloat {
-      from { transform: translate(-12px, -8px) scale(.9); }
-      to { transform: translate(20px, 18px) scale(1.15); }
+    .exam-icon {
+      display: grid;
+      place-items: center;
+      width: 53px;
+      height: 53px;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      background: rgba(168,85,247,.13);
+      font-size: 26px;
     }
 
-    @keyframes corePulse {
-      0%, 100% { scale: .96; }
-      50% { scale: 1.05; }
+    .exam-card h3 { margin: 0 0 9px; font-size: 19px; }
+    .exam-card p { margin: 0; opacity: .7; font-size: 13px; line-height: 1.7; }
+    .exam-card .exam-link { margin-top: auto; padding-top: 18px; color: #c5a3ff; font-size: 13px; font-weight: 700; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 17px;
     }
 
-    @keyframes coreRing {
-      from { rotate: 0deg; }
-      to { rotate: 360deg; }
+    .feature-card {
+      padding: 23px;
+      border: 1px solid rgba(168,85,247,.17);
+      border-radius: 17px;
+      background: rgba(255,255,255,.025);
     }
 
-    @keyframes galaxyOrbit {
-      from { rotate: 0deg; }
-      to { rotate: 360deg; }
+    .feature-card .feature-icon { font-size: 27px; margin-bottom: 13px; }
+    .feature-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .feature-card p { margin: 0; font-size: 13px; line-height: 1.7; opacity: .7; }
+
+    .final-cta {
+      margin: 30px 0 75px;
+      padding: 50px 25px;
+      text-align: center;
+      border-radius: 25px;
+      border: 1px solid rgba(168,85,247,.25);
+      background: radial-gradient(circle at 50% 0%,rgba(139,80,255,.2),transparent 65%),rgba(255,255,255,.025);
     }
 
-    /* Small screens */
+    .final-cta h2 { font-size: clamp(26px,4vw,37px); margin: 0 0 12px; }
+    .final-cta p { opacity: .7; line-height: 1.7; }
 
-    @media (max-width: 768px) {
-      .hero-visual {
-        min-height: 360px;
-        margin-top: 15px;
-      }
-
-      .galaxy-core {
-        width: 85px;
-        height: 85px;
-      }
-
-      .galaxy-orbit {
-        width: 230px;
-        height: 100px;
-      }
-
-      .galaxy-orbit.orbit-b {
-        width: 280px;
-        height: 120px;
-      }
-
-      .galaxy-orbit.orbit-c {
-        width: 320px;
-        height: 145px;
-      }
-
-      .galaxy-label {
-        top: calc(48% + 80px);
-      }
-
-      .hero-exam-buttons {
-        gap: 7px;
-      }
-
-      .hero-exam-button {
-        padding: 8px 11px;
-        font-size: 11px;
-      }
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0 50px; }
+      .hero-content { text-align: center; }
+      .hero-description { margin-left: auto; margin-right: auto; }
+      .hero-buttons,.hero-stats { justify-content: center; }
+      .hero-visual { min-height: 460px; max-width: 650px; margin: auto; }
+      .exam-grid,.feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
 
-    @media (max-width: 420px) {
-      .hero-visual {
-        min-height: 320px;
-      }
-
-      .floating-chip {
-        font-size: 10px;
-      }
-
-      .galaxy-orbit.orbit-c {
-        width: 285px;
-      }
+    @media(max-width:560px) {
+      .hero { padding: 45px 0 35px; min-height: auto; }
+      .hero-inner { width: calc(100% - 28px); gap: 30px; }
+      .hero-content h1 { font-size: 42px; letter-spacing: -1.5px; }
+      .hero-description { font-size: 14px; }
+      .hero-stats { gap: 18px; }
+      .hero-stat strong { font-size: 18px; }
+      .hero-visual { min-height: 390px; border-radius: 19px; }
+      .scene-core { width: 85px; height: 85px; font-size: 34px; }
+      .orbit-ring { width: 225px; height: 95px; }
+      .orbit-ring.ring-two { width: 270px; height: 120px; }
+      .orbit-ring.ring-three { width: 170px; height: 170px; }
+      .scene-label { font-size: 10px; padding: 7px 9px; }
+      .label-one { top: 22%; left: 4%; }
+      .label-two { top: 25%; right: 4%; }
+      .label-three { bottom: 30%; left: 4%; }
+      .label-four { bottom: 23%; right: 4%; }
+      .scene-selector { bottom: 12px; gap: 5px; }
+      .scene-button { padding: 7px 9px; font-size: 10px; }
+      .exam-grid,.feature-grid { grid-template-columns: 1fr; }
+      .exam-section { padding: 48px 0; }
+      .final-cta { padding: 35px 18px; }
     }
 
-    /* Accessibility */
-
-    @media (prefers-reduced-motion: reduce) {
-      .galaxy-nebula,
-      .galaxy-core,
-      .galaxy-core::before,
-      .galaxy-core::after,
-      .galaxy-orbit {
-        animation: none !important;
-      }
-
-      .hero-exam-button {
-        transition: none;
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-<div class="app-shell">
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <a href="index.html" class="brand" aria-label="LEARNOVA.AI home">
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html">
       <span class="brand-mark">L</span>
-      <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      <span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="examinations.html" class="nav-link">Examinations</a>
-      <a href="courses.html" class="nav-link">Courses</a>
-      <a href="features.html" class="nav-link">Features</a>
-      <a href="pricing.html" class="nav-link">Pricing</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="features.html">Features</a>
+      <a href="dashboard.html">Dashboard</a>
     </nav>
 
-    <div class="header-actions">
-      <button class="icon-button" id="themeToggle" type="button"
-        aria-label="Switch colour theme" title="Switch theme">
-        <span id="themeIcon">☀</span>
-      </button>
-
-      <a href="login.html" class="header-login">Log in</a>
-      <a href="signup.html" class="button button-primary header-signup">Get started</a>
-
-      <button class="icon-button menu-toggle" id="menuToggle"
-        type="button" aria-label="Open navigation" aria-expanded="false">
-        <span>☰</span>
-      </button>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="examinations.html">Start Learning</a>
+      <button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
     </div>
-  </header>
-
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="index.html">Home</a>
-    <a href="examinations.html">Examinations</a>
-    <a href="courses.html">Courses</a>
-    <a href="features.html">Features</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="about.html">About us</a>
-    <a href="contact.html">Contact</a>
-    <a href="login.html">Log in</a>
-    <a href="signup.html">Create account</a>
   </div>
+</header>
 
-  <main>
+<main>
 
-    <!-- HERO -->
-    <section class="hero section-container">
+  <section class="hero">
+    <div class="hero-inner">
 
       <div class="hero-content">
-
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          THE FUTURE OF LEARNING STARTS HERE
+        <div class="hero-label">
+          <span class="hero-label-dot"></span>
+          THE FUTURE OF LEARNING
         </div>
 
         <h1>
-          A new era of
-          <span class="gradient-text">learning.</span>
+          Learn Smarter.<br>
+          <span class="hero-gradient-text">Achieve More.</span>
         </h1>
 
         <p class="hero-description">
-          One platform for your learning journey. Explore subjects,
-          understand concepts, practise questions and prepare for
-          your next big examination.
+          Your complete learning destination for competitive examinations
+          and school education. Explore concepts, practise questions,
+          master subjects and track your progress with LEARNOVA.AI.
         </p>
 
-        <div class="hero-actions">
-          <a href="examinations.html" class="button button-primary button-large">
-            Explore examinations <span>→</span>
-          </a>
-          <a href="features.html" class="button button-secondary button-large">
-            Discover features
-          </a>
+        <div class="hero-buttons">
+          <a href="examinations.html" class="btn btn-primary">Explore Examinations →</a>
+          <a href="courses.html" class="btn btn-outline">Explore Courses</a>
         </div>
 
-        <div class="hero-trust">
-          <span class="trust-icon">✦</span>
-          <span>Learn at your pace. Progress with purpose.</span>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>Learn</strong>
+            <span>Understand concepts</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Practise</strong>
+            <span>Build confidence</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Progress</strong>
+            <span>Track improvement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="learnovaScene" data-scene="galaxy">
+
+        <canvas id="learnovaGalaxy" aria-hidden="true"></canvas>
+
+        <div class="scene-glow"></div>
+
+        <div class="scene-description" id="sceneDescription">
+          Explore the universe of knowledge
         </div>
 
-        <!-- LIVE EXAMINATION ANIMATION SELECTOR -->
-        <div class="hero-exam-selector">
-          <p>Explore your learning universe</p>
+        <div class="orbit-ring">
+          <span class="orbit-node"></span>
+        </div>
 
-          <div class="hero-exam-buttons">
-            <button class="hero-exam-button active"
-              type="button" data-scene="galaxy">
-              ✦ Galaxy
-            </button>
+        <div class="orbit-ring ring-two">
+          <span class="orbit-node"></span>
+        </div>
 
-            <button class="hero-exam-button"
-              type="button" data-scene="neet">
-              ✚ NEET
-            </button>
+        <div class="orbit-ring ring-three"></div>
 
-            <button class="hero-exam-button"
-              type="button" data-scene="jee">
-              ⚛ JEE
-            </button>
+        <div class="scene-core" id="sceneCore" aria-hidden="true">✦</div>
 
-            <button class="hero-exam-button"
-              type="button" data-scene="mhtcet">
-              ◈ MHT-CET
-            </button>
+        <div class="scene-label label-one" id="sceneLabelOne">Knowledge</div>
+        <div class="scene-label label-two" id="sceneLabelTwo">Discovery</div>
+        <div class="scene-label label-three" id="sceneLabelThree">Learning</div>
+        <div class="scene-label label-four" id="sceneLabelFour">Innovation</div>
 
-            <button class="hero-exam-button"
-              type="button" data-scene="boards">
-              ▤ Boards
-            </button>
-          </div>
-
-          <div class="hero-scene-description" id="heroSceneDescription"
-            aria-live="polite">
-            Explore the universe of learning.
-          </div>
+        <div class="scene-selector" aria-label="Choose animation">
+          <button class="scene-button active" type="button" data-scene-select="galaxy">Galaxy</button>
+          <button class="scene-button" type="button" data-scene-select="neet">NEET</button>
+          <button class="scene-button" type="button" data-scene-select="jee">JEE</button>
+          <button class="scene-button" type="button" data-scene-select="mhtcet-pcm">PCM</button>
+          <button class="scene-button" type="button" data-scene-select="mhtcet-pcb">PCB</button>
+          <button class="scene-button" type="button" data-scene-select="boards">Boards</button>
         </div>
 
       </div>
+    </div>
+  </section>
 
-      <!-- ANIMATED GALAXY VISUAL -->
-      <div class="hero-visual" id="heroVisual"
-        data-scene="galaxy" aria-label="Animated examination learning universe">
+  <section class="exam-section" id="examinations">
+    <div class="container">
 
-        <div class="galaxy-scene" aria-hidden="true">
-          <canvas id="learnovaGalaxy"></canvas>
-
-          <div class="galaxy-nebula"></div>
-          <div class="galaxy-nebula nebula-two"></div>
-
-          <div class="galaxy-orbit">
-            <span></span>
-          </div>
-
-          <div class="galaxy-orbit orbit-b">
-            <span></span>
-          </div>
-
-          <div class="galaxy-orbit orbit-c"></div>
-
-          <div class="galaxy-core"></div>
-
-          <div class="galaxy-label" id="galaxyLabel">
-            LEARNOVA UNIVERSE
-          </div>
-        </div>
-
-        <!-- EXISTING LEARNING PREVIEW -->
-        <div class="preview-card preview-main">
-          <div class="preview-top">
-            <div>
-              <span class="preview-label">YOUR LEARNING SPACE</span>
-              <h3>Keep moving forward.</h3>
-            </div>
-            <span class="preview-symbol">✦</span>
-          </div>
-
-          <div class="preview-progress">
-            <div class="progress-heading">
-              <span>Learning progress</span>
-              <span class="preview-muted">Example preview</span>
-            </div>
-
-            <div class="progress-track">
-              <div class="progress-fill"></div>
-            </div>
-
-            <div class="preview-bottom">
-              <span>Build your learning journey</span>
-              <span>→</span>
-            </div>
-          </div>
-
-          <div class="preview-mini-grid">
-            <div class="preview-mini">
-              <span class="mini-icon">▤</span>
-              <strong>Learn</strong>
-              <small>Explore concepts</small>
-            </div>
-
-            <div class="preview-mini">
-              <span class="mini-icon">◎</span>
-              <strong>Practise</strong>
-              <small>Build confidence</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="floating-chip chip-top">
-          <span>✦</span> Smarter learning
-        </div>
-
-        <div class="floating-chip chip-bottom">
-          <span>◈</span> Your own pace
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PLATFORM INTRO -->
-    <section class="intro-section section-container">
       <div class="section-heading">
-        <span class="section-kicker">ONE LEARNING DESTINATION</span>
-        <h2>Everything begins with <span class="gradient-text">understanding.</span></h2>
+        <h2>Choose Your <span class="hero-gradient-text">Examination</span></h2>
         <p>
-          A structured learning experience designed to help students
-          study, practise and understand their progress.
+          Prepare with organised learning resources, practice material
+          and progress tracking for your examination.
         </p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon purple">▤</div>
-          <h3>Structured learning</h3>
-          <p>Explore subjects, chapters, notes, formulas and learning resources.</p>
-          <a href="courses.html" class="text-link">Explore courses →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon blue">◎</div>
-          <h3>Practice and tests</h3>
-          <p>Build confidence with practice questions and test preparation.</p>
-          <a href="test-series.html" class="text-link">Explore tests →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon pink">↗</div>
-          <h3>Track your progress</h3>
-          <p>Work towards your goals with a personal learning dashboard.</p>
-          <a href="dashboard.html" class="text-link">View dashboard →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- EXAMINATIONS -->
-    <section class="exam-section section-container">
-      <div class="section-heading section-heading-row">
-        <div>
-          <span class="section-kicker">FIND YOUR PATH</span>
-          <h2>Choose your <span class="gradient-text">examination.</span></h2>
-          <p>Explore the examination categories planned for LEARNOVA.AI.</p>
-        </div>
-        <a href="examinations.html" class="text-link">View all examinations →</a>
       </div>
 
       <div class="exam-grid">
 
-        <a href="examinations.html" class="exam-card" data-exam="jee">
-          <span class="exam-tag">ENGINEERING</span>
-          <span class="exam-icon">⚛</span>
+        <a class="exam-card" href="subjects.html?exam=jee-main" data-exam-card="jee">
+          <div class="exam-icon">⚛️</div>
           <h3>JEE Main</h3>
-          <p>Engineering entrance preparation</p>
-          <span class="exam-arrow">↗</span>
+          <p>Physics, Chemistry and Mathematics preparation for engineering aspirants.</p>
+          <span class="exam-link">Explore JEE Main →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="jee">
-          <span class="exam-tag">ENGINEERING</span>
-          <span class="exam-icon">⌘</span>
+        <a class="exam-card" href="subjects.html?exam=jee-advanced" data-exam-card="jee">
+          <div class="exam-icon">🧪</div>
           <h3>JEE Advanced</h3>
-          <p>Advanced engineering entrance preparation</p>
-          <span class="exam-arrow">↗</span>
+          <p>Conceptual learning and challenging engineering entrance preparation.</p>
+          <span class="exam-link">Explore JEE Advanced →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="neet">
-          <span class="exam-tag">MEDICAL</span>
-          <span class="exam-icon">✚</span>
+        <a class="exam-card" href="subjects.html?exam=neet-ug" data-exam-card="neet">
+          <div class="exam-icon">🧬</div>
           <h3>NEET UG</h3>
-          <p>Medical entrance preparation</p>
-          <span class="exam-arrow">↗</span>
+          <p>Biology, Physics and Chemistry learning for medical aspirants.</p>
+          <span class="exam-link">Explore NEET UG →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="mhtcet">
-          <span class="exam-tag">STATE ENTRANCE</span>
-          <span class="exam-icon">◈</span>
-          <h3>MHT-CET</h3>
-          <p>PCM and PCB preparation</p>
-          <span class="exam-arrow">↗</span>
+        <a class="exam-card" href="subjects.html?exam=mht-cet-pcm" data-exam-card="mhtcet-pcm">
+          <div class="exam-icon">📐</div>
+          <h3>MHT-CET PCM</h3>
+          <p>Physics, Chemistry and Mathematics for Maharashtra engineering admissions.</p>
+          <span class="exam-link">Explore PCM →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="boards">
-          <span class="exam-tag">SCHOOL EDUCATION</span>
-          <span class="exam-icon">▧</span>
+        <a class="exam-card" href="subjects.html?exam=mht-cet-pcb" data-exam-card="mhtcet-pcb">
+          <div class="exam-icon">🧫</div>
+          <h3>MHT-CET PCB</h3>
+          <p>Biology, Physics and Chemistry for health science aspirants.</p>
+          <span class="exam-link">Explore PCB →</span>
+        </a>
+
+        <a class="exam-card" href="subjects.html?board=maharashtra" data-exam-card="boards">
+          <div class="exam-icon">📚</div>
           <h3>Maharashtra Board</h3>
-          <p>Standards 8, 9 and 10</p>
-          <span class="exam-arrow">↗</span>
+          <p>Structured school learning for Maharashtra State Board students.</p>
+          <span class="exam-link">Explore Maharashtra Board →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="boards">
-          <span class="exam-tag">SCHOOL EDUCATION</span>
-          <span class="exam-icon">▦</span>
+        <a class="exam-card" href="subjects.html?board=cbse" data-exam-card="boards">
+          <div class="exam-icon">🎓</div>
           <h3>CBSE</h3>
-          <p>Standards 8, 9 and 10</p>
-          <span class="exam-arrow">↗</span>
+          <p>Explore school subjects and chapter-wise learning resources.</p>
+          <span class="exam-link">Explore CBSE →</span>
         </a>
 
-        <a href="examinations.html" class="exam-card" data-exam="boards">
-          <span class="exam-tag">SCHOOL EDUCATION</span>
-          <span class="exam-icon">◇</span>
+        <a class="exam-card" href="subjects.html?board=icse" data-exam-card="boards">
+          <div class="exam-icon">📖</div>
           <h3>ICSE</h3>
-          <p>Standards 8, 9 and 10</p>
-          <span class="exam-arrow">↗</span>
+          <p>Build strong academic foundations with organised study material.</p>
+          <span class="exam-link">Explore ICSE →</span>
         </a>
 
       </div>
+    </div>
+  </section>
 
-      <p class="section-note">
-        These are examination categories planned for the platform.
-        Learning content and tests will be connected in upcoming batches.
-      </p>
-    </section>
+  <section class="exam-section">
+    <div class="container">
 
-    <!-- HOW IT WORKS -->
-    <section class="steps-section section-container">
       <div class="section-heading">
-        <span class="section-kicker">YOUR LEARNING JOURNEY</span>
-        <h2>Simple steps. <span class="gradient-text">Meaningful progress.</span></h2>
+        <h2>Everything You Need to <span class="hero-gradient-text">Learn Better</span></h2>
+        <p>A learning platform designed to support your preparation at every stage.</p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">01</span>
-          <h3>Choose your goal</h3>
-          <p>Select an examination, board or learning path.</p>
-        </div>
+      <div class="feature-grid">
 
-        <div class="step-card">
-          <span class="step-number">02</span>
-          <h3>Learn concepts</h3>
-          <p>Study topics using organised learning resources.</p>
-        </div>
+        <article class="feature-card">
+          <div class="feature-icon">📘</div>
+          <h3>Chapter-wise Notes</h3>
+          <p>Study organised concepts and subject material in a structured learning journey.</p>
+        </article>
 
-        <div class="step-card">
-          <span class="step-number">03</span>
-          <h3>Practise regularly</h3>
-          <p>Strengthen your understanding through questions and tests.</p>
-        </div>
+        <article class="feature-card">
+          <div class="feature-icon">∑</div>
+          <h3>Formula Sheets</h3>
+          <p>Revise important formulas, definitions and key concepts efficiently.</p>
+        </article>
 
-        <div class="step-card">
-          <span class="step-number">04</span>
-          <h3>Track your growth</h3>
-          <p>Review your progress and plan what to learn next.</p>
-        </div>
-      </div>
-    </section>
+        <article class="feature-card">
+          <div class="feature-icon">✍️</div>
+          <h3>Practice Questions</h3>
+          <p>Strengthen understanding with examination-oriented practice questions.</p>
+        </article>
 
-    <!-- CTA -->
-    <section class="cta-section section-container">
-      <div class="cta-card">
-        <div class="cta-decoration"></div>
-        <span class="section-kicker">YOUR NEXT CHAPTER STARTS NOW</span>
-        <h2>Make every study session <span class="gradient-text">count.</span></h2>
-        <p>Start exploring a smarter and more organised way to learn.</p>
-        <a href="signup.html" class="button button-primary button-large">
-          Get started <span>→</span>
-        </a>
-      </div>
-    </section>
+        <article class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Mock Tests</h3>
+          <p>Evaluate preparation through structured tests and performance analysis.</p>
+        </article>
 
-  </main>
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>Understand your study activity, performance and areas for improvement.</p>
+        </article>
 
-  <!-- FOOTER -->
-  <footer class="site-footer section-container">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a href="index.html" class="brand">
-          <span class="brand-mark">L</span>
-          <span class="brand-name">LEARNOVA<span>.AI</span></span>
-        </a>
-        <p>A new era of learning.</p>
-      </div>
+        <article class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Personalised Learning</h3>
+          <p>Build a consistent study routine and work towards your academic goals.</p>
+        </article>
 
-      <div class="footer-links">
-        <div>
-          <strong>Explore</strong>
-          <a href="examinations.html">Examinations</a>
-          <a href="courses.html">Courses</a>
-          <a href="features.html">Features</a>
-        </div>
-
-        <div>
-          <strong>Company</strong>
-          <a href="about.html">About us</a>
-          <a href="contact.html">Contact</a>
-          <a href="faq.html">FAQs</a>
-        </div>
-
-        <div>
-          <strong>Account</strong>
-          <a href="login.html">Log in</a>
-          <a href="signup.html">Sign up</a>
-          <a href="pricing.html">Pricing</a>
-        </div>
       </div>
     </div>
+  </section>
 
-    <div class="footer-bottom">
-      <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
-      <span>Learn smarter. Achieve more.</span>
+  <section class="container">
+    <div class="final-cta">
+      <h2>Your Learning Journey Starts Here</h2>
+      <p>Explore your examination, choose your subjects and take the next step towards your goals.</p>
+      <a href="examinations.html" class="btn btn-primary">Start Learning Now →</a>
     </div>
-  </footer>
+  </section>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav" aria-label="Student navigation">
-    <a href="index.html" class="bottom-nav-item active" aria-current="page">
-      <span>⌂</span><small>Home</small>
-    </a>
+</main>
 
-    <a href="examinations.html" class="bottom-nav-item">
-      <span>▤</span><small>Learn</small>
-    </a>
+<footer class="footer">
+  <div class="container">
+    <p>© <span id="footerYear">2026</span> LEARNOVA.AI — A new era of learning.</p>
+  </div>
+</footer>
 
-    <a href="test-series.html" class="bottom-nav-item">
-      <span>◎</span><small>Tests</small>
-    </a>
+<script src="script.js" defer></script>
 
-    <a href="my-progress.html" class="bottom-nav-item">
-      <span>↗</span><small>Progress</small>
-    </a>
-
-    <a href="profile.html" class="bottom-nav-item">
-      <span>◉</span><small>Profile</small>
-    </a>
-  </nav>
-
-</div>
-
-<!-- EXISTING WEBSITE SCRIPT -->
-<script src="script.js"></script>
-
-<!-- GALAXY ANIMATION ENGINE -->
 <script>
-(function () {
+(() => {
   "use strict";
 
   const canvas = document.getElementById("learnovaGalaxy");
-  const visual = document.getElementById("heroVisual");
+  const stage = document.getElementById("learnovaScene");
 
-  if (!canvas || !visual) return;
+  if (!canvas || !stage) return;
 
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const description = document.getElementById("heroSceneDescription");
-  const label = document.getElementById("galaxyLabel");
-  const selectorButtons = document.querySelectorAll("[data-scene]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const scenes = {
+  const sceneInfo = {
     galaxy: {
-      label: "LEARNOVA UNIVERSE",
-      description: "Explore the universe of learning.",
-      particle: "#c7a4ff",
-      secondary: "#8b75ff",
-      type: "stars"
+      icon: "✦",
+      description: "Explore the universe of knowledge",
+      labels: ["Knowledge", "Discovery", "Learning", "Innovation"]
     },
-
     neet: {
-      label: "BIOLOGY UNIVERSE",
-      description: "Explore cells, DNA and the fascinating world of biology.",
-      particle: "#76f2c0",
-      secondary: "#43c9d8",
-      type: "biology"
+      icon: "🧬",
+      description: "Explore biology, anatomy, cells and life sciences",
+      labels: ["Human Anatomy", "DNA & Genetics", "Cell Biology", "Life Science"]
     },
-
     jee: {
-      label: "PHYSICS UNIVERSE",
-      description: "Discover physics, motion, energy and engineering concepts.",
-      particle: "#9bb6ff",
-      secondary: "#7b83ff",
-      type: "physics"
+      icon: "⚛️",
+      description: "Discover physics, mathematics, atoms and engineering",
+      labels: ["Atomic Physics", "Mathematics", "Mechanics", "Engineering"]
     },
-
-    mhtcet: {
-      label: "SCIENCE UNIVERSE",
-      description: "Explore mathematics, science and engineering concepts.",
-      particle: "#a6c2ff",
-      secondary: "#b18bff",
-      type: "science"
+    "mhtcet-pcm": {
+      icon: "📐",
+      description: "Physics, Chemistry and Mathematics",
+      labels: ["Physics", "Chemistry", "Geometry", "Mathematics"]
     },
-
+    "mhtcet-pcb": {
+      icon: "🧫",
+      description: "Biology, Physics and Chemistry",
+      labels: ["Cell Science", "Biology", "Chemistry", "Life Science"]
+    },
     boards: {
-      label: "KNOWLEDGE UNIVERSE",
-      description: "Explore science, mathematics, geography and more.",
-      particle: "#ffd18b",
-      secondary: "#ff9e78",
-      type: "education"
+      icon: "📚",
+      description: "Explore school subjects and academic knowledge",
+      labels: ["Mathematics", "Science", "Geography", "History"]
     }
   };
 
   let width = 0;
   let height = 0;
-  let dpr = 1;
-  let animationId = null;
   let particles = [];
-  let frame = 0;
-  let activeScene = "galaxy";
+  let currentScene = "galaxy";
+  let animationFrame = null;
+  let lastFrame = 0;
+  let visible = true;
 
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const particleCount = isMobile ? 55 : 105;
+  const colors = {
+    galaxy: ["#a855f7","#62e5ff","#ff63c3"],
+    neet: ["#48d6a5","#7fffd4","#7baaff"],
+    jee: ["#ff9c48","#70dfff","#d58aff"],
+    "mhtcet-pcm": ["#5d9cff","#75e8ff","#a78bfa"],
+    "mhtcet-pcb": ["#3ed5ad","#8df5cb","#79baff"],
+    boards: ["#e8b35d","#83d9ff","#d99aff"]
+  };
 
   function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = rect.width;
+    height = rect.height;
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -909,291 +861,432 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     createParticles();
-    drawFrame();
+    drawFrame(0);
   }
 
   function createParticles() {
-    particles = [];
+    const count = Math.min(110, Math.max(35, Math.floor(width * height / 5500)));
 
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.7 + 0.3,
-        speed: Math.random() * 0.25 + 0.08,
-        alpha: Math.random() * 0.65 + 0.2,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.8 + .3,
+      alpha: Math.random() * .6 + .2,
+      speed: Math.random() * .35 + .08,
+      phase: Math.random() * Math.PI * 2,
+      colorIndex: Math.floor(Math.random() * 3)
+    }));
   }
 
   function drawBackground() {
     ctx.clearRect(0, 0, width, height);
 
     const gradient = ctx.createRadialGradient(
-      width * 0.5, height * 0.48, 5,
-      width * 0.5, height * 0.48,
-      Math.max(width, height) * 0.75
+      width * .5, height * .5, 5,
+      width * .5, height * .5, Math.max(width, height) * .65
     );
 
-    gradient.addColorStop(0, "rgba(92, 47, 165, 0.10)");
-    gradient.addColorStop(0.55, "rgba(38, 28, 84, 0.06)");
-    gradient.addColorStop(1, "rgba(8, 7, 24, 0)");
+    gradient.addColorStop(0, "rgba(111,55,190,.13)");
+    gradient.addColorStop(1, "rgba(4,2,15,0)");
 
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
   }
 
-  function drawStars() {
-    const scene = scenes[activeScene];
+  function drawParticles(time) {
+    const palette = colors[currentScene];
 
-    particles.forEach(function (p) {
-      const twinkle = 0.55 + Math.sin(frame * 0.025 + p.phase) * 0.35;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-      ctx.globalAlpha = p.alpha * twinkle;
-      ctx.fillStyle = scene.particle;
-      ctx.fill();
-
-      ctx.globalAlpha = 1;
-
-      if (!reducedMotion.matches) {
-        p.y -= p.speed;
-
-        if (p.y < -5) {
-          p.y = height + 5;
-          p.x = Math.random() * width;
-        }
+    particles.forEach((particle, index) => {
+      if (!reducedMotion) {
+        particle.y -= particle.speed;
+        particle.x += Math.sin(time * .0005 + particle.phase) * .12;
       }
-    });
-  }
 
-  function drawMolecule() {
-    const centerX = width * 0.5;
-    const centerY = height * 0.48;
+      if (particle.y < -5) {
+        particle.y = height + 5;
+        particle.x = Math.random() * width;
+      }
 
-    const points = [];
+      const pulse = reducedMotion
+        ? 1
+        : .65 + Math.sin(time * .002 + particle.phase) * .25;
 
-    for (let i = 0; i < 8; i++) {
-      const angle = (Math.PI * 2 / 8) * i + frame * 0.002;
-      const radius = 65 + Math.sin(frame * 0.02 + i) * 8;
-
-      points.push({
-        x: centerX + Math.cos(angle) * radius,
-        y: centerY + Math.sin(angle) * radius
-      });
-    }
-
-    ctx.strokeStyle = "rgba(91, 238, 190, 0.48)";
-    ctx.lineWidth = 1.5;
-
-    points.forEach(function (point, index) {
-      const next = points[(index + 1) % points.length];
-
+      ctx.globalAlpha = particle.alpha * pulse;
+      ctx.fillStyle = palette[particle.colorIndex];
       ctx.beginPath();
-      ctx.moveTo(point.x, point.y);
-      ctx.lineTo(next.x, next.y);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(point.x, point.y);
-      ctx.lineTo(centerX, centerY);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#76f2c0";
+      ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, 13, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(83, 225, 191, 0.8)";
-    ctx.fill();
+    ctx.globalAlpha = 1;
   }
 
-  function drawPhysics() {
-    const centerX = width * 0.5;
-    const centerY = height * 0.48;
+  function drawGalaxy() {
+    const cx = width * .5;
+    const cy = height * .5;
 
-    ctx.strokeStyle = "rgba(130, 165, 255, 0.4)";
-    ctx.lineWidth = 1.5;
+    for (let arm = 0; arm < 3; arm++) {
+      ctx.beginPath();
 
+      for (let i = 0; i <= 65; i++) {
+        const radius = i * 2.1;
+        const angle = i * .105 + arm * Math.PI * 2 / 3;
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius * .55;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.strokeStyle = "rgba(168,85,247,.13)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 65, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(98,229,255,.16)";
+    ctx.stroke();
+  }
+
+  function drawNeet() {
+    const cx = width * .5;
+    const cy = height * .5;
+    const time = reducedMotion ? 0 : performance.now() * .0004;
+
+    // DNA double helix
+    ctx.lineWidth = 2;
+
+    for (let i = 0; i < 28; i++) {
+      const y = cy - 125 + i * 9;
+      const wave = Math.sin(i * .48 + time);
+
+      const x1 = cx - 48 + wave * 27;
+      const x2 = cx + 48 - wave * 27;
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.strokeStyle = "rgba(72,214,165,.42)";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x1, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "#48d6a5";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x2, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "#7baaff";
+      ctx.fill();
+    }
+
+    // Cell membrane
+    ctx.beginPath();
+    ctx.arc(cx, cy, 155, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(127,255,212,.15)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 145, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(127,255,212,.10)";
+    ctx.stroke();
+  }
+
+  function drawJee() {
+    const cx = width * .5;
+    const cy = height * .5;
+    const time = reducedMotion ? 0 : performance.now() * .0005;
+
+    // Atomic orbital paths
     for (let i = 0; i < 3; i++) {
-      const radius = 65 + i * 28;
-
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(time + i * Math.PI / 3);
       ctx.beginPath();
-      ctx.ellipse(
-        centerX, centerY,
-        radius, radius * 0.42,
-        i * 0.75, 0, Math.PI * 2
-      );
+      ctx.ellipse(0, 0, 145, 52, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(112,223,255,${.24 + i * .04})`;
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      const angle = frame * 0.012 + i * 2;
-
-      const x = centerX + Math.cos(angle) * radius;
-      const y = centerY + Math.sin(angle) * radius * 0.42;
-
       ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#a9c0ff";
+      ctx.arc(145, 0, 5, 0, Math.PI * 2);
+      ctx.fillStyle = colors.jee[i];
       ctx.fill();
+      ctx.restore();
     }
+
+    // Geometric engineering lines
+    ctx.beginPath();
+    ctx.moveTo(cx - 125, cy + 115);
+    ctx.lineTo(cx, cy - 115);
+    ctx.lineTo(cx + 125, cy + 115);
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(213,138,255,.2)";
+    ctx.stroke();
   }
 
-  function drawEducation() {
-    const centerX = width * 0.5;
-    const centerY = height * 0.48;
+  function drawPCM() {
+    const cx = width * .5;
+    const cy = height * .5;
 
-    ctx.strokeStyle = "rgba(255, 201, 126, 0.5)";
-    ctx.lineWidth = 1.5;
-
-    const size = 78;
-
-    ctx.save();
-    ctx.translate(centerX, centerY);
-    ctx.rotate(Math.sin(frame * 0.01) * 0.08);
-
-    ctx.strokeRect(-size / 2, -size / 2, size, size);
+    // Coordinate geometry
+    ctx.strokeStyle = "rgba(117,232,255,.22)";
+    ctx.lineWidth = 1;
 
     ctx.beginPath();
-    ctx.moveTo(-size / 2, 0);
-    ctx.lineTo(size / 2, 0);
-    ctx.moveTo(0, -size / 2);
-    ctx.lineTo(0, size / 2);
+    ctx.moveTo(cx - 155, cy);
+    ctx.lineTo(cx + 155, cy);
+    ctx.moveTo(cx, cy - 155);
+    ctx.lineTo(cx, cy + 155);
+    ctx.stroke();
+
+    // Parabola
+    ctx.beginPath();
+
+    for (let x = -120; x <= 120; x += 3) {
+      const y = (x * x) / 180 - 80;
+      if (x === -120) ctx.moveTo(cx + x, cy + y);
+      else ctx.lineTo(cx + x, cy + y);
+    }
+
+    ctx.strokeStyle = "rgba(93,156,255,.65)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Circuit lines
+    ctx.strokeStyle = "rgba(167,139,250,.4)";
+    ctx.beginPath();
+    ctx.moveTo(cx - 120, cy + 120);
+    ctx.lineTo(cx - 75, cy + 120);
+    ctx.lineTo(cx - 75, cy + 75);
+    ctx.lineTo(cx + 75, cy + 75);
+    ctx.lineTo(cx + 75, cy + 120);
+    ctx.lineTo(cx + 120, cy + 120);
+    ctx.stroke();
+  }
+
+  function drawPCB() {
+    const cx = width * .5;
+    const cy = height * .5;
+
+    // Cell and organelle-inspired structure
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 155, 105, -.3, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(62,213,173,.35)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const organelles = [
+      [-65,-15,15],
+      [55,-35,20],
+      [20,42,12],
+      [-90,45,9],
+      [90,30,10]
+    ];
+
+    organelles.forEach(([x,y,r],i) => {
+      ctx.beginPath();
+      ctx.arc(cx+x,cy+y,r,0,Math.PI*2);
+      ctx.fillStyle = i%2 ? "rgba(141,245,203,.2)" : "rgba(121,186,255,.22)";
+      ctx.fill();
+      ctx.strokeStyle = i%2 ? "rgba(141,245,203,.6)" : "rgba(121,186,255,.6)";
+      ctx.stroke();
+    });
+
+    // Molecular connections
+    ctx.strokeStyle = "rgba(141,245,203,.3)";
+    ctx.beginPath();
+    ctx.moveTo(cx-65,cy-15);
+    ctx.lineTo(cx+55,cy-35);
+    ctx.lineTo(cx+20,cy+42);
+    ctx.lineTo(cx-90,cy+45);
+    ctx.stroke();
+  }
+
+  function drawBoards() {
+    const cx = width * .5;
+    const cy = height * .5;
+
+    // Geometry and educational grid
+    ctx.strokeStyle = "rgba(131,217,255,.17)";
+    ctx.lineWidth = 1;
+
+    for (let x = cx - 140; x <= cx + 140; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, cy - 140);
+      ctx.lineTo(x, cy + 140);
+      ctx.stroke();
+    }
+
+    for (let y = cy - 140; y <= cy + 140; y += 28) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 140, y);
+      ctx.lineTo(cx + 140, y);
+      ctx.stroke();
+    }
+
+    // Circle and triangle
+    ctx.beginPath();
+    ctx.arc(cx, cy, 85, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(232,179,93,.65)";
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(0, 0, 19, 0, Math.PI * 2);
+    ctx.moveTo(cx, cy - 120);
+    ctx.lineTo(cx - 105, cy + 90);
+    ctx.lineTo(cx + 105, cy + 90);
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(217,154,255,.5)";
     ctx.stroke();
-
-    ctx.restore();
   }
 
-  function drawFrame() {
+  function drawFrame(time) {
+    if (!width || !height) return;
+
     drawBackground();
-    drawStars();
+    drawParticles(time);
 
-    if (activeScene === "neet") {
-      drawMolecule();
-    } else if (
-      activeScene === "jee" ||
-      activeScene === "mhtcet"
-    ) {
-      drawPhysics();
-    } else if (activeScene === "boards") {
-      drawEducation();
+    switch (currentScene) {
+      case "neet": drawNeet(); break;
+      case "jee": drawJee(); break;
+      case "mhtcet-pcm": drawPCM(); break;
+      case "mhtcet-pcb": drawPCB(); break;
+      case "boards": drawBoards(); break;
+      default: drawGalaxy();
     }
-
-    frame++;
   }
 
-  function animate() {
-    drawFrame();
-
-    if (!reducedMotion.matches) {
-      animationId = requestAnimationFrame(animate);
+  function animate(time) {
+    if (!visible) {
+      animationFrame = null;
+      return;
     }
+
+    if (!lastFrame || time - lastFrame >= 30) {
+      drawFrame(time);
+      lastFrame = time;
+    }
+
+    animationFrame = requestAnimationFrame(animate);
   }
 
   function startAnimation() {
-    if (animationId !== null) {
-      cancelAnimationFrame(animationId);
-      animationId = null;
-    }
+    if (reducedMotion || !visible || animationFrame !== null) return;
+    animationFrame = requestAnimationFrame(animate);
+  }
 
-    drawFrame();
-
-    if (!reducedMotion.matches) {
-      animationId = requestAnimationFrame(animate);
+  function stopAnimation() {
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
     }
   }
 
-  function changeScene(sceneName) {
-    if (!scenes[sceneName]) return;
+  function setScene(scene, save = true) {
+    if (!sceneInfo[scene]) return;
 
-    activeScene = sceneName;
-    visual.dataset.scene = sceneName;
+    currentScene = scene;
+    stage.dataset.scene = scene;
 
-    if (label) {
-      label.textContent = scenes[sceneName].label;
-    }
+    const info = sceneInfo[scene];
 
-    if (description) {
-      description.textContent = scenes[sceneName].description;
-    }
+    document.getElementById("sceneCore").textContent = info.icon;
+    document.getElementById("sceneDescription").textContent = info.description;
 
-    document.querySelectorAll(".hero-exam-button").forEach(function (button) {
-      const selected = button.dataset.scene === sceneName;
+    document.getElementById("sceneLabelOne").textContent = info.labels[0];
+    document.getElementById("sceneLabelTwo").textContent = info.labels[1];
+    document.getElementById("sceneLabelThree").textContent = info.labels[2];
+    document.getElementById("sceneLabelFour").textContent = info.labels[3];
 
-      button.classList.toggle("active", selected);
-      button.setAttribute("aria-pressed", String(selected));
+    document.querySelectorAll("[data-scene-select]").forEach(button => {
+      const active = button.dataset.sceneSelect === scene;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
 
-    startAnimation();
-  }
+    drawFrame(performance.now());
 
-  document.querySelectorAll(".hero-exam-button").forEach(function (button) {
-    button.addEventListener("click", function () {
-      changeScene(button.dataset.scene);
-    });
-  });
-
-  /*
-    Examination cards also remember the selected
-    animation category before opening examinations.
-  */
-  document.querySelectorAll(".exam-card[data-exam]").forEach(function (card) {
-    card.addEventListener("click", function () {
+    if (save) {
       try {
-        localStorage.setItem(
-          "learnova_selected_exam_scene",
-          card.dataset.exam
-        );
+        localStorage.setItem("learnova-home-scene", scene);
       } catch (error) {
-        // Continue navigation if local storage is unavailable.
+        // Storage may be unavailable in private browsing.
+      }
+    }
+  }
+
+  document.querySelectorAll("[data-scene-select]").forEach(button => {
+    button.addEventListener("click", () => {
+      setScene(button.dataset.sceneSelect);
+    });
+  });
+
+  document.querySelectorAll("[data-exam-card]").forEach(card => {
+    card.addEventListener("click", () => {
+      try {
+        localStorage.setItem("learnova-home-scene", card.dataset.examCard);
+      } catch (error) {
+        // Continue navigation if storage is unavailable.
       }
     });
   });
 
-  /*
-    Restore the last selected animation when the
-    student returns to the home page.
-  */
-  try {
-    const savedScene = localStorage.getItem(
-      "learnova_selected_exam_scene"
-    );
+  document.addEventListener("visibilitychange", () => {
+    visible = !document.hidden;
 
-    if (savedScene && scenes[savedScene]) {
-      changeScene(savedScene);
-    }
-  } catch (error) {
-    // Default galaxy scene remains available.
-  }
-
-  window.addEventListener("resize", resizeCanvas);
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      if (animationId !== null) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
-      }
-    } else {
+    if (visible) {
+      lastFrame = 0;
+      drawFrame(performance.now());
       startAnimation();
+    } else {
+      stopAnimation();
     }
   });
 
-  if (reducedMotion.addEventListener) {
-    reducedMotion.addEventListener("change", startAnimation);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      if (!entry) return;
+
+      if (entry.isIntersecting) {
+        visible = !document.hidden;
+        startAnimation();
+      } else {
+        visible = false;
+        stopAnimation();
+      }
+    }, { threshold: .05 });
+
+    observer.observe(stage);
+  }
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resizeCanvas).observe(stage);
+  } else {
+    window.addEventListener("resize", resizeCanvas);
   }
 
   resizeCanvas();
-  startAnimation();
+
+  let savedScene = "galaxy";
+
+  try {
+    const saved = localStorage.getItem("learnova-home-scene");
+    if (saved && sceneInfo[saved]) savedScene = saved;
+  } catch (error) {
+    // Use the default scene.
+  }
+
+  setScene(savedScene, false);
+
+  if (reducedMotion) {
+    drawFrame(0);
+  } else {
+    startAnimation();
+  }
 
 })();
 </script>
