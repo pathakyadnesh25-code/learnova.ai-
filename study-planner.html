@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <title>Study Planner | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1150px;margin:auto;padding:28px 18px 100px}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .student-nav a.active{background:var(--primary);color:white}
+    .heading{margin-bottom:22px}
+    .heading h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
+    .heading p,.muted{color:var(--muted);font-size:13px}
+    .layout{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+    .field{margin:14px 0}
+    .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+    .field input,.field select,.field textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit}
+    .btn{border:0;border-radius:11px;padding:12px 16px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+    .btn.secondary{background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+    .task{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .task:last-child{border-bottom:0}
+    .task input{margin-top:4px;width:18px;height:18px;accent-color:var(--primary)}
+    .task-info{flex:1;min-width:0}
+    .task-info strong{display:block}
+    .task-info small{display:block;color:var(--muted);margin-top:5px}
+    .task.done .task-info strong{text-decoration:line-through;opacity:.6}
+    .task-delete{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;padding:4px}
+    .notice{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+    .summary div{padding:13px;background:var(--surface-2);border-radius:12px}
+    .summary strong{display:block;font-size:22px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}}
+    @media(max-width:480px){.student-page{padding:20px 13px 100px}.panel{padding:15px}.summary{gap:6px}.summary div{padding:10px}.summary strong{font-size:19px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a>
+  </nav>
+  <div class="header-actions">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+    <a class="header-cta" href="profile.html">My Profile</a>
+  </div>
+</header>
+
+<main class="student-page">
+  <nav class="student-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="my-progress.html">My Progress</a>
+    <a class="active" href="study-planner.html">Study Planner</a>
+    <a href="bookmarks.html">Bookmarks</a>
+    <a href="my-tests.html">My Tests</a>
+  </nav>
+
+  <section class="heading">
+    <h1>My Study Planner 📅</h1>
+    <p>Organise your study sessions and build a consistent learning routine.</p>
+  </section>
+
+  <div class="notice">
+    Your tasks are saved in this browser for now. Cross-device syncing and account-based study plans will be connected during backend integration.
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Add a study task</h2>
+      <form id="taskForm">
+        <div class="field">
+          <label for="taskTitle">Task title</label>
+          <input id="taskTitle" type="text" placeholder="e.g. Revise Laws of Motion" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="taskSubject">Subject</label>
+          <select id="taskSubject" required>
+            <option value="">Select subject</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Mathematics</option>
+            <option>Biology</option>
+            <option>English</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taskDate">Study date</label>
+          <input id="taskDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="taskDuration">Duration (minutes)</label>
+          <input id="taskDuration" type="number" min="5" max="600" value="45" required>
+        </div>
+        <div class="field">
+          <label for="taskType">Activity type</label>
+          <select id="taskType">
+            <option>Concept learning</option>
+            <option>Revision</option>
+            <option>Practice questions</option>
+            <option>Previous-year questions</option>
+            <option>Mock test</option>
+            <option>Video lesson</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">+ Add study task</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>My study schedule</h2>
+      <p class="muted">Mark tasks complete when you finish them.</p>
+      <div class="summary">
+        <div><strong id="totalTasks">0</strong><span class="muted">Total tasks</span></div>
+        <div><strong id="completedTasks">0</strong><span class="muted">Completed</span></div>
+        <div><strong id="remainingTasks">0</strong><span class="muted">Remaining</span></div>
+      </div>
+      <div id="taskList" aria-live="polite"></div>
+      <p id="emptyTasks" class="notice">No study tasks yet. Add your first task using the form.</p>
+      <button id="clearCompleted" class="btn secondary" type="button">Clear completed tasks</button>
+    </section>
+  </div>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="dashboard.html">⌂<span>Home</span></a>
+  <a href="my-courses.html">▤<span>Learn</span></a>
+  <a href="my-tests.html">✎<span>Tests</span></a>
+  <a href="my-progress.html">▥<span>Progress</span></a>
+  <a href="profile.html">◉<span>Profile</span></a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+(() => {
+  const STORAGE_KEY = "learnova_study_planner_v1";
+  const form = document.getElementById("taskForm");
+  const list = document.getElementById("taskList");
+  const empty = document.getElementById("emptyTasks");
+  const today = new Date();
+  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  document.getElementById("taskDate").value = localDate;
+
+  let tasks = [];
+  try {
+    tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(tasks)) tasks = [];
+  } catch {
+    tasks = [];
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch {
+      alert("Your browser could not save this task. Check available storage.");
+    }
+  }
+
+  function render() {
+    list.replaceChildren();
+    empty.hidden = tasks.length > 0;
+
+    tasks.forEach(task => {
+      const row = document.createElement("div");
+      row.className = "task" + (task.completed ? " done" : "");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = Boolean(task.completed);
+      checkbox.setAttribute("aria-label", "Mark task complete");
+      checkbox.addEventListener("change", () => {
+        task.completed = checkbox.checked;
+        save();
+        render();
+      });
+
+      const info = document.createElement("div");
+      info.className = "task-info";
+      const title = document.createElement("strong");
+      title.textContent = task.title;
+      const details = document.createElement("small");
+      details.textContent = `${task.subject} · ${task.date} · ${task.duration} min · ${task.type}`;
+      info.append(title, details);
+
+      const remove = document.createElement("button");
+      remove.className = "task-delete";
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Delete " + task.title);
+      remove.addEventListener("click", () => {
+        tasks = tasks.filter(item => item.id !== task.id);
+        save();
+        render();
+      });
+
+      row.append(checkbox, info, remove);
+      list.append(row);
+    });
+
+    const completed = tasks.filter(task => task.completed).length;
+    document.getElementById("totalTasks").textContent = tasks.length;
+    document.getElementById("completedTasks").textContent = completed;
+    document.getElementById("remainingTasks").textContent = tasks.length - completed;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const title = document.getElementById("taskTitle").value.trim();
+    const subject = document.getElementById("taskSubject").value;
+    const date = document.getElementById("taskDate").value;
+    const duration = Number(document.getElementById("taskDuration").value);
+    const type = document.getElementById("taskType").value;
+
+    if (!title || !subject || !date || !Number.isFinite(duration) || duration < 5 || duration > 600) {
+      alert("Please enter valid study task details.");
+      return;
+    }
+
+    tasks.push({
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      title, subject, date, duration, type, completed: false
+    });
+
+    save();
+    form.reset();
+    document.getElementById("taskDate").value = localDate;
+    document.getElementById("taskDuration").value = 45;
+    render();
+  });
+
+  document.getElementById("clearCompleted").addEventListener("click", () => {
+    tasks = tasks.filter(task => !task.completed);
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
