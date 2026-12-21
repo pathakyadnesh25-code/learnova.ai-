@@ -1,122 +1,210 @@
 
 "use strict";
 
-/* =========================================
-   LEARNOVA.AI — SHARED WEBSITE JAVASCRIPT
-========================================= */
+/* =========================================================
+   LEARNOVA.AI — MAIN WEBSITE SCRIPT
+   ========================================================= */
 
 const LEARNOVA = {
   themeStorageKey: "learnova-theme",
-  defaultTheme: "dark"
+  defaultTheme: "dark",
+  serviceWorkerPath: "./service-worker.js"
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  initialiseTheme();
-  initialiseMobileMenu();
-  initialiseFooterYear();
-  initialiseServiceWorker();
-});
+/* =========================================================
+   THEME MANAGEMENT
+   ========================================================= */
 
-/* THEME: DARK / LIGHT */
+function getSavedTheme() {
+  try {
+    const savedTheme = localStorage.getItem(LEARNOVA.themeStorageKey);
 
-function initialiseTheme() {
-  const savedTheme = localStorage.getItem(LEARNOVA.themeStorageKey);
-  const theme = savedTheme === "light" || savedTheme === "dark"
-    ? savedTheme
-    : LEARNOVA.defaultTheme;
-
-  applyTheme(theme);
-
-  const toggle = document.getElementById("themeToggle");
-
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const currentTheme = document.documentElement.dataset.theme;
-      const nextTheme = currentTheme === "dark" ? "light" : "dark";
-
-      applyTheme(nextTheme);
-      localStorage.setItem(LEARNOVA.themeStorageKey, nextTheme);
-    });
+    if (savedTheme === "light" || savedTheme === "dark") {
+      return savedTheme;
+    }
+  } catch (error) {
+    console.warn("Theme preference could not be read:", error);
   }
+
+  return LEARNOVA.defaultTheme;
 }
 
 function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
+  const selectedTheme = theme === "light" ? "light" : "dark";
 
-  const icon = document.getElementById("themeIcon");
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  document.documentElement.setAttribute("data-theme", selectedTheme);
 
-  if (icon) {
-    icon.textContent = theme === "dark" ? "☀" : "☾";
+  try {
+    localStorage.setItem(LEARNOVA.themeStorageKey, selectedTheme);
+  } catch (error) {
+    console.warn("Theme preference could not be saved:", error);
   }
 
-  if (themeMeta) {
-    themeMeta.setAttribute(
-      "content",
-      theme === "dark" ? "#100b24" : "#f7f5fc"
-    );
-  }
+  updateThemeButtons(selectedTheme);
 }
 
-/* MOBILE MENU */
+function updateThemeButtons(theme) {
+  const themeButtons = document.querySelectorAll(
+    "#themeToggle, #theme-toggle, [data-theme-toggle]"
+  );
+
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
+
+    button.setAttribute("title",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
+
+    button.setAttribute("aria-pressed", String(theme === "dark"));
+  });
+}
+
+function initialiseTheme() {
+  applyTheme(getSavedTheme());
+
+  /*
+    Capture theme clicks before older inline theme handlers.
+    This prevents multiple handlers from toggling the theme twice.
+  */
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest(
+      "#themeToggle, #theme-toggle, [data-theme-toggle]"
+    );
+
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme") || "dark";
+
+    applyTheme(currentTheme === "dark" ? "light" : "dark");
+  }, true);
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
 
 function initialiseMobileMenu() {
-  const menuButton = document.getElementById("menuToggle");
-  const mobileMenu = document.getElementById("mobileMenu");
+  const menuButtons = document.querySelectorAll(
+    "#menuToggle, #menu-toggle, .menu-toggle, [data-menu-toggle]"
+  );
 
-  if (!menuButton || !mobileMenu) return;
+  menuButtons.forEach((button) => {
+    const navigation = button.closest("header, .topbar, nav")
+      ?.querySelector(".nav-links") ||
+      document.querySelector(".nav-links");
 
-  menuButton.addEventListener("click", () => {
-    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+    if (!navigation) return;
 
-    menuButton.setAttribute("aria-expanded", String(!isExpanded));
-    menuButton.setAttribute(
-      "aria-label",
-      isExpanded ? "Open navigation" : "Close navigation"
-    );
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open navigation menu");
 
-    mobileMenu.hidden = isExpanded;
-    menuButton.querySelector("span").textContent = isExpanded ? "☰" : "✕";
-  });
+    button.addEventListener("click", function () {
+      const isOpen = navigation.classList.toggle("open");
 
-  mobileMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mobileMenu.hidden = true;
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open navigation");
-      menuButton.querySelector("span").textContent = "☰";
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      button.classList.toggle("active", isOpen);
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", function () {
+        navigation.classList.remove("open");
+        button.classList.remove("active");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        !navigation.contains(event.target) &&
+        !button.contains(event.target)
+      ) {
+        navigation.classList.remove("open");
+        button.classList.remove("active");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Open navigation menu");
+      }
     });
   });
+}
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !mobileMenu.hidden) {
-      mobileMenu.hidden = true;
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.querySelector("span").textContent = "☰";
-    }
+/* =========================================================
+   FOOTER YEAR
+   ========================================================= */
+
+function initialiseFooterYear() {
+  const currentYear = new Date().getFullYear();
+
+  const yearElements = document.querySelectorAll(
+    "#footerYear, #footer-year, .footer-year, [data-footer-year]"
+  );
+
+  yearElements.forEach((element) => {
+    element.textContent = currentYear;
   });
 }
 
-/* FOOTER YEAR */
-
-function initialiseFooterYear() {
-  const yearElement = document.getElementById("currentYear");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-}
-
-/* PROGRESSIVE WEB APP */
+/* =========================================================
+   SERVICE WORKER / PWA
+   ========================================================= */
 
 function initialiseServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
 
-  // Register after the page has loaded.
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => {
-        console.warn("LEARNOVA.AI offline support could not start:", error);
+  if (
+    window.location.protocol !== "https:" &&
+    window.location.hostname !== "localhost"
+  ) {
+    return;
+  }
+
+  window.addEventListener("load", function () {
+    navigator.serviceWorker
+      .register(LEARNOVA.serviceWorkerPath)
+      .then((registration) => {
+        console.info(
+          "LEARNOVA.AI service worker registered:",
+          registration.scope
+        );
+      })
+      .catch((error) => {
+        console.warn(
+          "Service worker registration failed:",
+          error
+        );
       });
   });
+}
+
+/* =========================================================
+   WEBSITE INITIALISATION
+   ========================================================= */
+
+function initialiseLearnova() {
+  initialiseTheme();
+  initialiseMobileMenu();
+  initialiseFooterYear();
+  initialiseServiceWorker();
+
+  console.info("LEARNOVA.AI website initialised successfully.");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiseLearnova, {
+    once: true
+  });
+} else {
+  initialiseLearnova();
 }
