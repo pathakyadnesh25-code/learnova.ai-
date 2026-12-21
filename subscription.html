@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <title>My Subscription | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1150px;margin:auto;padding:28px 18px 100px}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .student-nav a.active{background:var(--primary);color:white}
+    .heading{margin-bottom:22px}
+    .heading h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
+    .muted{font-size:13px;color:var(--muted)}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+    .notice{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+    .plan{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px}
+    .plan h3{margin:0 0 8px}
+    .price{font-size:27px;font-weight:800;margin:13px 0}
+    .price small{font-size:12px;color:var(--muted);font-weight:400}
+    .plan ul{padding-left:19px;color:var(--muted);font-size:13px;line-height:2}
+    .btn{display:inline-flex;padding:11px 15px;border-radius:11px;background:var(--primary);color:white;text-decoration:none;font-weight:700;font-size:13px;border:0;cursor:pointer}
+    .btn.secondary{background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+    .current-plan{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.student-page{padding:20px 13px 100px}.plan-grid{grid-template-columns:1fr}.panel,.plan{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a>
+  </nav>
+  <div class="header-actions">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+    <a class="header-cta" href="profile.html">My Profile</a>
+  </div>
+</header>
+
+<main class="student-page">
+  <nav class="student-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="my-progress.html">My Progress</a>
+    <a href="study-planner.html">Study Planner</a>
+    <a href="bookmarks.html">Bookmarks</a>
+    <a href="my-tests.html">My Tests</a>
+  </nav>
+
+  <section class="heading">
+    <h1>My Subscription 💎</h1>
+    <p>View your plan and explore LEARNOVA.AI membership options.</p>
+  </section>
+
+  <div class="notice">
+    <strong>Important:</strong> Subscription plans and prices shown below are proposed examples, not active offers. No payment is collected on this page. Secure payment and subscription management will be implemented only after payment-provider integration.
+  </div>
+
+  <section class="panel">
+    <div class="current-plan">
+      <div>
+        <div class="muted">Your current account plan</div>
+        <h2>Free Plan</h2>
+        <p class="muted">Demo display · No active paid subscription detected</p>
+      </div>
+      <span class="btn secondary">Free membership</span>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">Explore membership plans</h2>
+  <p class="muted">Illustrative pricing previously proposed for the platform. Final features and prices are subject to confirmation.</p>
+
+  <section class="plan-grid">
+    <article class="plan">
+      <h3>Free</h3>
+      <div class="price">₹0 <small>/ forever</small></div>
+      <ul>
+        <li>Basic learning access</li>
+        <li>Selected study resources</li>
+        <li>Limited practice access</li>
+        <li>Basic progress tracking</li>
+      </ul>
+      <span class="btn secondary">Current demo plan</span>
+    </article>
+
+    <article class="plan">
+      <h3>Weekly</h3>
+      <div class="price">₹59 <small>/ week</small></div>
+      <ul>
+        <li>Expanded learning resources</li>
+        <li>More practice questions</li>
+        <li>Progress analytics</li>
+        <li>Selected test access</li>
+      </ul>
+      <button class="btn plan-action" type="button" data-plan="Weekly">Coming soon</button>
+    </article>
+
+    <article class="plan">
+      <h3>Monthly</h3>
+      <div class="price">₹249 <small>/ month</small></div>
+      <ul>
+        <li>Expanded learning access</li>
+        <li>Practice and revision</li>
+        <li>Performance analytics</li>
+        <li>Eligible mock tests</li>
+      </ul>
+      <button class="btn plan-action" type="button" data-plan="Monthly">Coming soon</button>
+    </article>
+
+    <article class="plan">
+      <h3>3 Months</h3>
+      <div class="price">₹699 <small>/ 3 months</small></div>
+      <ul>
+        <li>Long-term preparation</li>
+        <li>Expanded practice access</li>
+        <li>Progress tracking</li>
+        <li>Eligible test access</li>
+      </ul>
+      <button class="btn plan-action" type="button" data-plan="3 Months">Coming soon</button>
+    </article>
+
+    <article class="plan">
+      <h3>6 Months</h3>
+      <div class="price">₹1,299 <small>/ 6 months</small></div>
+      <ul>
+        <li>Extended learning access</li>
+        <li>Practice and revision tools</li>
+        <li>Performance analytics</li>
+        <li>Eligible test access</li>
+      </ul>
+      <button class="btn plan-action" type="button" data-plan="6 Months">Coming soon</button>
+    </article>
+
+    <article class="plan">
+      <h3>Yearly</h3>
+      <div class="price">₹2,499 <small>/ year</small></div>
+      <ul>
+        <li>Year-long preparation access</li>
+        <li>Expanded learning resources</li>
+        <li>Progress and performance tools</li>
+        <li>Proposed annual test benefits</li>
+      </ul>
+      <button class="btn plan-action" type="button" data-plan="Yearly">Coming soon</button>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h3>Need help with a subscription?</h3>
+    <p class="muted">Contact our team if you have questions about plans, billing or membership.</p>
+    <a href="contact.html" class="btn secondary">Contact support</a>
+    <a href="faq.html" class="btn secondary">Read FAQs</a>
+  </section>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="dashboard.html">⌂<span>Home</span></a>
+  <a href="my-courses.html">▤<span>Learn</span></a>
+  <a href="my-tests.html">✎<span>Tests</span></a>
+  <a href="my-progress.html">▥<span>Progress</span></a>
+  <a href="profile.html">◉<span>Profile</span></a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+document.querySelectorAll(".plan-action").forEach(button => {
+  button.addEventListener("click", () => {
+    alert(button.dataset.plan + " membership is not available yet. Payments will be enabled after secure payment integration.");
+  });
+});
+</script>
+</body>
+</html>
