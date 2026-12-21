@@ -3,6 +3,7 @@
 
 /* =========================================================
    LEARNOVA.AI — MAIN WEBSITE SCRIPT
+   Version: 2.1
    ========================================================= */
 
 const LEARNOVA = {
@@ -17,7 +18,9 @@ const LEARNOVA = {
 
 function getSavedTheme() {
   try {
-    const savedTheme = localStorage.getItem(LEARNOVA.themeStorageKey);
+    const savedTheme = localStorage.getItem(
+      LEARNOVA.themeStorageKey
+    );
 
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
@@ -35,15 +38,22 @@ function updateThemeButtons(theme) {
   ).forEach((button) => {
     button.setAttribute(
       "aria-label",
-      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+      theme === "dark"
+        ? "Switch to light theme"
+        : "Switch to dark theme"
     );
 
     button.setAttribute(
       "title",
-      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+      theme === "dark"
+        ? "Switch to light theme"
+        : "Switch to dark theme"
     );
 
-    button.setAttribute("aria-pressed", String(theme === "dark"));
+    button.setAttribute(
+      "aria-pressed",
+      String(theme === "dark")
+    );
 
     const icon = button.querySelector("[data-theme-icon]");
 
@@ -56,12 +66,19 @@ function updateThemeButtons(theme) {
 }
 
 function applyTheme(theme) {
-  const selectedTheme = theme === "light" ? "light" : "dark";
+  const selectedTheme =
+    theme === "light" ? "light" : "dark";
 
-  document.documentElement.setAttribute("data-theme", selectedTheme);
+  document.documentElement.setAttribute(
+    "data-theme",
+    selectedTheme
+  );
 
   try {
-    localStorage.setItem(LEARNOVA.themeStorageKey, selectedTheme);
+    localStorage.setItem(
+      LEARNOVA.themeStorageKey,
+      selectedTheme
+    );
   } catch (error) {
     console.warn("Theme preference could not be saved:", error);
   }
@@ -89,7 +106,9 @@ function initialiseTheme() {
     const currentTheme =
       document.documentElement.getAttribute("data-theme") || "dark";
 
-    applyTheme(currentTheme === "dark" ? "light" : "dark");
+    applyTheme(
+      currentTheme === "dark" ? "light" : "dark"
+    );
   }, true);
 }
 
@@ -97,7 +116,11 @@ function initialiseTheme() {
    MOBILE NAVIGATION
    ========================================================= */
 
-function closeMobileNavigation(button, navigation, mobileMenu) {
+function closeMobileNavigation(
+  button,
+  navigation,
+  mobileMenu
+) {
   if (navigation) {
     navigation.classList.remove("open", "active");
   }
@@ -109,8 +132,16 @@ function closeMobileNavigation(button, navigation, mobileMenu) {
 
   if (button) {
     button.classList.remove("active");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Open navigation menu");
+
+    button.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    button.setAttribute(
+      "aria-label",
+      "Open navigation menu"
+    );
   }
 }
 
@@ -120,7 +151,9 @@ function initialiseMobileMenu() {
   );
 
   menuButtons.forEach((button) => {
-    const header = button.closest("header, .topbar, .site-header");
+    const header = button.closest(
+      "header, .topbar, .site-header"
+    );
 
     const navigation =
       header?.querySelector(".nav-links, .desktop-nav") ||
@@ -130,18 +163,29 @@ function initialiseMobileMenu() {
       document.getElementById("mobileMenu") ||
       document.getElementById("mobile-menu");
 
-    const hasNavigation = Boolean(navigation || mobileMenu);
+    const hasNavigation = Boolean(
+      navigation || mobileMenu
+    );
 
     if (!hasNavigation) return;
 
     button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Open navigation menu");
+    button.setAttribute(
+      "aria-label",
+      "Open navigation menu"
+    );
 
     button.addEventListener("click", function () {
-      const currentlyOpen = button.getAttribute("aria-expanded") === "true";
+      const currentlyOpen =
+        button.getAttribute("aria-expanded") === "true";
 
       if (currentlyOpen) {
-        closeMobileNavigation(button, navigation, mobileMenu);
+        closeMobileNavigation(
+          button,
+          navigation,
+          mobileMenu
+        );
+
         return;
       }
 
@@ -155,18 +199,35 @@ function initialiseMobileMenu() {
       }
 
       button.classList.add("active");
-      button.setAttribute("aria-expanded", "true");
-      button.setAttribute("aria-label", "Close navigation menu");
+
+      button.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+      button.setAttribute(
+        "aria-label",
+        "Close navigation menu"
+      );
     });
 
     const menuLinks = [
-      ...(navigation ? navigation.querySelectorAll("a") : []),
-      ...(mobileMenu ? mobileMenu.querySelectorAll("a") : [])
+      ...(navigation
+        ? navigation.querySelectorAll("a")
+        : []),
+
+      ...(mobileMenu
+        ? mobileMenu.querySelectorAll("a")
+        : [])
     ];
 
     menuLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        closeMobileNavigation(button, navigation, mobileMenu);
+        closeMobileNavigation(
+          button,
+          navigation,
+          mobileMenu
+        );
       });
     });
 
@@ -185,7 +246,11 @@ function initialiseMobileMenu() {
         return;
       }
 
-      closeMobileNavigation(button, navigation, mobileMenu);
+      closeMobileNavigation(
+        button,
+        navigation,
+        mobileMenu
+      );
     });
   });
 }
@@ -215,7 +280,9 @@ function initialiseKeyboardNavigation() {
     document.querySelectorAll(
       "#menuToggle, #menu-toggle, .menu-toggle, [data-menu-toggle]"
     ).forEach((button) => {
-      const header = button.closest("header, .topbar, .site-header");
+      const header = button.closest(
+        "header, .topbar, .site-header"
+      );
 
       const navigation =
         header?.querySelector(".nav-links, .desktop-nav") ||
@@ -225,9 +292,136 @@ function initialiseKeyboardNavigation() {
         document.getElementById("mobileMenu") ||
         document.getElementById("mobile-menu");
 
-      closeMobileNavigation(button, navigation, mobileMenu);
+      closeMobileNavigation(
+        button,
+        navigation,
+        mobileMenu
+      );
     });
   });
+}
+
+/* =========================================================
+   3D ANIMATION ENGINE INTEGRATION
+   ========================================================= */
+
+/*
+  The actual Three.js engine is loaded separately by:
+
+  <script type="module" src="3d-animations.js"></script>
+
+  This function does NOT create another renderer or canvas.
+
+  It communicates with the existing engine through:
+  window.LEARNOVA3D
+*/
+
+function initialise3DAnimationBridge() {
+
+  // Pause 3D animation when navigating away.
+  window.addEventListener("pagehide", function () {
+
+    if (
+      window.LEARNOVA3D &&
+      typeof window.LEARNOVA3D.pause === "function"
+    ) {
+      window.LEARNOVA3D.pause();
+    }
+
+  });
+
+  // Resume animation when the page is restored.
+  window.addEventListener("pageshow", function () {
+
+    if (
+      !document.hidden &&
+      window.LEARNOVA3D &&
+      typeof window.LEARNOVA3D.resume === "function"
+    ) {
+      window.LEARNOVA3D.resume();
+    }
+
+  });
+
+  // Handle browser tab visibility.
+  document.addEventListener("visibilitychange", function () {
+
+    if (!window.LEARNOVA3D) return;
+
+    if (document.hidden) {
+
+      if (
+        typeof window.LEARNOVA3D.pause === "function"
+      ) {
+        window.LEARNOVA3D.pause();
+      }
+
+    } else {
+
+      if (
+        typeof window.LEARNOVA3D.resume === "function"
+      ) {
+        window.LEARNOVA3D.resume();
+      }
+
+    }
+
+  });
+
+  console.info(
+    "LEARNOVA.AI 3D animation bridge initialised."
+  );
+}
+
+/* =========================================================
+   OPTIONAL 3D SCENE CONTROL
+   ========================================================= */
+
+/*
+  Other website components can use:
+
+  LEARNOVA.switch3DScene("neet");
+  LEARNOVA.switch3DScene("jee");
+  LEARNOVA.switch3DScene("mhtcet-pcm");
+  LEARNOVA.switch3DScene("mhtcet-pcb");
+  LEARNOVA.switch3DScene("boards");
+  LEARNOVA.switch3DScene("galaxy");
+*/
+
+function switchLearnova3DScene(sceneName) {
+
+  const allowedScenes = [
+    "galaxy",
+    "neet",
+    "jee",
+    "mhtcet-pcm",
+    "mhtcet-pcb",
+    "boards"
+  ];
+
+  if (!allowedScenes.includes(sceneName)) {
+    console.warn(
+      "LEARNOVA: Invalid 3D scene:",
+      sceneName
+    );
+
+    return false;
+  }
+
+  if (
+    !window.LEARNOVA3D ||
+    typeof window.LEARNOVA3D.switchScene !== "function"
+  ) {
+    console.warn(
+      "LEARNOVA 3D engine is not ready yet."
+    );
+
+    return false;
+  }
+
+  window.LEARNOVA3D.switchScene(sceneName);
+
+  return true;
 }
 
 /* =========================================================
@@ -235,6 +429,7 @@ function initialiseKeyboardNavigation() {
    ========================================================= */
 
 function initialiseServiceWorker() {
+
   if (!("serviceWorker" in navigator)) return;
 
   if (
@@ -245,38 +440,70 @@ function initialiseServiceWorker() {
   }
 
   window.addEventListener("load", function () {
+
     navigator.serviceWorker
       .register(LEARNOVA.serviceWorkerPath)
+
       .then((registration) => {
         console.info(
           "LEARNOVA.AI service worker registered:",
           registration.scope
         );
       })
+
       .catch((error) => {
-        console.warn("Service worker registration failed:", error);
+        console.warn(
+          "Service worker registration failed:",
+          error
+        );
       });
+
   });
 }
+
+/* =========================================================
+   PUBLIC WEBSITE API
+   ========================================================= */
+
+LEARNOVA.switch3DScene = switchLearnova3DScene;
 
 /* =========================================================
    WEBSITE INITIALISATION
    ========================================================= */
 
 function initialiseLearnova() {
+
   initialiseTheme();
+
   initialiseMobileMenu();
+
   initialiseFooterYear();
+
   initialiseKeyboardNavigation();
+
+  initialise3DAnimationBridge();
+
   initialiseServiceWorker();
 
-  console.info("LEARNOVA.AI website initialised successfully.");
+  console.info(
+    "LEARNOVA.AI website initialised successfully."
+  );
 }
 
+/* =========================================================
+   DOM READY
+   ========================================================= */
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialiseLearnova, {
-    once: true
-  });
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseLearnova,
+    { once: true }
+  );
+
 } else {
+
   initialiseLearnova();
+
 }
