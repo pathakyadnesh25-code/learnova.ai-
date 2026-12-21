@@ -5,93 +5,372 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Discover the learning, practice, analytics and AI features planned for LEARNOVA.AI.">
+  <meta name="description" content="Explore the learning, practice, AI and progress features of LEARNOVA.AI.">
   <title>Features | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .feature-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+    .feature-filter{padding:10px 16px;border:1px solid var(--border-color,rgba(255,255,255,.15));border-radius:30px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+    .feature-filter.active{background:var(--primary-color,#8b5cf6);color:#fff;border-color:transparent}
+    .feature-card{display:flex;flex-direction:column;min-height:100%}
+    .feature-card[hidden]{display:none!important}
+    .feature-symbol{font-size:2rem;margin-bottom:13px}
+    .feature-status{display:inline-flex;width:max-content;padding:5px 10px;margin-bottom:12px;border-radius:20px;background:rgba(139,92,246,.13);font-size:.75rem;font-weight:700;color:var(--accent-color,#a78bfa)}
+    .feature-card p{line-height:1.7}
+    .feature-empty{display:none;text-align:center;padding:25px;opacity:.75}
+    .feature-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .roadmap-card{padding:20px;border:1px solid var(--border-color,rgba(255,255,255,.13));border-radius:16px}
+    .roadmap-card h3{margin:10px 0}
+    .roadmap-card p{opacity:.8;line-height:1.6}
+    .roadmap-number{font-size:1.6rem;font-weight:800;color:var(--accent-color,#a78bfa)}
+    .feature-card .card-link{margin-top:auto;padding-top:15px}
+    @media(max-width:700px){.feature-roadmap{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
 <div class="app-shell">
+
 <header class="site-header">
-  <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+  <a href="index.html" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-name">LEARNOVA<span>.AI</span></span>
+  </a>
+
   <nav class="desktop-nav">
-    <a href="index.html" class="nav-link">Home</a><a href="examinations.html" class="nav-link">Examinations</a>
-    <a href="courses.html" class="nav-link">Courses</a><a href="features.html" class="nav-link active">Features</a>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="examinations.html" class="nav-link">Examinations</a>
+    <a href="courses.html" class="nav-link">Courses</a>
+    <a href="features.html" class="nav-link active">Features</a>
     <a href="pricing.html" class="nav-link">Pricing</a>
   </nav>
+
   <div class="header-actions">
-    <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
-    <a href="login.html" class="header-login">Log in</a><a href="signup.html" class="button button-primary header-signup">Get started</a>
-    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme">
+      <span id="themeIcon">☀</span>
+    </button>
+    <a href="login.html" class="header-login">Log in</a>
+    <a href="signup.html" class="button button-primary header-signup">Get started</a>
+    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation">
+      <span>☰</span>
+    </button>
   </div>
 </header>
+
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a>
-  <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a>
+  <a href="examinations.html">Examinations</a>
+  <a href="courses.html">Courses</a>
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main>
+
   <section class="page-hero">
-    <span class="section-kicker">BUILT AROUND YOUR LEARNING</span>
-    <h1>More than just <span class="gradient-text">studying.</span></h1>
-    <p>A connected learning environment designed to help students understand concepts, practise consistently and monitor their progress.</p>
+    <span class="section-kicker">THE LEARNOVA.AI EXPERIENCE</span>
+    <h1>Everything to make learning <span class="gradient-text">smarter.</span></h1>
+    <p>One organised learning environment for understanding concepts, practising questions, preparing for examinations and improving consistently.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px">
+      <a href="examinations.html" class="button button-primary">Start learning →</a>
+      <a href="courses.html" class="button button-secondary">Explore courses</a>
+    </div>
   </section>
 
   <div class="page-content">
+
     <section class="page-section">
-      <div class="page-section-title"><h2>Learning tools</h2><p>Organise your learning from the first concept to final revision.</p></div>
+      <div class="page-section-title">
+        <h2>Explore platform features</h2>
+        <p>Discover the different tools planned for your learning journey.</p>
+      </div>
+
+      <div class="feature-toolbar" aria-label="Feature categories">
+        <button type="button" class="feature-filter active" data-filter="all" aria-pressed="true">All features</button>
+        <button type="button" class="feature-filter" data-filter="learning" aria-pressed="false">Learning</button>
+        <button type="button" class="feature-filter" data-filter="practice" aria-pressed="false">Practice</button>
+        <button type="button" class="feature-filter" data-filter="analytics" aria-pressed="false">Analytics</button>
+        <button type="button" class="feature-filter" data-filter="ai" aria-pressed="false">AI tools</button>
+      </div>
+
+      <div class="content-grid" id="featureGrid">
+
+        <article class="content-card feature-card" data-category="learning">
+          <div class="feature-symbol">📘</div>
+          <span class="feature-status">Learning resources</span>
+          <h3>Structured Study Notes</h3>
+          <p>Study organised explanations and topic-wise material designed to help students understand important concepts.</p>
+          <a href="notes.html" class="card-link">Explore notes →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="learning">
+          <div class="feature-symbol">ƒ</div>
+          <span class="feature-status">Learning resources</span>
+          <h3>Formula Library</h3>
+          <p>Find important formulas, definitions, conditions and explanations organised by subject and chapter.</p>
+          <a href="formulas.html" class="card-link">Explore formulas →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="learning">
+          <div class="feature-symbol">▶️</div>
+          <span class="feature-status">Learning resources</span>
+          <h3>Video Learning</h3>
+          <p>Organise video resources around relevant subjects and chapters to support visual learning.</p>
+          <a href="videos.html" class="card-link">Explore videos →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="learning">
+          <div class="feature-symbol">🔄</div>
+          <span class="feature-status">Learning resources</span>
+          <h3>Revision Workspace</h3>
+          <p>Organise revision topics, prioritise difficult concepts and maintain a consistent revision routine.</p>
+          <a href="revision.html" class="card-link">Open revision →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="practice">
+          <div class="feature-symbol">✏️</div>
+          <span class="feature-status">Practice tools</span>
+          <h3>Chapter Practice</h3>
+          <p>Practise questions, evaluate your answers and review explanations to strengthen understanding.</p>
+          <a href="practice.html" class="card-link">Start practice →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="practice">
+          <div class="feature-symbol">📋</div>
+          <span class="feature-status">Practice tools</span>
+          <h3>Previous-Year Questions</h3>
+          <p>Access authentic previous-year questions separately from original practice material when verified records are available.</p>
+          <a href="pyq.html" class="card-link">Explore PYQs →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="practice">
+          <div class="feature-symbol">⏱️</div>
+          <span class="feature-status">Examination preparation</span>
+          <h3>Mock Test System</h3>
+          <p>Prepare through timed examination-style assessments, subject tests and full-length mock examinations.</p>
+          <a href="test-series.html" class="card-link">Explore test series →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="analytics">
+          <div class="feature-symbol">📊</div>
+          <span class="feature-status">Progress tracking</span>
+          <h3>Performance Analytics</h3>
+          <p>Review study activity, question accuracy, mock test performance and areas that need more attention.</p>
+          <a href="my-progress.html" class="card-link">View progress area →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="analytics">
+          <div class="feature-symbol">📅</div>
+          <span class="feature-status">Planning tools</span>
+          <h3>Study Planner</h3>
+          <p>Plan learning targets, organise study sessions and build a consistent preparation routine.</p>
+          <a href="dashboard.html" class="card-link">Explore dashboard →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="analytics">
+          <div class="feature-symbol">🎯</div>
+          <span class="feature-status">Progress tracking</span>
+          <h3>Weakness Identification</h3>
+          <p>Use available practice and assessment results to identify topics that require additional revision.</p>
+          <a href="my-progress.html" class="card-link">Explore progress →</a>
+        </article>
+
+        <article class="content-card feature-card" data-category="ai">
+          <div class="feature-symbol">✦</div>
+          <span class="feature-status">Planned AI capability</span>
+          <h3>AI Learning Assistant</h3>
+          <p>Planned AI support for concept explanations, guided problem-solving and learning assistance.</p>
+        </article>
+
+        <article class="content-card feature-card" data-category="ai">
+          <div class="feature-symbol">🧠</div>
+          <span class="feature-status">Planned AI capability</span>
+          <h3>Personalised Learning</h3>
+          <p>Future learning recommendations based on a student's activity, performance and learning needs.</p>
+        </article>
+
+      </div>
+
+      <p class="feature-empty" id="featureEmpty">No features found in this category.</p>
+    </section>
+
+    <section class="page-section">
+      <div class="page-section-title">
+        <h2>Designed for different examinations</h2>
+        <p>Learning pathways for entrance examinations and school education.</p>
+      </div>
+
       <div class="content-grid">
-        <article class="content-card"><div class="card-icon">▤</div><h3>Structured notes</h3><p>Topic-wise study notes designed to make important concepts easier to review.</p></article>
-        <article class="content-card"><div class="card-icon">ƒ</div><h3>Formula library</h3><p>Find important formulas, definitions and explanations by subject and chapter.</p></article>
-        <article class="content-card"><div class="card-icon">▶</div><h3>Video learning</h3><p>Access organised video resources for relevant learning topics.</p></article>
+
+        <article class="content-card">
+          <div class="feature-symbol">⚛️</div>
+          <h3>JEE Main & Advanced</h3>
+          <p>Physics, Chemistry and Mathematics learning pathways for engineering entrance preparation.</p>
+          <a href="subjects.html?exam=jee-main" class="card-link">Explore JEE →</a>
+        </article>
+
+        <article class="content-card">
+          <div class="feature-symbol">🧬</div>
+          <h3>NEET UG</h3>
+          <p>Biology, Physics and Chemistry learning pathways for medical entrance preparation.</p>
+          <a href="subjects.html?exam=neet-ug" class="card-link">Explore NEET →</a>
+        </article>
+
+        <article class="content-card">
+          <div class="feature-symbol">🎯</div>
+          <h3>MHT-CET</h3>
+          <p>PCM and PCB preparation pathways for Maharashtra's entrance examination.</p>
+          <a href="examinations.html" class="card-link">Explore MHT-CET →</a>
+        </article>
+
+        <article class="content-card">
+          <div class="feature-symbol">📚</div>
+          <h3>School Boards</h3>
+          <p>School-level subject and chapter pathways for supported boards and standards.</p>
+          <a href="examinations.html" class="card-link">Explore boards →</a>
+        </article>
+
       </div>
     </section>
 
     <section class="page-section">
-      <div class="page-section-title"><h2>Practice and examination tools</h2><p>Turn learning into measurable practice.</p></div>
-      <div class="content-grid">
-        <article class="content-card"><div class="card-icon">◎</div><h3>Practice questions</h3><p>Practise original questions with answers and explanations.</p></article>
-        <article class="content-card"><div class="card-icon">▣</div><h3>Previous-year questions</h3><p>Work with authentic PYQs where their source and year can be verified.</p></article>
-        <article class="content-card"><div class="card-icon">◷</div><h3>Mock tests</h3><p>Prepare with timed tests and examination-style practice.</p></article>
+      <div class="page-section-title">
+        <h2>Platform development roadmap</h2>
+        <p>LEARNOVA.AI is being developed in stages to build a connected and reliable learning environment.</p>
       </div>
-    </section>
 
-    <section class="page-section">
-      <div class="page-section-title"><h2>Personal learning tools</h2><p>Understand your habits and make better study decisions.</p></div>
-      <div class="content-grid">
-        <article class="content-card"><div class="card-icon">↗</div><h3>Progress analytics</h3><p>Review study time, learning progress, question accuracy and test performance.</p></article>
-        <article class="content-card"><div class="card-icon">▦</div><h3>Study planner</h3><p>Organise your targets, study sessions and revision schedule.</p></article>
-        <article class="content-card"><div class="card-icon">✦</div><h3>AI learning assistant</h3><p>Planned AI assistance for explanations, summaries and guided problem-solving.</p></article>
+      <div class="feature-roadmap">
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">01</div>
+          <h3>Learning Foundation</h3>
+          <p>Website navigation, examination selection, subject structures and chapter-learning pages.</p>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">02</div>
+          <h3>Learning Content</h3>
+          <p>Structured notes, formulas, practice questions, verified PYQs and video resources.</p>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">03</div>
+          <h3>Student Platform</h3>
+          <p>Account management, study tracking, dashboards, assessment history and progress analytics.</p>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">04</div>
+          <h3>Assessment System</h3>
+          <p>Chapter tests, subject tests, timed examinations and mock test analytics.</p>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">05</div>
+          <h3>AI Integration</h3>
+          <p>AI-assisted explanations, guided learning and carefully designed personalised recommendations.</p>
+        </article>
+
+        <article class="roadmap-card">
+          <div class="roadmap-number">06</div>
+          <h3>Quality & Scalability</h3>
+          <p>Security, performance optimisation, accessibility, reliability and infrastructure testing.</p>
+        </article>
+
       </div>
     </section>
 
     <div class="info-panel">
-      <h3>Features are being built in stages</h3>
-      <p>This page describes the intended platform capabilities. Features requiring accounts, a database, AI services or test infrastructure will become active only after their respective development and integration stages are completed.</p>
+      <h3>Honest feature availability</h3>
+      <p>Some learning pages currently contain demonstration interfaces or sample content. AI assistance, personalised recommendations, complete analytics, account-based synchronisation and examination infrastructure require separate implementation and testing. A feature is considered active only after its underlying functionality has been integrated and tested.</p>
     </div>
 
     <div class="page-cta">
-      <h2>Explore the learning experience.</h2>
-      <p>Find the examination and learning path that fits your goals.</p>
+      <h2>Start with your learning goal.</h2>
+      <p>Choose an examination and discover its available learning resources.</p>
       <a href="examinations.html" class="button button-primary">Explore examinations →</a>
     </div>
+
   </div>
 </main>
 
 <footer class="site-footer section-container">
   <div class="footer-main">
-    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      </a>
+      <p>A new era of learning.</p>
+    </div>
+
     <div class="footer-links">
-      <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
-      <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
-      <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+      <div>
+        <strong>Explore</strong>
+        <a href="examinations.html">Examinations</a>
+        <a href="courses.html">Courses</a>
+        <a href="features.html">Features</a>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+      </div>
+      <div>
+        <strong>Account</strong>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+    <span>Learn smarter. Achieve more.</span>
+  </div>
 </footer>
+
 <nav class="mobile-bottom-nav" aria-label="Student navigation">
-  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a><a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a><a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a><a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a><a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
+  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
+  <a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a>
+  <a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a>
+  <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
+  <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
 </nav>
+
 </div>
+
 <script src="script.js"></script>
+<script>
+(function(){
+  const filters = document.querySelectorAll('.feature-filter');
+  const cards = document.querySelectorAll('.feature-card');
+  const empty = document.getElementById('featureEmpty');
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter;
+      let visible = 0;
+
+      filters.forEach(filter => {
+        const active = filter === button;
+        filter.classList.toggle('active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach(card => {
+        const show = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !show;
+        if(show) visible++;
+      });
+
+      empty.style.display = visible ? 'none' : 'block';
+    });
+  });
+})();
+</script>
 </body>
 </html>
