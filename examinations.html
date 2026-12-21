@@ -5,145 +5,837 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Explore JEE, NEET, MHT-CET and school board learning paths on LEARNOVA.AI.">
+  <meta name="description" content="Explore JEE, NEET, MHT-CET, Maharashtra Board, CBSE and ICSE learning paths on LEARNOVA.AI.">
   <title>Examinations | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =========================================
+       EXAMINATIONS PAGE DESIGN
+    ========================================= */
+
+    .exam-page {
+      overflow: hidden;
+      padding-bottom: 50px;
+    }
+
+    .exam-intro {
+      position: relative;
+      text-align: center;
+      padding: 85px 20px 65px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .exam-intro::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125, 75, 255, .19), transparent 70%);
+      left: 50%;
+      top: -250px;
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .exam-intro h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin: 18px 0;
+      letter-spacing: -2px;
+    }
+
+    .exam-intro p {
+      max-width: 680px;
+      margin: auto;
+      line-height: 1.8;
+      color: var(--text-secondary, #aaa);
+    }
+
+    .exam-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(150, 120, 255, .3);
+      background: rgba(130, 90, 255, .09);
+      border-radius: 30px;
+      color: #bba7ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .exam-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #a78bfa;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #a78bfa;
+    }
+
+    .exam-category {
+      margin: 0 auto 65px;
+      max-width: 1200px;
+      padding: 0 24px;
+    }
+
+    .exam-category-heading {
+      margin-bottom: 25px;
+    }
+
+    .exam-category-heading h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 8px;
+    }
+
+    .exam-category-heading p {
+      color: var(--text-secondary, #aaa);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .exam-card {
+      --accent: 139, 92, 246;
+      position: relative;
+      min-height: 335px;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(var(--accent), .24);
+      background: var(--card-bg, rgba(28, 23, 48, .85));
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+      isolation: isolate;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(var(--accent), .75);
+      box-shadow: 0 18px 50px rgba(var(--accent), .13);
+    }
+
+    .exam-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent), .20), transparent 70%);
+      right: -110px;
+      top: -120px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .exam-card-top {
+      height: 150px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(var(--accent), .12), transparent);
+    }
+
+    .exam-card-content {
+      position: relative;
+      padding: 23px;
+    }
+
+    .exam-card-content h3 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+    }
+
+    .exam-card-content p {
+      font-size: .92rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #aaa);
+      min-height: 50px;
+      margin-bottom: 20px;
+    }
+
+    .exam-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgb(var(--accent));
+      font-weight: 800;
+      text-decoration: none;
+      transition: gap .2s ease;
+    }
+
+    .exam-link:hover {
+      gap: 14px;
+    }
+
+    .exam-tag {
+      position: absolute;
+      top: 15px;
+      left: 17px;
+      padding: 6px 10px;
+      font-size: .68rem;
+      font-weight: 800;
+      border-radius: 20px;
+      background: rgba(var(--accent), .15);
+      color: rgb(var(--accent));
+      border: 1px solid rgba(var(--accent), .24);
+    }
+
+    /* =========================================
+       ANIMATED SCIENCE VISUALS
+    ========================================= */
+
+    .visual {
+      position: relative;
+      width: 150px;
+      height: 125px;
+      display: grid;
+      place-items: center;
+    }
+
+    .atom-core {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #a78bfa;
+      box-shadow: 0 0 20px #a78bfa, 0 0 40px rgba(167,139,250,.6);
+      z-index: 3;
+    }
+
+    .atom-orbit {
+      position: absolute;
+      width: 115px;
+      height: 45px;
+      border: 1px solid rgba(167,139,250,.75);
+      border-radius: 50%;
+      animation: atom-spin 5s linear infinite;
+    }
+
+    .atom-orbit:nth-child(2) {
+      transform: rotate(60deg);
+      animation-duration: 6s;
+    }
+
+    .atom-orbit:nth-child(3) {
+      transform: rotate(-60deg);
+      animation-duration: 7s;
+    }
+
+    .atom-electron {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #c4b5fd;
+      box-shadow: 0 0 12px #c4b5fd;
+    }
+
+    @keyframes atom-spin {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    .dna {
+      position: relative;
+      width: 95px;
+      height: 125px;
+    }
+
+    .dna::before,
+    .dna::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 125px;
+      border: 4px solid transparent;
+      border-left-color: #fb7185;
+      border-radius: 50%;
+      animation: dna-wave 2.5s ease-in-out infinite alternate;
+    }
+
+    .dna::after {
+      left: 42px;
+      border-left-color: #38bdf8;
+      animation-delay: -1.2s;
+    }
+
+    .dna-rungs {
+      position: absolute;
+      inset: 8px 10px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 10px,
+        rgba(255,255,255,.5) 10px 12px,
+        transparent 12px 20px
+      );
+      opacity: .65;
+    }
+
+    @keyframes dna-wave {
+      from { transform: scaleX(.75) rotateY(0deg); }
+      to { transform: scaleX(1.3) rotateY(180deg); }
+    }
+
+    .cell {
+      width: 112px;
+      height: 95px;
+      border: 3px solid #34d399;
+      border-radius: 48% 52% 60% 40%;
+      position: relative;
+      background: rgba(52,211,153,.08);
+      animation: cell-float 4s ease-in-out infinite;
+      box-shadow: 0 0 30px rgba(52,211,153,.13);
+    }
+
+    .cell-nucleus {
+      position: absolute;
+      width: 29px;
+      height: 29px;
+      background: rgba(52,211,153,.55);
+      border: 2px solid #6ee7b7;
+      border-radius: 50%;
+      left: 40px;
+      top: 30px;
+    }
+
+    .cell-organelle {
+      position: absolute;
+      width: 17px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7b7;
+    }
+
+    .cell-organelle.one { top: 19px; left: 18px; }
+    .cell-organelle.two { bottom: 20px; right: 15px; }
+    .cell-organelle.three { top: 52px; right: 8px; }
+
+    @keyframes cell-float {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .circuit {
+      position: relative;
+      width: 150px;
+      height: 110px;
+    }
+
+    .circuit-line {
+      position: absolute;
+      height: 2px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .circuit-line.one { width: 105px; top: 25px; left: 22px; }
+    .circuit-line.two { width: 75px; top: 75px; left: 37px; }
+    .circuit-line.three {
+      width: 50px;
+      transform: rotate(90deg);
+      top: 50px;
+      left: 10px;
+    }
+    .circuit-line.four {
+      width: 50px;
+      transform: rotate(90deg);
+      top: 50px;
+      right: 10px;
+    }
+
+    .circuit-node {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 15px #38bdf8;
+      animation: node-pulse 1.8s ease-in-out infinite;
+    }
+
+    .circuit-node.one { top: 19px; left: 20px; }
+    .circuit-node.two { top: 19px; right: 20px; }
+    .circuit-node.three { bottom: 29px; left: 35px; }
+    .circuit-node.four { bottom: 29px; right: 35px; }
+
+    @keyframes node-pulse {
+      50% { transform: scale(1.5); opacity: .6; }
+    }
+
+    .math-visual {
+      position: relative;
+      width: 145px;
+      height: 115px;
+      display: grid;
+      place-items: center;
+      color: #fbbf24;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .math-visual::before {
+      content: "";
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      border: 2px solid rgba(251,191,36,.6);
+      transform: rotate(45deg);
+      animation: geometry-spin 12s linear infinite;
+    }
+
+    .math-visual::after {
+      content: "";
+      position: absolute;
+      width: 55px;
+      height: 55px;
+      border: 2px dashed rgba(251,191,36,.7);
+      border-radius: 50%;
+      animation: geometry-spin 8s linear infinite reverse;
+    }
+
+    @keyframes geometry-spin {
+      to { transform: rotate(405deg); }
+    }
+
+    .school-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      font-size: 2.2rem;
+    }
+
+    .school-symbol {
+      width: 45px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 12px;
+      animation: school-float 3s ease-in-out infinite;
+      background: rgba(255,255,255,.06);
+    }
+
+    .school-symbol:nth-child(2) { animation-delay: -.8s; }
+    .school-symbol:nth-child(3) { animation-delay: -1.6s; }
+
+    @keyframes school-float {
+      50% { transform: translateY(-9px); }
+    }
+
+    /* =========================================
+       BOARD AND INFO SECTIONS
+    ========================================= */
+
+    .board-card {
+      --accent: 56, 189, 248;
+    }
+
+    .info-panel {
+      max-width: 1150px;
+      margin: 0 auto 45px;
+    }
+
+    .exam-cta {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 45px 25px;
+      text-align: center;
+      border: 1px solid rgba(139,92,246,.3);
+      border-radius: 25px;
+      background: radial-gradient(circle at top, rgba(139,92,246,.17), transparent 70%),
+                  var(--card-bg, rgba(28,23,48,.7));
+    }
+
+    .exam-cta h2 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .exam-cta p {
+      color: var(--text-secondary, #aaa);
+      margin-bottom: 22px;
+    }
+
+    .exam-cta .button {
+      display: inline-flex;
+      text-decoration: none;
+    }
+
+    /* Mobile navigation compatibility */
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .exam-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exam-intro {
+        padding: 65px 20px 45px;
+      }
+
+      .exam-category {
+        padding: 0 17px;
+        margin-bottom: 48px;
+      }
+
+      .exam-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .exam-card {
+        min-height: 315px;
+      }
+
+      .exam-card-top {
+        height: 135px;
+      }
+
+      .exam-card-content p {
+        min-height: auto;
+      }
+
+      .exam-cta {
+        margin: 0 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .exam-card,
+      .exam-link,
+      .atom-orbit,
+      .dna::before,
+      .dna::after,
+      .cell,
+      .circuit-node,
+      .math-visual::before,
+      .math-visual::after,
+      .school-symbol {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 <div class="app-shell">
 
+  <!-- HEADER -->
   <header class="site-header">
-    <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
-    <nav class="desktop-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">LEARNOVA<span>.AI</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="index.html" class="nav-link">Home</a>
       <a href="examinations.html" class="nav-link active">Examinations</a>
       <a href="courses.html" class="nav-link">Courses</a>
       <a href="features.html" class="nav-link">Features</a>
       <a href="pricing.html" class="nav-link">Pricing</a>
     </nav>
+
     <div class="header-actions">
-      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme">
+        <span id="themeIcon">☀</span>
+      </button>
+
       <a href="login.html" class="header-login">Log in</a>
       <a href="signup.html" class="button button-primary header-signup">Get started</a>
-      <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
+
+      <button class="icon-button menu-toggle" id="menuToggle"
+        type="button" aria-expanded="false" aria-controls="mobileMenu"
+        aria-label="Open navigation">
+        <span>☰</span>
+      </button>
     </div>
   </header>
 
+  <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="index.html">Home</a><a href="examinations.html">Examinations</a>
-    <a href="courses.html">Courses</a><a href="features.html">Features</a>
-    <a href="pricing.html">Pricing</a><a href="about.html">About</a>
-    <a href="contact.html">Contact</a><a href="login.html">Log in</a>
+    <a href="index.html">Home</a>
+    <a href="examinations.html">Examinations</a>
+    <a href="courses.html">Courses</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Log in</a>
   </div>
 
-  <main>
-    <section class="page-hero">
-      <span class="section-kicker">FIND YOUR LEARNING PATH</span>
+  <main class="exam-page">
+
+    <!-- HERO -->
+    <section class="exam-intro">
+      <span class="exam-kicker">YOUR FUTURE STARTS HERE</span>
       <h1>Choose your <span class="gradient-text">examination.</span></h1>
-      <p>Explore entrance examinations and school curricula. Choose a learning path that matches your academic goals.</p>
+      <p>
+        One learning destination for engineering, medical and school education.
+        Select your examination and begin building your future with LEARNOVA.AI.
+      </p>
     </section>
 
-    <div class="page-content">
-      <section class="page-section">
-        <div class="page-section-title">
-          <h2>Engineering entrance examinations</h2>
-          <p>Prepare for engineering entrance examinations with organised learning resources.</p>
-        </div>
-        <div class="content-grid">
-          <article class="content-card">
-            <div class="card-icon">⚛</div>
+    <!-- ENGINEERING -->
+    <section class="exam-category">
+      <div class="exam-category-heading">
+        <h2>⚛ Engineering entrance examinations</h2>
+        <p>Explore physics, chemistry, mathematics and engineering concepts through structured learning.</p>
+      </div>
+
+      <div class="exam-grid">
+
+        <article class="exam-card" style="--accent:167,139,250">
+          <div class="exam-card-top">
+            <span class="exam-tag">ENGINEERING</span>
+            <div class="visual" aria-hidden="true">
+              <div class="atom-orbit"><span class="atom-electron"></span></div>
+              <div class="atom-orbit"><span class="atom-electron"></span></div>
+              <div class="atom-orbit"><span class="atom-electron"></span></div>
+              <div class="atom-core"></div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>JEE Main</h3>
-            <p>Physics, Chemistry and Mathematics preparation for JEE Main.</p>
-            <a class="card-link" href="subjects.html?exam=jee-main">Explore JEE Main →</a>
-          </article>
-          <article class="content-card">
-            <div class="card-icon">⌘</div>
+            <p>Physics, Chemistry and Mathematics preparation for the Joint Entrance Examination Main.</p>
+            <a class="exam-link" href="subjects.html?exam=jee-main">Explore JEE Main <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exam-card" style="--accent:192,132,252">
+          <div class="exam-card-top">
+            <span class="exam-tag">ADVANCED ENGINEERING</span>
+            <div class="visual" aria-hidden="true">
+              <div class="math-visual">∑</div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>JEE Advanced</h3>
-            <p>Concept-focused preparation for advanced engineering entrance topics.</p>
-            <a class="card-link" href="subjects.html?exam=jee-advanced">Explore JEE Advanced →</a>
-          </article>
-          <article class="content-card">
-            <div class="card-icon">◈</div>
+            <p>Develop deeper problem-solving skills and master advanced engineering entrance concepts.</p>
+            <a class="exam-link" href="subjects.html?exam=jee-advanced">Explore JEE Advanced <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exam-card" style="--accent:56,189,248">
+          <div class="exam-card-top">
+            <span class="exam-tag">MAHARASHTRA CET</span>
+            <div class="visual" aria-hidden="true">
+              <div class="circuit">
+                <div class="circuit-line one"></div>
+                <div class="circuit-line two"></div>
+                <div class="circuit-line three"></div>
+                <div class="circuit-line four"></div>
+                <div class="circuit-node one"></div>
+                <div class="circuit-node two"></div>
+                <div class="circuit-node three"></div>
+                <div class="circuit-node four"></div>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>MHT-CET PCM</h3>
-            <p>Physics, Chemistry and Mathematics for Maharashtra CET candidates.</p>
-            <a class="card-link" href="subjects.html?exam=mht-cet-pcm">Explore MHT-CET PCM →</a>
-          </article>
-        </div>
-      </section>
+            <p>Physics, Chemistry and Mathematics preparation for Maharashtra engineering aspirants.</p>
+            <a class="exam-link" href="subjects.html?exam=mht-cet-pcm">Explore MHT-CET PCM <span>→</span></a>
+          </div>
+        </article>
 
-      <section class="page-section">
-        <div class="page-section-title">
-          <h2>Medical entrance examination</h2>
-          <p>Build a strong foundation in the core subjects required for medical entrance preparation.</p>
-        </div>
-        <div class="content-grid">
-          <article class="content-card">
-            <div class="card-icon">✚</div>
+      </div>
+    </section>
+
+    <!-- MEDICAL -->
+    <section class="exam-category">
+      <div class="exam-category-heading">
+        <h2>🧬 Medical entrance examinations</h2>
+        <p>Explore biology, human anatomy, chemistry and physics for medical entrance preparation.</p>
+      </div>
+
+      <div class="exam-grid">
+
+        <article class="exam-card" style="--accent:251,113,133">
+          <div class="exam-card-top">
+            <span class="exam-tag">MEDICAL</span>
+            <div class="visual" aria-hidden="true">
+              <div class="dna"><div class="dna-rungs"></div></div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>NEET UG</h3>
-            <p>Explore Biology, Physics and Chemistry learning resources for NEET UG.</p>
-            <a class="card-link" href="subjects.html?exam=neet-ug">Explore NEET UG →</a>
-          </article>
-          <article class="content-card">
-            <div class="card-icon">◇</div>
+            <p>Study Biology, Physics and Chemistry with a focus on medical entrance concepts.</p>
+            <a class="exam-link" href="subjects.html?exam=neet-ug">Explore NEET UG <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exam-card" style="--accent:52,211,153">
+          <div class="exam-card-top">
+            <span class="exam-tag">MAHARASHTRA CET</span>
+            <div class="visual" aria-hidden="true">
+              <div class="cell">
+                <div class="cell-nucleus"></div>
+                <div class="cell-organelle one"></div>
+                <div class="cell-organelle two"></div>
+                <div class="cell-organelle three"></div>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>MHT-CET PCB</h3>
-            <p>Biology, Physics and Chemistry preparation for the PCB stream.</p>
-            <a class="card-link" href="subjects.html?exam=mht-cet-pcb">Explore MHT-CET PCB →</a>
-          </article>
-        </div>
-      </section>
+            <p>Biology, Physics and Chemistry learning resources for Maharashtra PCB candidates.</p>
+            <a class="exam-link" href="subjects.html?exam=mht-cet-pcb">Explore MHT-CET PCB <span>→</span></a>
+          </div>
+        </article>
 
-      <section class="page-section">
-        <div class="page-section-title">
-          <h2>School education</h2>
-          <p>School learning paths for Standards 8, 9 and 10.</p>
-        </div>
-        <div class="content-grid">
-          <article class="content-card">
-            <div class="card-icon">▧</div>
+      </div>
+    </section>
+
+    <!-- SCHOOL BOARDS -->
+    <section class="exam-category">
+      <div class="exam-category-heading">
+        <h2>📚 School education</h2>
+        <p>Build strong academic foundations with subject-based learning for Standards 8, 9 and 10.</p>
+      </div>
+
+      <div class="exam-grid">
+
+        <article class="exam-card board-card" style="--accent:56,189,248">
+          <div class="exam-card-top">
+            <span class="exam-tag">STATE CURRICULUM</span>
+            <div class="school-visual" aria-hidden="true">
+              <div class="school-symbol">∑</div>
+              <div class="school-symbol">⚗</div>
+              <div class="school-symbol">🌍</div>
+            </div>
+          </div>
+          <div class="exam-card-content">
             <h3>Maharashtra State Board</h3>
-            <p>Learning paths for Standards 8, 9 and 10.</p>
-            <a class="card-link" href="subjects.html?board=maharashtra">Explore Maharashtra Board →</a>
-          </article>
-          <article class="content-card">
-            <div class="card-icon">▦</div>
-            <h3>CBSE</h3>
-            <p>Learning paths for CBSE Standards 8, 9 and 10.</p>
-            <a class="card-link" href="subjects.html?board=cbse">Explore CBSE →</a>
-          </article>
-          <article class="content-card">
-            <div class="card-icon">◇</div>
-            <h3>ICSE</h3>
-            <p>Learning paths for ICSE Standards 8, 9 and 10.</p>
-            <a class="card-link" href="subjects.html?board=icse">Explore ICSE →</a>
-          </article>
-        </div>
-      </section>
+            <p>Explore school subjects and learning paths for Maharashtra Board Standards 8, 9 and 10.</p>
+            <a class="exam-link" href="subjects.html?board=maharashtra">Explore Maharashtra Board <span>→</span></a>
+          </div>
+        </article>
 
+        <article class="exam-card board-card" style="--accent:96,165,250">
+          <div class="exam-card-top">
+            <span class="exam-tag">NATIONAL CURRICULUM</span>
+            <div class="school-visual" aria-hidden="true">
+              <div class="school-symbol">π</div>
+              <div class="school-symbol">⚛</div>
+              <div class="school-symbol">🌱</div>
+            </div>
+          </div>
+          <div class="exam-card-content">
+            <h3>CBSE</h3>
+            <p>Organised school learning resources for CBSE Standards 8, 9 and 10.</p>
+            <a class="exam-link" href="subjects.html?board=cbse">Explore CBSE <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exam-card board-card" style="--accent:251,191,36">
+          <div class="exam-card-top">
+            <span class="exam-tag">ICSE CURRICULUM</span>
+            <div class="school-visual" aria-hidden="true">
+              <div class="school-symbol">📐</div>
+              <div class="school-symbol">🔬</div>
+              <div class="school-symbol">📖</div>
+            </div>
+          </div>
+          <div class="exam-card-content">
+            <h3>ICSE</h3>
+            <p>Discover school learning paths for ICSE Standards 8, 9 and 10.</p>
+            <a class="exam-link" href="subjects.html?board=icse">Explore ICSE <span>→</span></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="exam-category">
       <div class="info-panel">
         <h3>How to get started</h3>
-        <p>Select your examination or board, choose your class or stream where applicable, and explore the subjects and chapters available for your learning path. Content availability will be added progressively.</p>
+        <p>
+          Select your examination or board, choose your class or stream where applicable,
+          and explore the subjects and chapters available for your learning path.
+          Learning resources will be expanded progressively.
+        </p>
       </div>
+    </section>
 
-      <div class="page-cta">
-        <h2>Ready to begin learning?</h2>
-        <p>Create your account to build your personal learning journey.</p>
-        <a href="signup.html" class="button button-primary">Create your account →</a>
-      </div>
-    </div>
+    <!-- CTA -->
+    <section class="exam-cta">
+      <h2>Ready to begin learning?</h2>
+      <p>Create your account and start building your personal learning journey.</p>
+      <a href="signup.html" class="button button-primary">Create your account →</a>
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer section-container">
     <div class="footer-main">
-      <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">L</span>
+          <span class="brand-name">LEARNOVA<span>.AI</span></span>
+        </a>
+        <p>A new era of learning.</p>
+      </div>
+
       <div class="footer-links">
-        <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
-        <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
-        <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+        <div>
+          <strong>Explore</strong>
+          <a href="examinations.html">Examinations</a>
+          <a href="courses.html">Courses</a>
+          <a href="features.html">Features</a>
+        </div>
+        <div>
+          <strong>Company</strong>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+        <div>
+          <strong>Account</strong>
+          <a href="login.html">Log in</a>
+          <a href="signup.html">Sign up</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+      <span>Learn smarter. Achieve more.</span>
+    </div>
   </footer>
 
+  <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="mobile-bottom-nav" aria-label="Student navigation">
     <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
     <a href="examinations.html" class="bottom-nav-item active"><span>▤</span><small>Learn</small></a>
@@ -151,7 +843,9 @@
     <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
     <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
   </nav>
+
 </div>
+
 <script src="script.js"></script>
 </body>
 </html>
