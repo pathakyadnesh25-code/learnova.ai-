@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <meta name="description" content="LEARNOVA.AI — A new era of learning. Learn smarter, practise better and track your academic progress.">
+  <meta name="application-name" content="LEARNOVA.AI">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>LEARNOVA.AI | A New Era of Learning</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <a href="index.html" class="brand" aria-label="LEARNOVA.AI home">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="examinations.html" class="nav-link">Examinations</a>
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button"
+          aria-label="Switch colour theme" title="Switch theme">
+          <span id="themeIcon">☀</span>
+        </button>
+
+        <a href="login.html" class="header-login">Log in</a>
+        <a href="signup.html" class="button button-primary header-signup">Get started</a>
+
+        <button class="icon-button menu-toggle" id="menuToggle"
+          type="button" aria-label="Open navigation" aria-expanded="false">
+          <span>☰</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a href="signup.html">Create account</a>
+    </div>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero section-container">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            THE FUTURE OF LEARNING STARTS HERE
+          </div>
+
+          <h1>
+            A new era of
+            <span class="gradient-text">learning.</span>
+          </h1>
+
+          <p class="hero-description">
+            One platform for your learning journey. Explore subjects,
+            understand concepts, practise questions and prepare for
+            your next big examination.
+          </p>
+
+          <div class="hero-actions">
+            <a href="examinations.html" class="button button-primary button-large">
+              Explore examinations <span>→</span>
+            </a>
+            <a href="features.html" class="button button-secondary button-large">
+              Discover features
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="trust-icon">✦</span>
+            <span>Learn at your pace. Progress with purpose.</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Learning platform preview">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="hero-glow"></div>
+
+          <div class="preview-card preview-main">
+            <div class="preview-top">
+              <div>
+                <span class="preview-label">YOUR LEARNING SPACE</span>
+                <h3>Keep moving forward.</h3>
+              </div>
+              <span class="preview-symbol">✦</span>
+            </div>
+
+            <div class="preview-progress">
+              <div class="progress-heading">
+                <span>Learning progress</span>
+                <span class="preview-muted">Example preview</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill"></div>
+              </div>
+              <div class="preview-bottom">
+                <span>Build your learning journey</span>
+                <span>→</span>
+              </div>
+            </div>
+
+            <div class="preview-mini-grid">
+              <div class="preview-mini">
+                <span class="mini-icon">▤</span>
+                <strong>Learn</strong>
+                <small>Explore concepts</small>
+              </div>
+              <div class="preview-mini">
+                <span class="mini-icon">◎</span>
+                <strong>Practise</strong>
+                <small>Build confidence</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-top">
+            <span>✦</span> Smarter learning
+          </div>
+          <div class="floating-chip chip-bottom">
+            <span>◈</span> Your own pace
+          </div>
+        </div>
+      </section>
+
+      <!-- PLATFORM INTRO -->
+      <section class="intro-section section-container">
+        <div class="section-heading">
+          <span class="section-kicker">ONE LEARNING DESTINATION</span>
+          <h2>Everything begins with <span class="gradient-text">understanding.</span></h2>
+          <p>
+            A structured learning experience designed to help students
+            study, practise and understand their progress.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon purple">▤</div>
+            <h3>Structured learning</h3>
+            <p>Explore subjects, chapters, notes, formulas and learning resources.</p>
+            <a href="courses.html" class="text-link">Explore courses →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue">◎</div>
+            <h3>Practice and tests</h3>
+            <p>Build confidence with practice questions and test preparation.</p>
+            <a href="test-series.html" class="text-link">Explore tests →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon pink">↗</div>
+            <h3>Track your progress</h3>
+            <p>Work towards your goals with a personal learning dashboard.</p>
+            <a href="dashboard.html" class="text-link">View dashboard →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXAMINATIONS -->
+      <section class="exam-section section-container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="section-kicker">FIND YOUR PATH</span>
+            <h2>Choose your <span class="gradient-text">examination.</span></h2>
+            <p>Explore the examination categories planned for LEARNOVA.AI.</p>
+          </div>
+          <a href="examinations.html" class="text-link">View all examinations →</a>
+        </div>
+
+        <div class="exam-grid">
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">ENGINEERING</span>
+            <span class="exam-icon">⚛</span>
+            <h3>JEE Main</h3>
+            <p>Engineering entrance preparation</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">ENGINEERING</span>
+            <span class="exam-icon">⌘</span>
+            <h3>JEE Advanced</h3>
+            <p>Advanced engineering entrance preparation</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">MEDICAL</span>
+            <span class="exam-icon">✚</span>
+            <h3>NEET UG</h3>
+            <p>Medical entrance preparation</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">STATE ENTRANCE</span>
+            <span class="exam-icon">◈</span>
+            <h3>MHT-CET</h3>
+            <p>PCM and PCB preparation</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">SCHOOL EDUCATION</span>
+            <span class="exam-icon">▧</span>
+            <h3>Maharashtra Board</h3>
+            <p>Standards 8, 9 and 10</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">SCHOOL EDUCATION</span>
+            <span class="exam-icon">▦</span>
+            <h3>CBSE</h3>
+            <p>Standards 8, 9 and 10</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+
+          <a href="examinations.html" class="exam-card">
+            <span class="exam-tag">SCHOOL EDUCATION</span>
+            <span class="exam-icon">◇</span>
+            <h3>ICSE</h3>
+            <p>Standards 8, 9 and 10</p>
+            <span class="exam-arrow">↗</span>
+          </a>
+        </div>
+
+        <p class="section-note">
+          These are examination categories planned for the platform.
+          Learning content and tests will be connected in upcoming batches.
+        </p>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="steps-section section-container">
+        <div class="section-heading">
+          <span class="section-kicker">YOUR LEARNING JOURNEY</span>
+          <h2>Simple steps. <span class="gradient-text">Meaningful progress.</span></h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose your goal</h3>
+            <p>Select an examination, board or learning path.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Learn concepts</h3>
+            <p>Study topics using organised learning resources.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Practise regularly</h3>
+            <p>Strengthen your understanding through questions and tests.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">04</span>
+            <h3>Track your growth</h3>
+            <p>Review your progress and plan what to learn next.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section section-container">
+        <div class="cta-card">
+          <div class="cta-decoration"></div>
+          <span class="section-kicker">YOUR NEXT CHAPTER STARTS NOW</span>
+          <h2>Make every study session <span class="gradient-text">count.</span></h2>
+          <p>Start exploring a smarter and more organised way to learn.</p>
+          <a href="signup.html" class="button button-primary button-large">
+            Get started <span>→</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer section-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <span class="brand-mark">L</span>
+            <span class="brand-name">LEARNOVA<span>.AI</span></span>
+          </a>
+          <p>A new era of learning.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <strong>Explore</strong>
+            <a href="examinations.html">Examinations</a>
+            <a href="courses.html">Courses</a>
+            <a href="features.html">Features</a>
+          </div>
+          <div>
+            <strong>Company</strong>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQs</a>
+          </div>
+          <div>
+            <strong>Account</strong>
+            <a href="login.html">Log in</a>
+            <a href="signup.html">Sign up</a>
+            <a href="pricing.html">Pricing</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+        <span>Learn smarter. Achieve more.</span>
+      </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav" aria-label="Student navigation">
+      <a href="index.html" class="bottom-nav-item active" aria-current="page">
+        <span>⌂</span><small>Home</small>
+      </a>
+      <a href="examinations.html" class="bottom-nav-item">
+        <span>▤</span><small>Learn</small>
+      </a>
+      <a href="test-series.html" class="bottom-nav-item">
+        <span>◎</span><small>Tests</small>
+      </a>
+      <a href="my-progress.html" class="bottom-nav-item">
+        <span>↗</span><small>Progress</small>
+      </a>
+      <a href="profile.html" class="bottom-nav-item">
+        <span>◉</span><small>Profile</small>
+      </a>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
