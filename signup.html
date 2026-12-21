@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <meta name="description" content="Create your LEARNOVA.AI student account.">
+  <title>Create Account | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrapper{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:40px 18px 90px}
+    .auth-card{width:100%;max-width:500px;padding:32px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+    .auth-heading{text-align:center;margin-bottom:24px}
+    .auth-heading h1{font-family:"Space Grotesk",sans-serif;font-size:31px;letter-spacing:-1px}
+    .auth-heading p{margin-top:8px;color:var(--muted);font-size:13px}
+    .auth-icon{width:56px;height:56px;margin:0 auto 16px;display:grid;place-items:center;border-radius:17px;background:var(--surface-2);color:var(--primary);font-size:26px}
+    .auth-form label{display:block;margin:14px 0 6px;font-size:12px;font-weight:700}
+    .auth-form input{width:100%;min-height:45px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+    .auth-form input:focus{outline:2px solid var(--primary);outline-offset:1px}
+    .auth-form .button{width:100%;margin-top:20px}
+    .auth-switch{text-align:center;margin-top:20px;color:var(--muted);font-size:12px}
+    .auth-switch a{color:var(--primary);font-weight:700}
+    .auth-message{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.7}
+    .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .password-wrap{position:relative}
+    .password-wrap input{padding-right:65px}
+    .password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:700;cursor:pointer}
+    .terms-note{display:flex;align-items:flex-start;gap:9px;margin-top:17px;color:var(--muted);font-size:11px;line-height:1.6}
+    .terms-note input{width:15px;min-height:15px;margin-top:2px}
+    .terms-note a{color:var(--primary)}
+    @media(max-width:500px){.auth-card{padding:24px 19px}.auth-grid{grid-template-columns:1fr}.auth-heading h1{font-size:27px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
+      <a href="login.html" class="header-login">Log in</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-heading">
+        <div class="auth-icon">✦</div>
+        <span class="section-kicker">START YOUR JOURNEY</span>
+        <h1>Create your <span class="gradient-text">account.</span></h1>
+        <p>Join LEARNOVA.AI and organise your learning journey.</p>
+      </div>
+
+      <form class="auth-form" id="signupForm">
+        <div class="auth-grid">
+          <div>
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" type="text" placeholder="First name" autocomplete="given-name" maxlength="50" required>
+          </div>
+          <div>
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" type="text" placeholder="Last name" autocomplete="family-name" maxlength="50" required>
+          </div>
+        </div>
+
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="150" required>
+
+        <label for="signupPhone">Mobile number (optional)</label>
+        <input id="signupPhone" name="phone" type="tel" placeholder="Enter mobile number" autocomplete="tel" pattern="[0-9+\-\s()]{7,20}">
+
+        <label for="signupPassword">Create password</label>
+        <div class="password-wrap">
+          <input id="signupPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+          <button class="password-toggle" type="button" data-toggle-password="signupPassword">Show</button>
+        </div>
+
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-wrap">
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter password again" autocomplete="new-password" minlength="8" required>
+          <button class="password-toggle" type="button" data-toggle-password="confirmPassword">Show</button>
+        </div>
+
+        <label class="terms-note">
+          <input type="checkbox" id="acceptTerms" required>
+          <span>I agree to the platform's <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</span>
+        </label>
+
+        <button class="button button-primary" type="submit">Create account →</button>
+        <p class="auth-message" id="signupMessage" role="status" aria-live="polite">Registration will become available after authentication is connected.</p>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="auth-switch"><a href="index.html">← Back to home</a></p>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+"use strict";
+document.querySelectorAll("[data-toggle-password]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.togglePassword);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+  });
+});
+
+document.getElementById("signupForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("signupMessage");
+
+  if (password !== confirm) {
+    message.textContent = "The passwords do not match. Please check them.";
+    document.getElementById("confirmPassword").focus();
+    return;
+  }
+
+  message.textContent =
+    "Your details have been validated in this browser, but no account has been created. Supabase authentication will be connected in the backend integration stage.";
+});
+</script>
+</body>
+</html>
