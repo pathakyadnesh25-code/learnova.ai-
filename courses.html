@@ -5,90 +5,403 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Explore structured courses, subjects and chapters on LEARNOVA.AI.">
+  <meta name="description" content="Explore structured courses and learning paths for JEE, NEET, MHT-CET and school boards on LEARNOVA.AI.">
   <title>Courses | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .course-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:24px 0}
+    .course-filters{display:flex;flex-wrap:wrap;gap:9px}
+    .course-filter{padding:10px 16px;border:1px solid var(--border-color,rgba(255,255,255,.14));border-radius:30px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+    .course-filter.active{background:var(--primary-color,#8b5cf6);color:white;border-color:transparent}
+    .course-search{width:min(100%,320px);padding:12px 15px;border:1px solid var(--border-color,rgba(255,255,255,.15));border-radius:12px;background:var(--card-bg,rgba(255,255,255,.04));color:inherit;font:inherit}
+    .course-card{display:flex;flex-direction:column;min-height:100%}
+    .course-card .card-link{margin-top:auto;padding-top:18px}
+    .course-card[hidden]{display:none!important}
+    .course-tag{display:inline-flex;width:max-content;padding:5px 10px;border-radius:20px;background:rgba(139,92,246,.13);color:var(--accent-color,#a78bfa);font-size:.76rem;font-weight:700;margin-bottom:12px}
+    .course-icon{font-size:2rem;margin-bottom:12px}
+    .course-empty{display:none;text-align:center;padding:35px 15px;opacity:.75}
+    .pathway-step{display:flex;gap:14px;align-items:flex-start;padding:15px 0}
+    .pathway-number{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(139,92,246,.17);font-weight:800}
+    .pathway-step h3{margin:0 0 5px}
+    .pathway-step p{margin:0;opacity:.8}
+    .course-note{font-size:.9rem;opacity:.8}
+    @media(max-width:600px){.course-toolbar{align-items:stretch}.course-search{width:100%}.course-filters{gap:7px}.course-filter{padding:9px 12px;font-size:.86rem}}
+  </style>
 </head>
 <body>
 <div class="app-shell">
+
 <header class="site-header">
-  <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+  <a href="index.html" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-name">LEARNOVA<span>.AI</span></span>
+  </a>
   <nav class="desktop-nav">
-    <a href="index.html" class="nav-link">Home</a><a href="examinations.html" class="nav-link">Examinations</a>
-    <a href="courses.html" class="nav-link active">Courses</a><a href="features.html" class="nav-link">Features</a>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="examinations.html" class="nav-link">Examinations</a>
+    <a href="courses.html" class="nav-link active">Courses</a>
+    <a href="features.html" class="nav-link">Features</a>
     <a href="pricing.html" class="nav-link">Pricing</a>
   </nav>
   <div class="header-actions">
     <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
-    <a href="login.html" class="header-login">Log in</a><a href="signup.html" class="button button-primary header-signup">Get started</a>
+    <a href="login.html" class="header-login">Log in</a>
+    <a href="signup.html" class="button button-primary header-signup">Get started</a>
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
   </div>
 </header>
+
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a>
-  <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a>
+  <a href="examinations.html">Examinations</a>
+  <a href="courses.html">Courses</a>
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main>
+
   <section class="page-hero">
-    <span class="section-kicker">LEARN WITH STRUCTURE</span>
-    <h1>Explore our <span class="gradient-text">courses.</span></h1>
-    <p>Move from concepts to practice through organised subjects, chapters and learning resources.</p>
+    <span class="section-kicker">YOUR LEARNING JOURNEY STARTS HERE</span>
+    <h1>Explore your <span class="gradient-text">courses.</span></h1>
+    <p>Choose your examination, explore subjects and build strong concepts through an organised chapter-wise learning experience.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px">
+      <a href="examinations.html" class="button button-primary">Choose examination →</a>
+      <a href="#course-catalogue" class="button button-secondary">Browse courses</a>
+    </div>
   </section>
 
   <div class="page-content">
+
     <section class="page-section">
-      <div class="page-section-title"><h2>What you can learn</h2><p>Course categories planned for the LEARNOVA.AI learning platform.</p></div>
+      <div class="page-section-title">
+        <h2>Learning pathways</h2>
+        <p>Explore the major examination categories available on LEARNOVA.AI.</p>
+      </div>
+
       <div class="content-grid">
-        <article class="content-card"><div class="card-icon">⚛</div><h3>Physics</h3><p>Build conceptual understanding through mechanics, electricity, optics and modern physics.</p><a href="subjects.html" class="card-link">Explore subjects →</a></article>
-        <article class="content-card"><div class="card-icon">⚗</div><h3>Chemistry</h3><p>Study physical, organic and inorganic chemistry with structured learning resources.</p><a href="subjects.html" class="card-link">Explore subjects →</a></article>
-        <article class="content-card"><div class="card-icon">∑</div><h3>Mathematics</h3><p>Develop problem-solving skills across algebra, calculus, geometry and more.</p><a href="subjects.html" class="card-link">Explore subjects →</a></article>
-        <article class="content-card"><div class="card-icon">🧬</div><h3>Biology</h3><p>Explore botany, zoology, genetics, ecology and human physiology.</p><a href="subjects.html" class="card-link">Explore subjects →</a></article>
-        <article class="content-card"><div class="card-icon">▤</div><h3>School subjects</h3><p>School-level learning paths aligned to the selected board and standard.</p><a href="examinations.html" class="card-link">Choose your board →</a></article>
-        <article class="content-card"><div class="card-icon">✎</div><h3>Revision resources</h3><p>Use notes, formula sheets and revision activities to reinforce learning.</p><a href="revision.html" class="card-link">Explore revision →</a></article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">⚛️</div>
+          <span class="course-tag">Engineering entrance</span>
+          <h3>JEE Learning Path</h3>
+          <p>Build your understanding of Physics, Chemistry and Mathematics for engineering entrance examinations.</p>
+          <a href="subjects.html?exam=jee-main" class="card-link">Explore JEE subjects →</a>
+        </article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">🧬</div>
+          <span class="course-tag">Medical entrance</span>
+          <h3>NEET Learning Path</h3>
+          <p>Study Biology, Physics and Chemistry through structured chapter-wise learning.</p>
+          <a href="subjects.html?exam=neet-ug" class="card-link">Explore NEET subjects →</a>
+        </article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">🎯</div>
+          <span class="course-tag">Maharashtra entrance</span>
+          <h3>MHT-CET PCM</h3>
+          <p>Prepare for the PCM stream with Mathematics, Physics and Chemistry learning pathways.</p>
+          <a href="subjects.html?exam=mht-cet-pcm" class="card-link">Explore PCM subjects →</a>
+        </article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">🔬</div>
+          <span class="course-tag">Maharashtra entrance</span>
+          <h3>MHT-CET PCB</h3>
+          <p>Explore Biology, Physics and Chemistry for the PCB entrance examination.</p>
+          <a href="subjects.html?exam=mht-cet-pcb" class="card-link">Explore PCB subjects →</a>
+        </article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">📚</div>
+          <span class="course-tag">School education</span>
+          <h3>Maharashtra Board</h3>
+          <p>Explore school subjects and chapter-based learning for Maharashtra Board students.</p>
+          <a href="subjects.html?board=maharashtra" class="card-link">Explore Maharashtra Board →</a>
+        </article>
+
+        <article class="content-card course-card">
+          <div class="course-icon">🎓</div>
+          <span class="course-tag">School education</span>
+          <h3>CBSE & ICSE</h3>
+          <p>Explore structured school learning pathways for CBSE and ICSE students.</p>
+          <a href="examinations.html" class="card-link">Choose your board →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="page-section" id="course-catalogue">
+      <div class="page-section-title">
+        <h2>Explore subject categories</h2>
+        <p>Search and filter the subjects you want to study.</p>
+      </div>
+
+      <div class="course-toolbar">
+        <div class="course-filters" aria-label="Filter subjects">
+          <button class="course-filter active" type="button" data-filter="all">All</button>
+          <button class="course-filter" type="button" data-filter="science">Science</button>
+          <button class="course-filter" type="button" data-filter="mathematics">Mathematics</button>
+          <button class="course-filter" type="button" data-filter="biology">Biology</button>
+          <button class="course-filter" type="button" data-filter="school">School</button>
+        </div>
+        <input class="course-search" id="courseSearch" type="search" placeholder="Search subjects..." aria-label="Search subjects">
+      </div>
+
+      <div class="content-grid" id="subjectCourseGrid">
+
+        <article class="content-card course-card" data-category="science" data-search="physics mechanics electricity optics modern physics">
+          <div class="course-icon">⚛️</div>
+          <h3>Physics</h3>
+          <p>Explore mechanics, thermodynamics, waves, electricity, optics and modern physics.</p>
+          <a href="examinations.html" class="card-link">Choose examination →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="science" data-search="chemistry organic inorganic physical">
+          <div class="course-icon">⚗️</div>
+          <h3>Chemistry</h3>
+          <p>Study physical, organic and inorganic chemistry through organised learning resources.</p>
+          <a href="examinations.html" class="card-link">Choose examination →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="mathematics" data-search="mathematics algebra calculus geometry trigonometry">
+          <div class="course-icon">∑</div>
+          <h3>Mathematics</h3>
+          <p>Develop problem-solving skills in algebra, calculus, geometry and trigonometry.</p>
+          <a href="examinations.html" class="card-link">Choose examination →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="biology" data-search="biology botany zoology genetics ecology human physiology">
+          <div class="course-icon">🧬</div>
+          <h3>Biology</h3>
+          <p>Explore botany, zoology, genetics, ecology and human physiology.</p>
+          <a href="examinations.html" class="card-link">Choose examination →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="school" data-search="english grammar literature reading writing">
+          <div class="course-icon">📖</div>
+          <h3>English</h3>
+          <p>Build reading, writing, grammar and literature skills through school learning paths.</p>
+          <a href="examinations.html" class="card-link">Choose board →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="school" data-search="marathi language grammar literature">
+          <div class="course-icon">✍️</div>
+          <h3>Marathi</h3>
+          <p>Explore Marathi language, grammar, reading and literature.</p>
+          <a href="examinations.html" class="card-link">Choose board →</a>
+        </article>
+
+        <article class="content-card course-card" data-category="school" data-search="history civics geography social science">
+          <div class="course-icon">🌍</div>
+          <h3>Social Science</h3>
+          <p>Study history, civics, geography and important social science concepts.</p>
+          <a href="examinations.html" class="card-link">Choose board →</a>
+        </article>
+
+      </div>
+
+      <p class="course-empty" id="courseEmpty">No matching subjects found. Try another search.</p>
+      <p class="course-note">Subject availability depends on the examination or board you select. This catalogue is a navigation guide, not a claim that every resource is already published.</p>
+    </section>
+
+    <section class="page-section">
+      <div class="page-section-title">
+        <h2>Inside every chapter</h2>
+        <p>A structured learning sequence designed to help students move from understanding to practice.</p>
+      </div>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <div class="course-icon">📘</div>
+          <h3>Study Notes</h3>
+          <p>Organised explanations, important concepts and topic-wise study material.</p>
+        </article>
+
+        <article class="content-card">
+          <div class="course-icon">ƒ</div>
+          <h3>Formula Sheets</h3>
+          <p>Important formulas, definitions, conditions and explanations.</p>
+        </article>
+
+        <article class="content-card">
+          <div class="course-icon">✏️</div>
+          <h3>Practice Questions</h3>
+          <p>Original practice questions to test conceptual understanding.</p>
+        </article>
+
+        <article class="content-card">
+          <div class="course-icon">📋</div>
+          <h3>Previous-Year Questions</h3>
+          <p>Authentic PYQs maintained separately from original practice questions.</p>
+        </article>
+
+        <article class="content-card">
+          <div class="course-icon">▶️</div>
+          <h3>Video Lessons</h3>
+          <p>Chapter-wise video learning resources with language and topic organisation.</p>
+        </article>
+
+        <article class="content-card">
+          <div class="course-icon">🔄</div>
+          <h3>Smart Revision</h3>
+          <p>Revise important topics, track weak areas and strengthen retention.</p>
+          <a href="revision.html" class="card-link">Open revision workspace →</a>
+        </article>
       </div>
     </section>
 
     <section class="page-section">
-      <div class="page-section-title"><h2>A complete chapter-learning experience</h2><p>Each chapter can be organised into these learning components.</p></div>
-      <div class="content-grid">
-        <article class="content-card"><div class="card-icon">▤</div><h3>Study notes</h3><p>Topic-wise explanations and concise study material.</p></article>
-        <article class="content-card"><div class="card-icon">ƒ</div><h3>Formula sheets</h3><p>Important formulas, definitions and explanations.</p></article>
-        <article class="content-card"><div class="card-icon">◎</div><h3>Practice questions</h3><p>Original practice questions with answers and explanations.</p></article>
-        <article class="content-card"><div class="card-icon">▣</div><h3>Previous-year questions</h3><p>Authentic previous-year questions, identified separately from original practice material.</p></article>
-        <article class="content-card"><div class="card-icon">▶</div><h3>Video lessons</h3><p>Video learning resources organised by subject and chapter.</p></article>
-        <article class="content-card"><div class="card-icon">↻</div><h3>Revision</h3><p>Return to important concepts and strengthen retention.</p></article>
+      <div class="page-section-title">
+        <h2>Your learning journey</h2>
+        <p>Follow a simple sequence to make your preparation more organised.</p>
+      </div>
+
+      <div class="content-card">
+        <div class="pathway-step">
+          <span class="pathway-number">1</span>
+          <div>
+            <h3>Select your examination</h3>
+            <p>Choose JEE, NEET, MHT-CET or your school board.</p>
+          </div>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-number">2</span>
+          <div>
+            <h3>Choose a subject and chapter</h3>
+            <p>Navigate through the relevant subject and chapter structure.</p>
+          </div>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-number">3</span>
+          <div>
+            <h3>Understand the concepts</h3>
+            <p>Start with notes and formula resources where available.</p>
+          </div>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-number">4</span>
+          <div>
+            <h3>Practise and evaluate</h3>
+            <p>Use practice questions and verified previous-year questions where available.</p>
+          </div>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-number">5</span>
+          <div>
+            <h3>Revise consistently</h3>
+            <p>Return to difficult topics and strengthen your preparation.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <div class="info-panel">
-      <h3>Learning content availability</h3>
-      <p>This page describes the planned course structure. Actual chapter material, question banks and video resources will be connected progressively. No course completion or progress is recorded until the learning system is integrated.</p>
+      <h3>Content transparency</h3>
+      <p>LEARNOVA.AI is being developed progressively. Course categories and learning pathways describe the platform structure. Actual notes, formulas, practice sets, verified PYQs and videos will be displayed according to their publication and verification status. This page does not claim that all resources are currently available or connected to student progress tracking.</p>
     </div>
 
     <div class="page-cta">
-      <h2>Choose your examination first.</h2>
-      <p>Your course and subject list will depend on your selected examination or board.</p>
+      <h2>Ready to begin learning?</h2>
+      <p>Select your examination to explore its available subjects and chapters.</p>
       <a href="examinations.html" class="button button-primary">Explore examinations →</a>
     </div>
+
   </div>
 </main>
 
 <footer class="site-footer section-container">
   <div class="footer-main">
-    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      </a>
+      <p>A new era of learning.</p>
+    </div>
     <div class="footer-links">
-      <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
-      <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
-      <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+      <div>
+        <strong>Explore</strong>
+        <a href="examinations.html">Examinations</a>
+        <a href="courses.html">Courses</a>
+        <a href="features.html">Features</a>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+      </div>
+      <div>
+        <strong>Account</strong>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+    <span>Learn smarter. Achieve more.</span>
+  </div>
 </footer>
+
 <nav class="mobile-bottom-nav" aria-label="Student navigation">
-  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a><a href="examinations.html" class="bottom-nav-item active"><span>▤</span><small>Learn</small></a><a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a><a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a><a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
+  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
+  <a href="examinations.html" class="bottom-nav-item active"><span>▤</span><small>Learn</small></a>
+  <a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a>
+  <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
+  <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
 </nav>
+
 </div>
+
 <script src="script.js"></script>
+<script>
+(function(){
+  const filters = document.querySelectorAll('.course-filter');
+  const cards = document.querySelectorAll('#subjectCourseGrid .course-card');
+  const search = document.getElementById('courseSearch');
+  const empty = document.getElementById('courseEmpty');
+  let activeFilter = 'all';
+
+  function updateCourses(){
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const category = card.dataset.category || '';
+      const text = (card.dataset.search || '') + ' ' + card.textContent;
+      const matchesCategory = activeFilter === 'all' || category === activeFilter;
+      const matchesSearch = text.toLowerCase().includes(query);
+      const show = matchesCategory && matchesSearch;
+
+      card.hidden = !show;
+      if(show) visible++;
+    });
+
+    empty.style.display = visible ? 'none' : 'block';
+  }
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filters.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      updateCourses();
+    });
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+  });
+
+  search.addEventListener('input', updateCourses);
+  updateCourses();
+})();
+</script>
 </body>
 </html>
