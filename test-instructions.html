@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Test Instructions | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .instruction-page{max-width:900px;margin:auto;padding:28px 18px 100px}
+    .instruction-hero{padding:27px;border-radius:20px;background:linear-gradient(125deg,#28104d,#5423a0);color:white}
+    .instruction-hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}
+    .instruction-hero p{margin:0;color:#e5dafa;line-height:1.6}
+    .instruction-card{margin-top:20px;padding:22px;border:1px solid var(--line,#7774);border-radius:17px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .instruction-card h2{margin:0 0 15px;font-size:20px}
+    .instruction-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .instruction-stat{padding:15px;border-radius:13px;background:rgba(139,92,246,.12)}
+    .instruction-stat strong{display:block;font-size:23px}
+    .instruction-stat span{font-size:13px;opacity:.75}
+    .instruction-list{padding-left:22px;line-height:1.9}
+    .marking-table{width:100%;border-collapse:collapse}
+    .marking-table th,.marking-table td{padding:12px;border-bottom:1px solid var(--line,#7774);text-align:left}
+    .instruction-warning{padding:15px;border-radius:12px;background:rgba(245,158,11,.12);line-height:1.6;font-size:14px}
+    .start-button{width:100%;border:0;border-radius:13px;padding:15px;background:#8b5cf6;color:white;font-size:16px;font-weight:750;cursor:pointer;margin-top:15px}
+    .start-button:hover{background:#7543dc}
+    .back-link{display:inline-block;margin-top:15px;color:inherit}
+    @media(max-width:600px){.instruction-page{padding:18px 13px 90px}.instruction-card{padding:17px}.instruction-stats{gap:6px}.instruction-stat{padding:10px}.instruction-stat strong{font-size:19px}.marking-table th,.marking-table td{padding:9px;font-size:13px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="test-series.html">Test Series</a>
+      <a href="mock-tests.html">Mock Tests</a>
+    </nav>
+    <a class="header-cta" href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main class="instruction-page">
+    <section class="instruction-hero">
+      <h1 id="testTitle">Practice Test</h1>
+      <p id="testDescription">Read all instructions carefully before starting your test.</p>
+    </section>
+
+    <section class="instruction-card">
+      <h2>Test overview</h2>
+      <div class="instruction-stats">
+        <div class="instruction-stat">
+          <strong id="questionCount">10</strong>
+          <span>Total questions</span>
+        </div>
+        <div class="instruction-stat">
+          <strong id="duration">20 min</strong>
+          <span>Duration</span>
+        </div>
+        <div class="instruction-stat">
+          <strong id="totalMarks">40</strong>
+          <span>Maximum marks</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="instruction-card">
+      <h2>General instructions</h2>
+      <ol class="instruction-list">
+        <li>This is a demo practice test, not an official examination simulation.</li>
+        <li>The timer starts as soon as you click Start Test.</li>
+        <li>Select one option for each multiple-choice question.</li>
+        <li>Use Next and Previous to move between questions.</li>
+        <li>Use Mark for Review when you want to revisit a question.</li>
+        <li>Use Clear Response to remove your selected answer.</li>
+        <li>Your answers are saved in this browser while you attempt the test.</li>
+        <li>When the timer reaches zero, the test will be submitted automatically.</li>
+        <li>You can submit manually before the timer ends.</li>
+        <li>After submission, you can view your result and answer analysis.</li>
+      </ol>
+    </section>
+
+    <section class="instruction-card">
+      <h2>Demo marking scheme</h2>
+      <table class="marking-table">
+        <thead>
+          <tr><th>Response</th><th>Marks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Correct answer</td><td>+4</td></tr>
+          <tr><td>Incorrect answer</td><td>-1</td></tr>
+          <tr><td>Unanswered question</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;opacity:.75">These are sample settings for this demonstration only. Actual examination marking schemes will be configured separately.</p>
+    </section>
+
+    <section class="instruction-card">
+      <h2>Before you begin</h2>
+      <div class="instruction-warning">
+        <strong>Important:</strong> Keep this browser tab open during the test. Do not clear browser storage or switch to a different browser. This demo saves your attempt locally; it is not yet connected to your LEARNOVA.AI account.
+      </div>
+      <button class="start-button" id="startTest">I have read the instructions — Start Test</button>
+      <a class="back-link" href="mock-tests.html">← Back to mock tests</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const testId = params.get("test") || "jee-main-demo";
+
+      const configs = {
+        "jee-main-demo": {
+          title: "JEE Main Practice Test",
+          description: "A demonstration test with sample Physics, Chemistry and Mathematics questions.",
+          duration: 20,
+          count: 10
+        },
+        "jee-advanced-demo": {
+          title: "JEE Advanced Concept Test",
+          description: "A demonstration test with sample conceptual questions.",
+          duration: 20,
+          count: 10
+        },
+        "neet-ug-demo": {
+          title: "NEET UG Practice Test",
+          description: "A demonstration test with sample Biology, Physics and Chemistry questions.",
+          duration: 20,
+          count: 10
+        },
+        "mht-cet-demo": {
+          title: "MHT CET Practice Test",
+          description: "A demonstration test with sample questions for practice.",
+          duration: 20,
+          count: 10
+        }
+      };
+
+      const config = configs[testId] || configs["jee-main-demo"];
+
+      document.getElementById("testTitle").textContent = config.title;
+      document.getElementById("testDescription").textContent = config.description;
+      document.getElementById("questionCount").textContent = config.count;
+      document.getElementById("duration").textContent = config.duration + " min";
+      document.getElementById("totalMarks").textContent = config.count * 4;
+
+      document.getElementById("startTest").addEventListener("click", function () {
+        const existing = localStorage.getItem("learnova_active_attempt");
+
+        if (existing) {
+          try {
+            const oldAttempt = JSON.parse(existing);
+            if (oldAttempt.status === "active") {
+              const resume = confirm("You have an unfinished demo attempt. Resume it instead of starting a new attempt?");
+              if (resume) {
+                window.location.href = "test-interface.html?attempt=" + encodeURIComponent(oldAttempt.id);
+                return;
+              }
+            }
+          } catch (error) {
+            localStorage.removeItem("learnova_active_attempt");
+          }
+        }
+
+        const attempt = {
+          id: "attempt-" + Date.now(),
+          testId: testId,
+          title: config.title,
+          durationSeconds: config.duration * 60,
+          startedAt: Date.now(),
+          endsAt: Date.now() + config.duration * 60 * 1000,
+          status: "active",
+          answers: {},
+          marked: [],
+          visited: [0]
+        };
+
+        localStorage.setItem("learnova_active_attempt", JSON.stringify(attempt));
+        window.location.href = "test-interface.html?attempt=" + encodeURIComponent(attempt.id);
+      });
+    })();
+  </script>
+</body>
+</html>
