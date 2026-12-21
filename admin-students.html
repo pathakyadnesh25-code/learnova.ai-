@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b25">
+  <meta name="description" content="LEARNOVA.AI student management">
+  <title>Manage Students | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-page{max-width:1200px;margin:auto;padding:28px 18px 60px;color:var(--text,#f5f1ff)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+    .top h1{margin:0 0 7px;font-size:clamp(25px,4vw,34px)}
+    .muted{color:var(--muted,#aaa1bd);font-size:13px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;background:rgba(255,255,255,.07);color:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn.primary{background:linear-gradient(120deg,#8655ed,#6135c5);border-color:transparent;color:white}
+    .btn.danger{color:#ffb7c0;border-color:rgba(255,100,120,.35)}
+    .btn:hover{filter:brightness(1.12)}
+    .notice{padding:13px 15px;border:1px solid rgba(190,155,255,.25);background:rgba(130,80,220,.11);border-radius:12px;margin-bottom:20px;font-size:13px;line-height:1.6}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+    .stat,.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:18px}
+    .stat span{display:block;color:var(--muted,#aaa1bd);font-size:13px}
+    .stat strong{display:block;font-size:26px;margin-top:7px}
+    .panel h2{font-size:19px;margin:0 0 16px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+    .field{background:rgba(12,8,28,.75);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;color:inherit;font:inherit;outline:none;min-width:0}
+    .field:focus{border-color:#a47aff;box-shadow:0 0 0 3px rgba(164,122,255,.12)}
+    .toolbar .field.search{flex:1;min-width:170px}
+    .toolbar select{min-width:140px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+    th,td{text-align:left;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.09);vertical-align:middle}
+    th{color:var(--muted,#aaa1bd);font-weight:600}
+    td:first-child{font-weight:650}
+    .student-email{font-weight:400;color:var(--muted,#aaa1bd);font-size:11px;margin-top:4px;display:block}
+    .tag{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(150,110,255,.14);color:#d1bdff;font-size:11px}
+    .tag.active{background:rgba(60,190,130,.12);color:#86e4b5}
+    .tag.inactive{background:rgba(255,100,120,.12);color:#ffadb8}
+    .tag.free{background:rgba(255,190,80,.12);color:#ffd18b}
+    .row-actions{display:flex;gap:6px}
+    .row-actions .btn{padding:7px 9px;font-size:11px}
+    .empty{text-align:center;padding:25px;color:var(--muted,#aaa1bd)}
+    .modal{position:fixed;inset:0;background:rgba(5,3,15,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:999}
+    .modal.show{display:flex}
+    .modal-box{width:min(100%,480px);max-height:85vh;overflow:auto;background:#1b1430;border:1px solid rgba(255,255,255,.15);border-radius:17px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+    .modal-head h2{font-size:20px;margin:0}
+    .close{border:0;background:rgba(255,255,255,.09);color:white;border-radius:8px;padding:7px 11px;cursor:pointer}
+    .detail-list{display:grid;gap:12px}
+    .detail-item{padding:11px;border-radius:10px;background:rgba(255,255,255,.05)}
+    .detail-item span{display:block;font-size:12px;color:#aaa1bd;margin-bottom:5px}
+    .detail-item strong{font-size:14px;overflow-wrap:anywhere}
+    .footer-note{margin-top:16px;color:var(--muted,#aaa1bd);font-size:12px;line-height:1.6}
+    @media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.admin-page{padding:20px 12px 45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.panel{padding:14px}.actions{width:100%}.actions .btn{flex:1}.toolbar select{flex:1}}
+  </style>
+</head>
+<body>
+  <main class="admin-page">
+    <div class="top">
+      <div>
+        <p class="muted">LEARNOVA.AI / ADMIN</p>
+        <h1>Student Management</h1>
+        <p class="muted">View and manage student account records.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="admin-dashboard.html">← Dashboard</a>
+        <a class="btn" href="index.html">View website</a>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Demo administration screen:</strong> These are fictional sample student records. Changes are stored only in this browser and do not affect real accounts. Do not use this page to manage actual students until Supabase authentication, secure admin roles and Row Level Security are implemented.
+    </div>
+
+    <section class="stats">
+      <div class="stat"><span>Total students</span><strong id="totalStudents">0</strong></div>
+      <div class="stat"><span>Active accounts</span><strong id="activeStudents">0</strong></div>
+      <div class="stat"><span>Inactive accounts</span><strong id="inactiveStudents">0</strong></div>
+      <div class="stat"><span>Paid subscriptions</span><strong id="paidStudents">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>Student directory</h2>
+      <div class="toolbar">
+        <input class="field search" id="studentSearch" type="search" placeholder="Search student name or email...">
+        <select class="field" id="statusFilter" aria-label="Filter by account status">
+          <option value="all">All account statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+        <select class="field" id="planFilter" aria-label="Filter by subscription">
+          <option value="all">All subscriptions</option>
+          <option value="Free">Free</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Monthly">Monthly</option>
+          <option value="3 Months">3 Months</option>
+          <option value="6 Months">6 Months</option>
+          <option value="Yearly">Yearly</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Examination</th>
+              <th>Subscription</th>
+              <th>Joined</th>
+              <th>Account</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+
+      <p class="footer-note">
+        The student directory is populated with fictional sample records. No real user data is fetched or modified.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Student details</h2>
+        <button class="close" type="button" id="closeModal" aria-label="Close">✕</button>
+      </div>
+      <div class="detail-list" id="studentDetails"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const STUDENT_STORAGE = "learnova_admin_students_demo_v1";
+
+    const sampleStudents = [
+      {
+        id:"demo-student-1",
+        name:"Aarav Sharma",
+        email:"aarav.demo@example.com",
+        exam:"JEE Main",
+        plan:"Monthly",
+        joined:"2026-10-12",
+        status:"Active",
+        city:"Pune",
+        progress:68
+      },
+      {
+        id:"demo-student-2",
+        name:"Ananya Patil",
+        email:"ananya.demo@example.com",
+        exam:"NEET UG",
+        plan:"Free",
+        joined:"2026-10-18",
+        status:"Active",
+        city:"Nashik",
+        progress:42
+      },
+      {
+        id:"demo-student-3",
+        name:"Rohan Verma",
+        email:"rohan.demo@example.com",
+        exam:"MHT CET PCM",
+        plan:"Yearly",
+        joined:"2026-11-02",
+        status:"Active",
+        city:"Mumbai",
+        progress:83
+      },
+      {
+        id:"demo-student-4",
+        name:"Meera Joshi",
+        email:"meera.demo@example.com",
+        exam:"JEE Advanced",
+        plan:"3 Months",
+        joined:"2026-11-15",
+        status:"Inactive",
+        city:"Nagpur",
+        progress:25
+      },
+      {
+        id:"demo-student-5",
+        name:"Kabir Desai",
+        email:"kabir.demo@example.com",
+        exam:"NEET UG",
+        plan:"Free",
+        joined:"2026-12-01",
+        status:"Active",
+        city:"Aurangabad",
+        progress:15
+      }
+    ];
+
+    function loadStudents() {
+      try {
+        const saved = localStorage.getItem(STUDENT_STORAGE);
+        return saved ? JSON.parse(saved) : sampleStudents.slice();
+      } catch (error) {
+        return sampleStudents.slice();
+      }
+    }
+
+    let students = loadStudents();
+
+    function saveStudents() {
+      try {
+        localStorage.setItem(STUDENT_STORAGE, JSON.stringify(students));
+      } catch (error) {
+        alert("Could not save demo changes in this browser.");
+      }
+    }
+
+    function safe(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[char]);
+    }
+
+    function renderStudents() {
+      const search = document.getElementById("studentSearch").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const plan = document.getElementById("planFilter").value;
+
+      const filtered = students.filter(student => {
+        const searchable = [student.name,student.email,student.exam].join(" ").toLowerCase();
+        return searchable.includes(search) &&
+          (status === "all" || student.status === status) &&
+          (plan === "all" || student.plan === plan);
+      });
+
+      document.getElementById("totalStudents").textContent = students.length;
+      document.getElementById("activeStudents").textContent = students.filter(s => s.status === "Active").length;
+      document.getElementById("inactiveStudents").textContent = students.filter(s => s.status === "Inactive").length;
+      document.getElementById("paidStudents").textContent = students.filter(s => s.plan !== "Free").length;
+
+      const tbody = document.getElementById("studentRows");
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching students found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(student => `
+        <tr>
+          <td>
+            ${safe(student.name)}
+            <span class="student-email">${safe(student.email)}</span>
+          </td>
+          <td>${safe(student.exam)}</td>
+          <td><span class="tag ${student.plan === "Free" ? "free" : ""}">${safe(student.plan)}</span></td>
+          <td>${safe(student.joined)}</td>
+          <td><span class="tag ${student.status === "Active" ? "active" : "inactive"}">${safe(student.status)}</span></td>
+          <td>
+            <div class="row-actions">
+              <button class="btn" type="button" data-view="${safe(student.id)}">View</button>
+              <button class="btn ${student.status === "Active" ? "danger" : "primary"}" type="button" data-toggle="${safe(student.id)}">
+                ${student.status === "Active" ? "Deactivate" : "Activate"}
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function viewStudent(id) {
+      const student = students.find(s => s.id === id);
+      if (!student) return;
+
+      const details = [
+        ["Student name",student.name],
+        ["Email",student.email],
+        ["Examination",student.exam],
+        ["Subscription plan",student.plan],
+        ["Registration date",student.joined],
+        ["Account status",student.status],
+        ["City (sample data)",student.city],
+        ["Learning progress (sample)",student.progress + "%"]
+      ];
+
+      document.getElementById("studentDetails").innerHTML = details.map(([label,value]) => `
+        <div class="detail-item">
+          <span>${safe(label)}</span>
+          <strong>${safe(value)}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("studentModal").classList.add("show");
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeModal() {
+      document.getElementById("studentModal").classList.remove("show");
+    }
+
+    document.getElementById("studentRows").addEventListener("click", event => {
+      const viewButton = event.target.closest("[data-view]");
+      const toggleButton = event.target.closest("[data-toggle]");
+
+      if (viewButton) {
+        viewStudent(viewButton.dataset.view);
+      }
+
+      if (toggleButton) {
+        const student = students.find(s => s.id === toggleButton.dataset.toggle);
+        if (!student) return;
+
+        const nextStatus = student.status === "Active" ? "Inactive" : "Active";
+        const message = nextStatus === "Inactive"
+          ? "Deactivate this sample student record?"
+          : "Activate this sample student record?";
+
+        if (!confirm(message + " This only changes demo data in this browser.")) return;
+
+        student.status = nextStatus;
+        saveStudents();
+        renderStudents();
+      }
+    });
+
+    document.getElementById("studentSearch").addEventListener("input", renderStudents);
+    document.getElementById("statusFilter").addEventListener("change", renderStudents);
+    document.getElementById("planFilter").addEventListener("change", renderStudents);
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+
+    document.getElementById("studentModal").addEventListener("click", event => {
+      if (event.target.id === "studentModal") closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    renderStudents();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
