@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Admin Dashboard | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-page{max-width:1250px;margin:auto;padding:25px 18px 100px}
+    .admin-hero{padding:27px;border-radius:20px;background:linear-gradient(125deg,#28104d,#5423a0);color:white}
+    .admin-hero h1{font-size:clamp(27px,5vw,38px);margin:0 0 8px}
+    .admin-hero p{margin:0;color:#e5dafa;line-height:1.6}
+    .admin-demo-warning{padding:13px 16px;border-radius:12px;background:rgba(245,158,11,.12);font-size:13px;line-height:1.6;margin-top:17px}
+    .admin-section{margin-top:26px}
+    .admin-section h2{font-size:21px;margin-bottom:15px}
+    .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .admin-stat{padding:18px;border:1px solid var(--line,#7774);border-radius:15px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .admin-stat .stat-icon{font-size:22px}
+    .admin-stat strong{display:block;font-size:27px;margin:9px 0 4px}
+    .admin-stat span{font-size:13px;opacity:.7}
+    .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .admin-card{padding:20px;border:1px solid var(--line,#7774);border-radius:16px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .admin-card h3{margin:0 0 8px;font-size:18px}
+    .admin-card p{font-size:14px;opacity:.7;line-height:1.6;margin:0 0 15px}
+    .admin-link{display:inline-block;text-decoration:none;padding:10px 14px;border-radius:10px;background:rgba(139,92,246,.16);color:inherit;font-weight:700;font-size:13px}
+    .activity-table-wrap{overflow-x:auto;border:1px solid var(--line,#7774);border-radius:14px}
+    .activity-table{width:100%;border-collapse:collapse;min-width:550px}
+    .activity-table th,.activity-table td{padding:14px;text-align:left;border-bottom:1px solid var(--line,#7774);font-size:13px}
+    .activity-table th{background:rgba(139,92,246,.1)}
+    .admin-status{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(245,158,11,.13);font-size:11px}
+    @media(max-width:800px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.admin-page{padding:17px 13px 90px}.admin-grid{grid-template-columns:1fr}.admin-hero{padding:22px}.admin-stat{padding:14px}.admin-stat strong{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Website</a>
+      <a href="admin-dashboard.html" aria-current="page">Admin</a>
+    </nav>
+    <a class="header-cta" href="admin-login.html">Admin Login</a>
+  </header>
+
+  <main class="admin-page">
+    <section class="admin-hero">
+      <h1>Admin Dashboard</h1>
+      <p>Manage the LEARNOVA.AI learning platform, content, question bank and student services.</p>
+    </section>
+
+    <div class="admin-demo-warning">
+      <strong>Demo dashboard:</strong> All figures and activity records below are illustrative placeholders. No real student records or database statistics are being displayed. Secure admin authorization and Supabase integration are pending.
+    </div>
+
+    <section class="admin-section">
+      <h2>Platform overview</h2>
+      <div class="admin-stats">
+        <article class="admin-stat">
+          <div class="stat-icon">👨‍🎓</div>
+          <strong>—</strong>
+          <span>Registered students</span>
+        </article>
+        <article class="admin-stat">
+          <div class="stat-icon">📚</div>
+          <strong>—</strong>
+          <span>Published chapters</span>
+        </article>
+        <article class="admin-stat">
+          <div class="stat-icon">❓</div>
+          <strong>—</strong>
+          <span>Question bank</span>
+        </article>
+        <article class="admin-stat">
+          <div class="stat-icon">📝</div>
+          <strong>—</strong>
+          <span>Test attempts</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Management centre</h2>
+      <div class="admin-grid">
+        <article class="admin-card">
+          <h3>📚 Content Management</h3>
+          <p>Manage examinations, subjects, chapters, study notes, formula sheets and learning resources.</p>
+          <a class="admin-link" href="admin-content.html">Manage content →</a>
+        </article>
+
+        <article class="admin-card">
+          <h3>❓ Question Management</h3>
+          <p>Organise practice questions, answer options, explanations and verified previous-year questions.</p>
+          <a class="admin-link" href="admin-questions.html">Manage questions →</a>
+        </article>
+
+        <article class="admin-card">
+          <h3>👨‍🎓 Student Management</h3>
+          <p>View student profiles, account status, learning progress and test activity after backend integration.</p>
+          <a class="admin-link" href="admin-students.html">Manage students →</a>
+        </article>
+
+        <article class="admin-card">
+          <h3>📊 Platform Reports</h3>
+          <p>Future reporting tools for engagement, learning activity, subscriptions and platform performance.</p>
+          <a class="admin-link" href="admin-students.html">View demo reports →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Recent platform activity</h2>
+      <div class="activity-table-wrap">
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Module</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Content management interface</td>
+              <td>Learning</td>
+              <td><span class="admin-status">Demo</span></td>
+            </tr>
+            <tr>
+              <td>Question management interface</td>
+              <td>Assessments</td>
+              <td><span class="admin-status">Demo</span></td>
+            </tr>
+            <tr>
+              <td>Student management interface</td>
+              <td>Accounts</td>
+              <td><span class="admin-status">Demo</span></td>
+            </tr>
+            <tr>
+              <td>Database integration</td>
+              <td>Backend</td>
+              <td><span class="admin-status">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
