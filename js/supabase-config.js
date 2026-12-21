@@ -1,15 +1,10 @@
 
 "use strict";
 
-/* =========================================
-   LEARNOVA.AI — SUPABASE CONFIGURATION
-========================================= */
-
 (function () {
   const SUPABASE_CONFIG = {
-    // Replace these two placeholders with your own project details.
-    projectUrl: "YOUR_SUPABASE_PROJECT_URL",
-    publishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+    projectUrl: "https://vwarytaosjswftkyyhss.supabase.co",
+    publishableKey: "sb_publishable_viVCFOeDVRckzXZ7Hfyb9A_d8Mehgon"
   };
 
   function initialiseSupabase() {
@@ -17,27 +12,13 @@
       return window.learnovaSupabase;
     }
 
-    if (!window.supabase || !window.supabase.createClient) {
-      console.error(
-        "LEARNOVA.AI: Supabase JavaScript library is not loaded."
-      );
-      return null;
-    }
-
-    if (
-      !SUPABASE_CONFIG.projectUrl ||
-      !SUPABASE_CONFIG.publishableKey ||
-      SUPABASE_CONFIG.projectUrl.includes("YOUR_") ||
-      SUPABASE_CONFIG.publishableKey.includes("YOUR_")
-    ) {
-      console.error(
-        "LEARNOVA.AI: Add your Supabase project URL and publishable key."
-      );
+    if (!window.supabase?.createClient) {
+      console.error("Supabase library is not loaded.");
       return null;
     }
 
     try {
-      const client = window.supabase.createClient(
+      window.learnovaSupabase = window.supabase.createClient(
         SUPABASE_CONFIG.projectUrl,
         SUPABASE_CONFIG.publishableKey,
         {
@@ -49,22 +30,15 @@
         }
       );
 
-      window.learnovaSupabase = client;
-
-      console.info("LEARNOVA.AI: Supabase connected.");
+      console.info("LEARNOVA.AI Supabase client initialised.");
 
       window.dispatchEvent(
         new CustomEvent("learnova:supabase-ready")
       );
 
-      return client;
-
+      return window.learnovaSupabase;
     } catch (error) {
-      console.error(
-        "LEARNOVA.AI: Supabase initialisation failed:",
-        error
-      );
-
+      console.error("Supabase initialisation failed:", error);
       return null;
     }
   }
