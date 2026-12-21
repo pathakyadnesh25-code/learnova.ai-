@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <title>Bookmarks | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1150px;margin:auto;padding:28px 18px 100px}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .student-nav a.active{background:var(--primary);color:white}
+    .heading{margin-bottom:22px}
+    .heading h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
+    .muted{font-size:13px;color:var(--muted)}
+    .notice{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .toolbar input,.toolbar select{min-height:42px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);max-width:100%}
+    .bookmark-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .bookmark-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+    .bookmark-type{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;text-transform:uppercase}
+    .bookmark-card h3{margin:9px 0}
+    .bookmark-card p{font-size:13px;color:var(--muted);line-height:1.6}
+    .bookmark-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{display:inline-flex;padding:10px 13px;border-radius:10px;background:var(--primary);color:white;text-decoration:none;font-size:13px;font-weight:700;border:0;cursor:pointer}
+    .remove{background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+    .empty{padding:35px 18px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:17px}
+    @media(max-width:850px){.bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.student-page{padding:20px 13px 100px}.bookmark-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a>
+  </nav>
+  <div class="header-actions">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+    <a class="header-cta" href="profile.html">My Profile</a>
+  </div>
+</header>
+
+<main class="student-page">
+  <nav class="student-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="my-progress.html">My Progress</a>
+    <a href="study-planner.html">Study Planner</a>
+    <a class="active" href="bookmarks.html">Bookmarks</a>
+    <a href="my-tests.html">My Tests</a>
+  </nav>
+
+  <section class="heading">
+    <h1>My Bookmarks 🔖</h1>
+    <p>Keep important lessons, formulas and practice material together.</p>
+  </section>
+
+  <div class="notice">
+    These example bookmarks and any new bookmarks are saved in this browser only. Your saved content will sync across devices after backend integration.
+  </div>
+
+  <div class="toolbar">
+    <input id="bookmarkSearch" type="search" placeholder="Search bookmarks..." aria-label="Search bookmarks">
+    <select id="bookmarkFilter" aria-label="Filter bookmarks">
+      <option value="all">All types</option>
+      <option value="Notes">Notes</option>
+      <option value="Formulas">Formulas</option>
+      <option value="Practice">Practice</option>
+      <option value="Videos">Videos</option>
+      <option value="PYQs">PYQs</option>
+    </select>
+  </div>
+
+  <section class="bookmark-grid" id="bookmarkGrid" aria-live="polite"></section>
+  <div class="empty" id="emptyBookmarks" hidden>
+    <h2>No bookmarks found</h2>
+    <p class="muted">Save useful learning resources to find them here later.</p>
+    <a class="btn" href="subjects.html">Explore learning material</a>
+  </div>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="dashboard.html">⌂<span>Home</span></a>
+  <a href="my-courses.html">▤<span>Learn</span></a>
+  <a href="my-tests.html">✎<span>Tests</span></a>
+  <a href="my-progress.html">▥<span>Progress</span></a>
+  <a href="profile.html">◉<span>Profile</span></a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+(() => {
+  const KEY = "learnova_bookmarks_v1";
+  const examples = [
+    {id:"demo-1",title:"Units and Measurements — Notes",type:"Notes",subject:"Physics",description:"Important concepts and measurement fundamentals.",url:"notes.html"},
+    {id:"demo-2",title:"Motion — Important Formulas",type:"Formulas",subject:"Physics",description:"A quick reference for important motion formulas.",url:"formulas.html"},
+    {id:"demo-3",title:"Atomic Structure — Practice",type:"Practice",subject:"Chemistry",description:"Practice questions for concept reinforcement.",url:"practice.html"},
+    {id:"demo-4",title:"Mathematics — Video Lessons",type:"Videos",subject:"Mathematics",description:"Video learning resources for mathematics.",url:"videos.html"},
+    {id:"demo-5",title:"Previous-Year Questions",type:"PYQs",subject:"Physics",description:"Explore verified previous-year question resources when available.",url:"pyq.html"}
+  ];
+
+  let items = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    items = Array.isArray(saved) ? saved : examples;
+  } catch {
+    items = examples;
+  }
+
+  const grid = document.getElementById("bookmarkGrid");
+  const empty = document.getElementById("emptyBookmarks");
+
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(items));
+    } catch {
+      alert("Your browser could not save the bookmarks.");
+    }
+  }
+
+  function render() {
+    const term = document.getElementById("bookmarkSearch").value.trim().toLowerCase();
+    const type = document.getElementById("bookmarkFilter").value;
+    const filtered = items.filter(item => {
+      const text = `${item.title} ${item.subject} ${item.description}`.toLowerCase();
+      return text.includes(term) && (type === "all" || item.type === type);
+    });
+
+    grid.replaceChildren();
+    empty.hidden = filtered.length !== 0;
+
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "bookmark-card";
+
+      const category = document.createElement("div");
+      category.className = "bookmark-type";
+      category.textContent = item.type;
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = `${item.subject} · ${item.description}`;
+
+      const actions = document.createElement("div");
+      actions.className = "bookmark-actions";
+
+      const open = document.createElement("a");
+      open.className = "btn";
+      open.href = item.url;
+      open.textContent = "Open resource";
+
+      const remove = document.createElement("button");
+      remove.className = "btn remove";
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        items = items.filter(saved => saved.id !== item.id);
+        persist();
+        render();
+      });
+
+      actions.append(open, remove);
+      card.append(category, heading, description, actions);
+      grid.append(card);
+    });
+  }
+
+  document.getElementById("bookmarkSearch").addEventListener("input", render);
+  document.getElementById("bookmarkFilter").addEventListener("change", render);
+  persist();
+  render();
+})();
+</script>
+</body>
+</html>
