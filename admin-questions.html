@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b25">
+  <meta name="description" content="LEARNOVA.AI admin question bank">
+  <title>Manage Questions | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-page{max-width:1200px;margin:auto;padding:28px 18px 60px;color:var(--text,#f5f1ff)}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+    .admin-top h1{margin:0 0 7px;font-size:clamp(25px,4vw,34px)}
+    .muted{color:var(--muted,#aaa1bd);font-size:13px}
+    .admin-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .admin-btn{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;background:rgba(255,255,255,.07);color:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .admin-btn.primary{background:linear-gradient(120deg,#8655ed,#6135c5);border-color:transparent;color:white}
+    .admin-btn.danger{color:#ffb7c0;border-color:rgba(255,100,120,.35)}
+    .admin-btn:hover{filter:brightness(1.13)}
+    .notice{padding:13px 15px;border:1px solid rgba(190,155,255,.25);background:rgba(130,80,220,.11);border-radius:12px;margin-bottom:20px;font-size:13px;line-height:1.6}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
+    .stat,.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:18px}
+    .stat span{display:block;color:var(--muted,#aaa1bd);font-size:13px}
+    .stat strong{display:block;font-size:26px;margin-top:7px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.9fr);gap:18px;align-items:start}
+    .panel h2{font-size:19px;margin:0 0 16px}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+    .field-input,.field-select,.field-textarea{width:100%;min-width:0;background:rgba(12,8,28,.75);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;color:inherit;font:inherit;outline:none}
+    .field-input:focus,.field-select:focus,.field-textarea:focus{border-color:#a47aff;box-shadow:0 0 0 3px rgba(164,122,255,.12)}
+    .toolbar .field-input{flex:1;min-width:150px}
+    .toolbar .field-select{width:auto;min-width:125px}
+    .question-list{display:grid;gap:12px}
+    .question-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);border-radius:13px;padding:14px}
+    .question-card h3{font-size:15px;line-height:1.55;margin:9px 0}
+    .question-meta{display:flex;gap:7px;flex-wrap:wrap}
+    .tag{font-size:11px;padding:5px 9px;border-radius:20px;background:rgba(150,110,255,.14);color:#d1bdff}
+    .tag.draft{background:rgba(255,190,80,.12);color:#ffd18b}
+    .question-actions{display:flex;gap:7px;margin-top:12px}
+    .question-actions .admin-btn{font-size:11px;padding:7px 10px}
+    .form-grid{display:grid;gap:12px}
+    .field label{display:block;font-size:13px;margin-bottom:6px;color:#d7cfea}
+    .field-textarea{min-height:78px;resize:vertical}
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .answer-hint{font-size:12px;color:var(--muted,#aaa1bd);line-height:1.5}
+    .empty{text-align:center;padding:25px;color:var(--muted,#aaa1bd)}
+    .footer-note{margin-top:17px;color:var(--muted,#aaa1bd);font-size:12px;line-height:1.6}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}}
+    @media(max-width:520px){.admin-page{padding:20px 12px 45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.panel{padding:14px}.options-grid{grid-template-columns:1fr}.admin-actions{width:100%}.admin-actions .admin-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <main class="admin-page">
+    <div class="admin-top">
+      <div>
+        <p class="muted">LEARNOVA.AI / ADMIN</p>
+        <h1>Question Bank</h1>
+        <p class="muted">Create and organise practice questions and PYQs.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="admin-btn" href="admin-dashboard.html">← Dashboard</a>
+        <a class="admin-btn" href="admin-content.html">Manage content</a>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Demo administration screen:</strong> Questions created here are saved only in this browser. They are not available to students and are not stored in Supabase. Questions marked as PYQ are not automatically verified; verify the original exam, year and source before publishing.
+    </div>
+
+    <section class="stats">
+      <div class="stat"><span>Total questions</span><strong id="totalQuestions">0</strong></div>
+      <div class="stat"><span>Practice questions</span><strong id="practiceCount">0</strong></div>
+      <div class="stat"><span>PYQ records</span><strong id="pyqCount">0</strong></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Question library</h2>
+        <div class="toolbar">
+          <input class="field-input" id="searchQuestion" type="search" placeholder="Search questions...">
+          <select class="field-select" id="examFilter" aria-label="Filter examination">
+            <option value="all">All exams</option>
+            <option>JEE Main</option>
+            <option>JEE Advanced</option>
+            <option>NEET UG</option>
+            <option>MHT CET PCM</option>
+            <option>MHT CET PCB</option>
+            <option>CBSE</option>
+            <option>ICSE</option>
+            <option>Maharashtra Board</option>
+          </select>
+          <select class="field-select" id="kindFilter" aria-label="Filter question type">
+            <option value="all">All types</option>
+            <option>Practice</option>
+            <option>PYQ</option>
+          </select>
+        </div>
+        <div class="question-list" id="questionList"></div>
+        <p class="footer-note">Only sample and locally created demo questions appear here. This is not a verified question repository.</p>
+      </section>
+
+      <section class="panel">
+        <h2 id="formTitle">Add a question</h2>
+        <form class="form-grid" id="questionForm">
+          <input type="hidden" id="questionId">
+
+          <div class="field">
+            <label for="questionExam">Examination *</label>
+            <select class="field-select" id="questionExam" required>
+              <option value="">Select examination</option>
+              <option>JEE Main</option>
+              <option>JEE Advanced</option>
+              <option>NEET UG</option>
+              <option>MHT CET PCM</option>
+              <option>MHT CET PCB</option>
+              <option>CBSE</option>
+              <option>ICSE</option>
+              <option>Maharashtra Board</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="questionSubject">Subject *</label>
+            <select class="field-select" id="questionSubject" required>
+              <option value="">Select subject</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Mathematics</option>
+              <option>Biology</option>
+              <option>Science</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="questionChapter">Chapter / topic *</label>
+            <input class="field-input" id="questionChapter" required maxlength="120" placeholder="e.g. Laws of Motion">
+          </div>
+
+          <div class="field">
+            <label for="questionType">Question type *</label>
+            <select class="field-select" id="questionType" required>
+              <option>Practice</option>
+              <option>PYQ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="questionYear">PYQ year (if applicable)</label>
+            <input class="field-input" id="questionYear" type="number" min="1950" max="2100" placeholder="e.g. 2025">
+          </div>
+
+          <div class="field">
+            <label for="questionText">Question *</label>
+            <textarea class="field-textarea" id="questionText" required maxlength="2000" placeholder="Enter the complete question"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Answer options *</label>
+            <div class="options-grid">
+              <input class="field-input" id="optionA" required maxlength="500" placeholder="Option A">
+              <input class="field-input" id="optionB" required maxlength="500" placeholder="Option B">
+              <input class="field-input" id="optionC" required maxlength="500" placeholder="Option C">
+              <input class="field-input" id="optionD" required maxlength="500" placeholder="Option D">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="correctAnswer">Correct answer *</label>
+            <select class="field-select" id="correctAnswer" required>
+              <option value="">Choose correct option</option>
+              <option value="A">Option A</option>
+              <option value="B">Option B</option>
+              <option value="C">Option C</option>
+              <option value="D">Option D</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="explanation">Answer explanation</label>
+            <textarea class="field-textarea" id="explanation" maxlength="2000" placeholder="Explain why this answer is correct"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="questionStatus">Status</label>
+            <select class="field-select" id="questionStatus">
+              <option>Draft</option>
+              <option>Published</option>
+            </select>
+          </div>
+
+          <div class="admin-actions">
+            <button class="admin-btn primary" type="submit" id="saveQuestion">Save question</button>
+            <button class="admin-btn" type="button" id="clearForm">Clear</button>
+          </div>
+          <p class="answer-hint">For PYQs, enter the correct year only after checking the original paper. Local “Published” status does not publish a question to the actual website.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const QUESTION_STORAGE = "learnova_admin_questions_demo_v1";
+
+    const sampleQuestions = [
+      {
+        id:"sample-q1",
+        exam:"JEE Main",
+        subject:"Physics",
+        chapter:"Units and Measurements",
+        type:"Practice",
+        year:"",
+        text:"Which of the following is the SI unit of force?",
+        options:{A:"Joule",B:"Newton",C:"Watt",D:"Pascal"},
+        correct:"B",
+        explanation:"The SI unit of force is the newton (N).",
+        status:"Published"
+      },
+      {
+        id:"sample-q2",
+        exam:"NEET UG",
+        subject:"Biology",
+        chapter:"Cell: The Unit of Life",
+        type:"Practice",
+        year:"",
+        text:"Which organelle is commonly known as the powerhouse of the cell?",
+        options:{A:"Ribosome",B:"Golgi apparatus",C:"Mitochondrion",D:"Lysosome"},
+        correct:"C",
+        explanation:"Mitochondria are the primary sites of aerobic cellular respiration and ATP production.",
+        status:"Draft"
+      },
+      {
+        id:"sample-q3",
+        exam:"MHT CET PCM",
+        subject:"Mathematics",
+        chapter:"Trigonometry",
+        type:"Practice",
+        year:"",
+        text:"What is the value of sin 90°?",
+        options:{A:"0",B:"1",C:"-1",D:"1/2"},
+        correct:"B",
+        explanation:"The value of sin 90° is 1.",
+        status:"Published"
+      }
+    ];
+
+    function loadQuestions() {
+      try {
+        const saved = localStorage.getItem(QUESTION_STORAGE);
+        return saved ? JSON.parse(saved) : sampleQuestions.slice();
+      } catch (error) {
+        return sampleQuestions.slice();
+      }
+    }
+
+    let questions = loadQuestions();
+
+    function saveQuestions() {
+      try {
+        localStorage.setItem(QUESTION_STORAGE, JSON.stringify(questions));
+      } catch (error) {
+        alert("Could not save demo questions in this browser.");
+      }
+    }
+
+    function safe(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[char]);
+    }
+
+    function renderQuestions() {
+      const search = document.getElementById("searchQuestion").value.trim().toLowerCase();
+      const exam = document.getElementById("examFilter").value;
+      const kind = document.getElementById("kindFilter").value;
+
+      const filtered = questions.filter(q => {
+        const text = [q.text,q.exam,q.subject,q.chapter,q.type].join(" ").toLowerCase();
+        return text.includes(search) &&
+          (exam === "all" || q.exam === exam) &&
+          (kind === "all" || q.type === kind);
+      });
+
+      document.getElementById("totalQuestions").textContent = questions.length;
+      document.getElementById("practiceCount").textContent = questions.filter(q => q.type === "Practice").length;
+      document.getElementById("pyqCount").textContent = questions.filter(q => q.type === "PYQ").length;
+
+      const list = document.getElementById("questionList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">No matching questions found.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => `
+        <article class="question-card">
+          <div class="question-meta">
+            <span class="tag">${safe(q.exam)}</span>
+            <span class="tag">${safe(q.subject)}</span>
+            <span class="tag">${safe(q.type)}${q.year ? " · " + safe(q.year) : ""}</span>
+            <span class="tag ${q.status === "Draft" ? "draft" : ""}">${safe(q.status)}</span>
+          </div>
+          <h3>${safe(q.text)}</h3>
+          <p class="muted">${safe(q.chapter)} · Correct answer: ${safe(q.correct)}</p>
+          <div class="question-actions">
+            <button class="admin-btn" type="button" data-edit="${safe(q.id)}">Edit</button>
+            <button class="admin-btn danger" type="button" data-delete="${safe(q.id)}">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function clearQuestionForm() {
+      document.getElementById("questionForm").reset();
+      document.getElementById("questionId").value = "";
+      document.getElementById("formTitle").textContent = "Add a question";
+      document.getElementById("saveQuestion").textContent = "Save question";
+    }
+
+    function editQuestion(id) {
+      const q = questions.find(item => item.id === id);
+      if (!q) return;
+
+      document.getElementById("questionId").value = q.id;
+      document.getElementById("questionExam").value = q.exam;
+      document.getElementById("questionSubject").value = q.subject;
+      document.getElementById("questionChapter").value = q.chapter;
+      document.getElementById("questionType").value = q.type;
+      document.getElementById("questionYear").value = q.year || "";
+      document.getElementById("questionText").value = q.text;
+      document.getElementById("optionA").value = q.options.A;
+      document.getElementById("optionB").value = q.options.B;
+      document.getElementById("optionC").value = q.options.C;
+      document.getElementById("optionD").value = q.options.D;
+      document.getElementById("correctAnswer").value = q.correct;
+      document.getElementById("explanation").value = q.explanation || "";
+      document.getElementById("questionStatus").value = q.status;
+      document.getElementById("formTitle").textContent = "Edit question";
+      document.getElementById("saveQuestion").textContent = "Update question";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    document.getElementById("questionForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const id = document.getElementById("questionId").value;
+      const type = document.getElementById("questionType").value;
+      const year = document.getElementById("questionYear").value.trim();
+
+      if (type === "PYQ" && year) {
+        const numericYear = Number(year);
+        if (!Number.isInteger(numericYear) || numericYear < 1950 || numericYear > 2100) {
+          alert("Please enter a valid PYQ year.");
+          return;
+        }
+      }
+
+      const q = {
+        id:id || "local-q-" + Date.now(),
+        exam:document.getElementById("questionExam").value,
+        subject:document.getElementById("questionSubject").value,
+        chapter:document.getElementById("questionChapter").value.trim(),
+        type:type,
+        year:type === "PYQ" ? year : "",
+        text:document.getElementById("questionText").value.trim(),
+        options:{
+          A:document.getElementById("optionA").value.trim(),
+          B:document.getElementById("optionB").value.trim(),
+          C:document.getElementById("optionC").value.trim(),
+          D:document.getElementById("optionD").value.trim()
+        },
+        correct:document.getElementById("correctAnswer").value,
+        explanation:document.getElementById("explanation").value.trim(),
+        status:document.getElementById("questionStatus").value
+      };
+
+      if (!q.exam || !q.subject || !q.chapter || !q.text || !q.correct ||
+          !q.options.A || !q.options.B || !q.options.C || !q.options.D) {
+        alert("Please complete all required fields.");
+        return;
+      }
+
+      if (id) {
+        questions = questions.map(old => old.id === id ? q : old);
+      } else {
+        questions.unshift(q);
+      }
+
+      saveQuestions();
+      renderQuestions();
+      clearQuestionForm();
+      alert("Demo question saved in this browser.");
+    });
+
+    document.getElementById("questionList").addEventListener("click", event => {
+      const edit = event.target.closest("[data-edit]");
+      const remove = event.target.closest("[data-delete]");
+
+      if (edit) editQuestion(edit.dataset.edit);
+
+      if (remove) {
+        const id = remove.dataset.delete;
+        if (!confirm("Delete this demo question from this browser?")) return;
+        questions = questions.filter(q => q.id !== id);
+        saveQuestions();
+        renderQuestions();
+      }
+    });
+
+    document.getElementById("searchQuestion").addEventListener("input", renderQuestions);
+    document.getElementById("examFilter").addEventListener("change", renderQuestions);
+    document.getElementById("kindFilter").addEventListener("change", renderQuestions);
+    document.getElementById("clearForm").addEventListener("click", clearQuestionForm);
+
+    renderQuestions();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
