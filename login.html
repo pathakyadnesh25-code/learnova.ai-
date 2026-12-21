@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <meta name="description" content="Log in to your LEARNOVA.AI student account.">
+  <title>Login | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrapper{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:45px 18px 90px}
+    .auth-card{width:100%;max-width:460px;padding:34px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+    .auth-heading{text-align:center;margin-bottom:27px}
+    .auth-heading h1{font-family:"Space Grotesk",sans-serif;font-size:32px;letter-spacing:-1px}
+    .auth-heading p{margin-top:9px;color:var(--muted);font-size:13px}
+    .auth-icon{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:var(--surface-2);color:var(--primary);font-size:27px}
+    .auth-form label{display:block;margin:16px 0 7px;font-size:12px;font-weight:700}
+    .auth-form input{width:100%;min-height:47px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+    .auth-form input:focus{outline:2px solid var(--primary);outline-offset:1px}
+    .auth-form .button{width:100%;margin-top:22px}
+    .auth-meta{display:flex;justify-content:space-between;gap:12px;margin-top:13px;font-size:12px}
+    .auth-meta a,.auth-switch a{color:var(--primary);font-weight:700}
+    .auth-switch{text-align:center;margin-top:23px;color:var(--muted);font-size:12px}
+    .auth-message{margin-top:15px;font-size:12px;line-height:1.7;color:var(--muted)}
+    .password-wrap{position:relative}
+    .password-wrap input{padding-right:75px}
+    .password-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:700;cursor:pointer}
+    @media(max-width:500px){.auth-card{padding:25px 20px}.auth-heading h1{font-size:28px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
+      <a href="signup.html" class="button button-primary header-signup">Create account</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-heading">
+        <div class="auth-icon">✦</div>
+        <span class="section-kicker">WELCOME BACK</span>
+        <h1>Log in to <span class="gradient-text">LEARNOVA.</span></h1>
+        <p>Continue your learning journey.</p>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="loginPassword">Password</label>
+        <div class="password-wrap">
+          <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="8">
+          <button class="password-toggle" type="button" data-toggle-password="loginPassword">Show</button>
+        </div>
+
+        <div class="auth-meta">
+          <label style="display:flex;align-items:center;gap:7px;margin:0;font-weight:400">
+            <input type="checkbox" id="rememberMe" style="width:14px;min-height:14px"> Remember me
+          </label>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+
+        <button class="button button-primary" type="submit">Log in →</button>
+        <p class="auth-message" id="loginMessage" role="status" aria-live="polite">Account login will become available after authentication is connected.</p>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="signup.html">Create one</a></p>
+      <p class="auth-switch"><a href="index.html">← Back to home</a></p>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+"use strict";
+document.querySelectorAll("[data-toggle-password]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.togglePassword);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+  });
+});
+
+document.getElementById("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!event.currentTarget.reportValidity()) return;
+  document.getElementById("loginMessage").textContent =
+    "Authentication is not connected yet. Your login has not been submitted. This will be activated in the backend integration stage.";
+});
+</script>
+</body>
+</html>
