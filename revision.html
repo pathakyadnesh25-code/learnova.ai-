@@ -1,196 +1,925 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080512">
-<meta name="description" content="Revise chapters and track revision progress on LEARNOVA.AI.">
-<title>Revision Workspace | LEARNOVA.AI</title>
+<meta name="description" content="Build revision routines, track weak topics and improve chapter retention with LEARNOVA.AI.">
+<title>Smart Revision Workspace | LEARNOVA.AI</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.revision-page{padding:30px 0 110px}
-.revision-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
-.revision-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
-.revision-hero p{opacity:.75}
-.breadcrumb{font-size:13px;opacity:.7}
-.revision-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.stat-card{padding:15px;border:1px solid rgba(168,85,247,.2);border-radius:14px;background:rgba(255,255,255,.035);text-align:center}
-.stat-card strong{display:block;font-size:24px}
+.revision-page{padding:28px 0 110px}
+.revision-hero{padding:28px;border-radius:21px;background:linear-gradient(125deg,rgba(113,56,216,.24),rgba(98,229,255,.08));border:1px solid rgba(168,85,247,.25)}
+.revision-breadcrumb{font-size:13px;opacity:.7;margin-bottom:20px}
+.revision-eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#C4A7FF}
+.revision-hero h1{font-size:clamp(27px,5vw,39px);margin:10px 0}
+.revision-hero p{opacity:.75;line-height:1.7}
+.revision-context{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.revision-context span{font-size:12px;padding:7px 12px;border-radius:30px;background:rgba(255,255,255,.08)}
+.revision-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat-card,.revision-panel{padding:17px;border:1px solid rgba(168,85,247,.2);border-radius:15px;background:rgba(255,255,255,.035)}
+.stat-card strong{display:block;font-size:25px;margin-bottom:5px}
 .stat-card span{font-size:11px;opacity:.7}
-.revision-panel{padding:20px;border:1px solid rgba(168,85,247,.22);border-radius:17px;background:rgba(255,255,255,.035);margin:16px 0}
-.progress-track{height:10px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.revision-panel{margin:16px 0;padding:20px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.panel-heading h2{font-size:19px;margin:0}
+.progress-track{height:10px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:13px}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7138D8,#62E5FF);transition:width .25s}
-.add-topic{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.add-topic input{flex:1;min-width:180px;padding:12px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;opacity:.7;margin-top:10px}
+.revision-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:16px 0}
+.revision-form input,.revision-form select,.revision-search,.revision-filter{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:13px}
+.revision-form select,.revision-filter{background:#171126}
+.revision-toolbar{display:grid;grid-template-columns:1fr 180px 180px;gap:10px;margin:15px 0}
 .topic-list{display:grid;gap:10px}
-.topic-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(168,85,247,.18);border-radius:12px;background:rgba(255,255,255,.025)}
-.topic-item input{width:19px;height:19px;accent-color:#A855F7}
-.topic-item span{flex:1;font-size:14px}
-.topic-item.done span{text-decoration:line-through;opacity:.55}
-.remove-topic{border:0;background:transparent;color:#F87171;font-size:18px;cursor:pointer;padding:5px}
-.revision-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.topic-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px;border:1px solid rgba(168,85,247,.18);border-radius:12px;background:rgba(255,255,255,.025)}
+.topic-check{width:19px;height:19px;accent-color:#A855F7;cursor:pointer}
+.topic-main{min-width:0}
+.topic-title{font-size:14px;overflow-wrap:anywhere}
+.topic-item.done .topic-title{text-decoration:line-through;opacity:.55}
+.topic-details{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.topic-tag{font-size:10px;padding:4px 7px;border-radius:20px;background:rgba(168,85,247,.14);color:#C4A7FF}
+.topic-tag.high{background:rgba(248,113,113,.12);color:#FCA5A5}
+.topic-tag.medium{background:rgba(251,191,36,.12);color:#FCD34D}
+.topic-tag.low{background:rgba(52,211,153,.12);color:#6EE7B7}
+.topic-tag.weak{background:rgba(248,113,113,.12);color:#FCA5A5}
+.topic-actions{display:flex;gap:6px;align-items:center}
+.topic-actions button{border:1px solid rgba(168,85,247,.25);background:transparent;color:inherit;border-radius:8px;padding:7px 9px;cursor:pointer}
+.topic-actions .delete-topic{color:#F87171}
+.topic-item.overdue{border-color:rgba(248,113,113,.4)}
+.empty-state{text-align:center;padding:30px 15px;border:1px dashed rgba(168,85,247,.3);border-radius:14px;opacity:.75}
+.empty-state strong{display:block;margin-bottom:7px}
+.revision-method{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.method-card{padding:14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(168,85,247,.15)}
+.method-card strong{display:block;margin-bottom:6px;font-size:14px}
+.method-card p{font-size:12px;opacity:.7;line-height:1.6;margin:0}
+.revision-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .revision-actions button{cursor:pointer}
-.revision-note{font-size:12px;opacity:.65;margin-top:16px;line-height:1.6}
-.empty-state{text-align:center;padding:20px;opacity:.65}
+.revision-note{font-size:12px;opacity:.65;line-height:1.7;margin-top:17px}
 .mobile-nav{display:none}
-@media(max-width:700px){.revision-page{padding-top:18px}.revision-stats{gap:7px}.stat-card{padding:11px 5px}.stat-card strong{font-size:20px}.revision-panel{padding:15px}.add-topic{display:grid;grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
-@media print{header,.mobile-nav,.footer,.revision-actions,.add-topic,.remove-topic{display:none!important}.revision-panel{break-inside:avoid}}
+@media(max-width:850px){.revision-form{grid-template-columns:1fr 1fr}.revision-form input:first-child{grid-column:1/-1}.revision-toolbar{grid-template-columns:1fr 1fr}.revision-toolbar input{grid-column:1/-1}}
+@media(max-width:600px){
+.revision-page{padding-top:18px}
+.revision-hero{padding:21px}
+.revision-stats{grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-card{padding:13px}
+.stat-card strong{font-size:22px}
+.revision-panel{padding:15px}
+.revision-form{grid-template-columns:1fr}
+.revision-form input:first-child{grid-column:auto}
+.revision-toolbar{grid-template-columns:1fr}
+.revision-toolbar input{grid-column:auto}
+.topic-item{gap:9px;padding:11px}
+.topic-actions{flex-direction:column}
+.revision-method{grid-template-columns:1fr}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}
+.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}
+.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+@media print{
+header,.mobile-nav,.footer,.revision-form,.revision-toolbar,.revision-actions,.topic-actions,.revision-note,.revision-hero a{display:none!important}
+.revision-panel,.topic-item,.stat-card{break-inside:avoid}
+.revision-page{padding:0}
+body{background:white!important;color:black!important}
+.revision-panel,.topic-item,.stat-card{background:white!important;border:1px solid #ccc!important}
+}
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
 <div class="container navbar">
-<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
-<nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a></nav>
-<div class="nav-actions"><a class="btn btn-outline" href="subjects.html">Subjects</a><button class="btn btn-secondary" id="themeToggle" type="button">☼</button><button class="menu-toggle" type="button" aria-label="Open menu">☰</button></div>
+<a class="brand" href="index.html">
+<span class="brand-mark">L</span>
+<span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
+</a>
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="examinations.html">Examinations</a>
+<a href="courses.html">Courses</a>
+<a href="features.html">Features</a>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+<div class="nav-actions">
+<a class="btn btn-outline" href="subjects.html">Subjects</a>
+<button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
+<button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+</div>
 </div>
 </header>
 
 <main class="container revision-page">
+
 <section class="revision-hero">
-<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / Revision</div>
-<p style="color:#C4A7FF;font-weight:700">REVISE • RECALL • IMPROVE</p>
-<h1 id="revisionTitle">Revision Workspace</h1>
-<p id="revisionSubtitle">Create a revision routine and track the topics you have revised.</p>
+<div class="revision-breadcrumb">
+<a href="subjects.html">Subjects</a> /
+<a id="chapterBack" href="chapters.html">Chapters</a> /
+Revision
+</div>
+
+<div class="revision-eyebrow">RECALL • REVISE • MASTER</div>
+
+<h1 id="revisionTitle">Smart Revision Workspace</h1>
+
+<p id="revisionSubtitle">Organise your revision, identify weak topics and build consistent learning habits.</p>
+
+<div class="revision-context">
+<span id="examTag">JEE MAIN</span>
+<span id="subjectTag">Physics</span>
+<span id="chapterTag">Chapter 1</span>
+</div>
+
 <a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
 </section>
 
 <section class="revision-stats">
-<div class="stat-card"><strong id="totalTopics">0</strong><span>Total Topics</span></div>
-<div class="stat-card"><strong id="completedTopics">0</strong><span>Completed</span></div>
-<div class="stat-card"><strong id="revisionPercent">0%</strong><span>Progress</span></div>
+<div class="stat-card">
+<strong id="totalTopics">0</strong>
+<span>Total topics</span>
+</div>
+<div class="stat-card">
+<strong id="completedTopics">0</strong>
+<span>Completed topics</span>
+</div>
+<div class="stat-card">
+<strong id="weakTopics">0</strong>
+<span>Weak topics</span>
+</div>
+<div class="stat-card">
+<strong id="revisionPercent">0%</strong>
+<span>Completion</span>
+</div>
 </section>
 
 <section class="revision-panel">
-<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<strong>Chapter revision progress</strong>
+<div class="panel-heading">
+<h2>Chapter revision progress</h2>
 <strong id="progressLabel">0%</strong>
 </div>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-<p style="font-size:12px;opacity:.65;margin:10px 0 0">Tick each topic after revising it properly.</p>
+
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="progress-meta">
+<span id="progressDescription">Start revising your topics.</span>
+<span id="remainingTopics">0 remaining</span>
+</div>
 </section>
 
 <section class="revision-panel">
-<h2 style="font-size:19px;margin-top:0">Your revision checklist</h2>
-<div class="add-topic">
-<input id="newTopic" type="text" maxlength="100" placeholder="Add a topic to revise...">
-<button class="btn btn-primary" id="addTopic" type="button">+ Add Topic</button>
+<div class="panel-heading">
+<h2>My revision checklist</h2>
+<span class="topic-tag">Personal study planner</span>
 </div>
+
+<form class="revision-form" id="revisionForm">
+<input id="newTopic" type="text" maxlength="100" placeholder="Enter topic name..." required aria-label="New revision topic">
+
+<select id="newPriority" aria-label="Topic priority">
+<option value="High">High priority</option>
+<option value="Medium" selected>Medium priority</option>
+<option value="Low">Low priority</option>
+</select>
+
+<input id="newDate" type="date" aria-label="Next revision date">
+
+<button class="btn btn-primary" type="submit">+ Add Topic</button>
+</form>
+
+<div class="revision-toolbar">
+<input class="revision-search" id="topicSearch" type="search" placeholder="Search your topics..." aria-label="Search topics">
+
+<select class="revision-filter" id="statusFilter" aria-label="Filter by status">
+<option value="all">All topics</option>
+<option value="pending">Pending</option>
+<option value="completed">Completed</option>
+<option value="weak">Weak topics</option>
+<option value="overdue">Overdue revisions</option>
+</select>
+
+<select class="revision-filter" id="priorityFilter" aria-label="Filter by priority">
+<option value="all">All priorities</option>
+<option value="High">High priority</option>
+<option value="Medium">Medium priority</option>
+<option value="Low">Low priority</option>
+</select>
+</div>
+
 <div class="topic-list" id="topicList"></div>
-<div class="empty-state" id="emptyState" style="display:none">No topics added yet. Add your first revision topic above.</div>
+
+<div class="empty-state" id="emptyState" style="display:none">
+<strong id="emptyTitle">No topics found</strong>
+<span id="emptyDescription">Add a topic or change your filters.</span>
+</div>
+
 <div class="revision-actions">
+<button class="btn btn-outline" id="completeAll" type="button">Complete All</button>
 <button class="btn btn-outline" id="printRevision" type="button">Print Checklist</button>
-<button class="btn btn-outline" id="resetRevision" type="button">Reset Checklist</button>
+<button class="btn btn-outline" id="resetRevision" type="button">Reset Progress</button>
 </div>
 </section>
 
 <section class="revision-panel">
-<h2 style="font-size:19px;margin-top:0">Recommended revision method</h2>
-<ol style="font-size:14px;line-height:1.9;opacity:.8;padding-left:20px">
-<li>Recall the concept without looking at your notes.</li>
-<li>Check the formula sheet and important definitions.</li>
-<li>Solve a few questions from the chapter.</li>
-<li>Review mistakes and mark difficult topics.</li>
-<li>Repeat the revision after a suitable interval.</li>
-</ol>
+<div class="panel-heading">
+<h2>Revision session</h2>
+<span class="topic-tag">Daily learning habit</span>
+</div>
+
+<p style="font-size:13px;opacity:.75;line-height:1.7">
+After completing a focused revision session, record it here. This counter is stored on this device.
+</p>
+
+<div class="revision-stats" style="margin:15px 0">
+<div class="stat-card">
+<strong id="sessionCount">0</strong>
+<span>Sessions completed</span>
+</div>
+<div class="stat-card">
+<strong id="lastSession">—</strong>
+<span>Last revision date</span>
+</div>
+<div class="stat-card">
+<strong id="nextRevision">—</strong>
+<span>Next scheduled revision</span>
+</div>
+</div>
+
+<button class="btn btn-primary" id="recordSession" type="button">✓ Record Revision Session</button>
 </section>
 
-<p class="revision-note">Your checklist is stored in this browser using local storage. It is not yet synced with your LEARNOVA.AI account or other devices. Account-based revision history will be implemented during backend integration.</p>
+<section class="revision-panel">
+<h2 style="font-size:19px;margin:0 0 15px">Recommended revision method</h2>
+
+<div class="revision-method">
+<div class="method-card">
+<strong>01. Active Recall</strong>
+<p>Close your notes and try to explain the concept from memory.</p>
+</div>
+<div class="method-card">
+<strong>02. Formula Review</strong>
+<p>Recall important formulas, definitions and conditions of use.</p>
+</div>
+<div class="method-card">
+<strong>03. Question Practice</strong>
+<p>Solve practice questions without immediately checking the answers.</p>
+</div>
+<div class="method-card">
+<strong>04. Error Analysis</strong>
+<p>Identify mistakes and mark concepts that need additional revision.</p>
+</div>
+</div>
+</section>
+
+<p class="revision-note">
+Revision checklist, priorities, dates and session counts are currently stored in your browser using local storage. They are not synced to your LEARNOVA.AI account or other devices. Supabase account-based revision history will be connected after the database structure is verified.
+</p>
+
 </main>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
-<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="subjects.html"><span>▦</span>Learn</a>
+<a href="test-series.html"><span>✎</span>Tests</a>
+<a href="my-progress.html"><span>▥</span>Progress</a>
+<a href="profile.html"><span>♙</span>Profile</a>
 </nav>
-<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<footer class="footer">
+<div class="container">
+<p>© 2026 LEARNOVA.AI — A new era of learning.</p>
+</div>
+</footer>
 
 <script src="script.js" defer></script>
+
 <script>
 (function(){
-const params=new URLSearchParams(location.search);
-const exam=params.get("exam")||"jee-main";
-const subject=params.get("subject")||"Physics";
-const chapter=params.get("chapter")||"Selected Chapter";
-const number=params.get("number")||"1";
-document.getElementById("revisionTitle").textContent=chapter+" — Revision";
-document.getElementById("revisionSubtitle").textContent=exam.toUpperCase().replaceAll("-"," ")+" · "+subject+" · Chapter "+number;
-const base="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
-const full=base+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
-document.getElementById("chapterBack").href="chapters.html"+base;
-document.getElementById("backLearning").href="chapter-learning.html"+full;
 
-const key="learnova_revision_"+exam+"_"+subject+"_"+chapter;
-const defaults=[
-"Revise the basic concepts",
-"Review important definitions",
-"Revise important formulas",
-"Practise numerical questions",
-"Review difficult questions",
-"Attempt a chapter test",
-"Review mistakes and weak areas"
+"use strict";
+
+const params = new URLSearchParams(location.search);
+
+const exam = params.get("exam") || "jee-main";
+const subject = params.get("subject") || "Physics";
+const chapter = params.get("chapter") || "Selected Chapter";
+const number = params.get("number") || "1";
+
+document.getElementById("revisionTitle").textContent =
+ chapter + " — Revision Workspace";
+
+document.getElementById("revisionSubtitle").textContent =
+ exam.toUpperCase().replaceAll("-"," ") +
+ " · " + subject + " · Chapter " + number;
+
+document.getElementById("examTag").textContent =
+ exam.toUpperCase().replaceAll("-"," ");
+
+document.getElementById("subjectTag").textContent = subject;
+
+document.getElementById("chapterTag").textContent =
+ "Chapter " + number;
+
+const base =
+ "?exam=" + encodeURIComponent(exam) +
+ "&subject=" + encodeURIComponent(subject);
+
+const full =
+ base +
+ "&chapter=" + encodeURIComponent(chapter) +
+ "&number=" + encodeURIComponent(number);
+
+document.getElementById("chapterBack").href =
+ "chapters.html" + base;
+
+document.getElementById("backLearning").href =
+ "chapter-learning.html" + full;
+
+
+/* STORAGE */
+
+const storageKey =
+ "learnova_revision_v2_" +
+ encodeURIComponent(exam) + "_" +
+ encodeURIComponent(subject) + "_" +
+ encodeURIComponent(chapter);
+
+const sessionKey = storageKey + "_sessions";
+
+const defaultTopics = [
+ "Revise the basic concepts",
+ "Review important definitions",
+ "Revise important formulas",
+ "Practise numerical questions",
+ "Review difficult questions",
+ "Attempt a chapter test",
+ "Review mistakes and weak areas"
 ];
-let topics=[];
-try{topics=JSON.parse(localStorage.getItem(key))||[];}catch(e){topics=[];}
-if(!Array.isArray(topics)||!topics.length){
-topics=defaults.map((title,i)=>({id:"default-"+i,title,done:false}));
-save();
+
+let topics = [];
+let sessions = 0;
+let lastSessionDate = "";
+
+
+/* SAFE STORAGE LOADING */
+
+function loadData(){
+
+ try{
+
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+
+  if(Array.isArray(saved)){
+   topics = saved.filter(topic =>
+    topic &&
+    typeof topic.id === "string" &&
+    typeof topic.title === "string"
+   );
+  }
+
+ }catch(error){
+  topics = [];
+ }
+
+ if(!topics.length){
+
+  topics = defaultTopics.map((title,index)=>({
+   id:"default-" + index,
+   title:title,
+   done:false,
+   weak:false,
+   priority:"Medium",
+   date:""
+  }));
+
+  saveTopics();
+ }
+
+ try{
+
+  const savedSessions =
+   JSON.parse(localStorage.getItem(sessionKey));
+
+  if(savedSessions && typeof savedSessions === "object"){
+   sessions = Number(savedSessions.count) || 0;
+   lastSessionDate = savedSessions.lastDate || "";
+  }
+
+ }catch(error){
+  sessions = 0;
+  lastSessionDate = "";
+ }
+
 }
-function save(){localStorage.setItem(key,JSON.stringify(topics));}
+
+function saveTopics(){
+
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(topics));
+ }catch(error){
+  alert("Unable to save revision data. Please check your browser storage.");
+ }
+
+}
+
+function saveSessions(){
+
+ try{
+  localStorage.setItem(sessionKey,JSON.stringify({
+   count:sessions,
+   lastDate:lastSessionDate
+  }));
+ }catch(error){
+  alert("Unable to save session data.");
+ }
+
+}
+
+
+/* DATE HELPERS */
+
+function todayString(){
+
+ const date = new Date();
+
+ const year = date.getFullYear();
+ const month = String(date.getMonth()+1).padStart(2,"0");
+ const day = String(date.getDate()).padStart(2,"0");
+
+ return year + "-" + month + "-" + day;
+
+}
+
+function formatDate(value){
+
+ if(!value) return "Not scheduled";
+
+ const parts = value.split("-");
+
+ if(parts.length !== 3) return value;
+
+ return parts[2] + "/" + parts[1] + "/" + parts[0];
+
+}
+
+function isOverdue(topic){
+
+ return !!(
+  topic.date &&
+  topic.date < todayString() &&
+  !topic.done
+ );
+
+}
+
+
+/* STATISTICS */
+
 function updateStats(){
-const total=topics.length;
-const completed=topics.filter(t=>t.done).length;
-const percent=total?Math.round(completed/total*100):0;
-document.getElementById("totalTopics").textContent=total;
-document.getElementById("completedTopics").textContent=completed;
-document.getElementById("revisionPercent").textContent=percent+"%";
-document.getElementById("progressLabel").textContent=percent+"%";
-document.getElementById("progressFill").style.width=percent+"%";
+
+ const total = topics.length;
+
+ const completed =
+  topics.filter(topic=>topic.done).length;
+
+ const weak =
+  topics.filter(topic=>topic.weak).length;
+
+ const overdue =
+  topics.filter(isOverdue).length;
+
+ const percent = total
+  ? Math.round((completed/total)*100)
+  : 0;
+
+ document.getElementById("totalTopics").textContent =
+  total;
+
+ document.getElementById("completedTopics").textContent =
+  completed;
+
+ document.getElementById("weakTopics").textContent =
+  weak;
+
+ document.getElementById("revisionPercent").textContent =
+  percent + "%";
+
+ document.getElementById("progressLabel").textContent =
+  percent + "%";
+
+ document.getElementById("progressFill").style.width =
+  percent + "%";
+
+ document.getElementById("progressDescription").textContent =
+  total
+   ? completed + " of " + total + " topics revised."
+   : "No topics added yet.";
+
+ document.getElementById("remainingTopics").textContent =
+  (total-completed) + " remaining";
+
+ document.getElementById("sessionCount").textContent =
+  sessions;
+
+ document.getElementById("lastSession").textContent =
+  lastSessionDate ? formatDate(lastSessionDate) : "—";
+
+ const upcoming = topics
+  .filter(topic=>topic.date && !topic.done && topic.date >= todayString())
+  .sort((a,b)=>a.date.localeCompare(b.date));
+
+ document.getElementById("nextRevision").textContent =
+  upcoming.length ? formatDate(upcoming[0].date) : "—";
+
 }
+
+
+/* TOPIC CREATION */
+
+function addTopic(event){
+
+ event.preventDefault();
+
+ const input = document.getElementById("newTopic");
+ const priority = document.getElementById("newPriority");
+ const date = document.getElementById("newDate");
+
+ const title = input.value.trim();
+
+ if(!title){
+  alert("Please enter a topic name.");
+  input.focus();
+  return;
+ }
+
+ const duplicate = topics.some(topic=>
+  topic.title.toLowerCase() === title.toLowerCase()
+ );
+
+ if(duplicate){
+  alert("This topic is already in your checklist.");
+  input.focus();
+  return;
+ }
+
+ topics.push({
+  id:"custom-" + Date.now() + "-" + Math.random().toString(36).slice(2,8),
+  title:title,
+  done:false,
+  weak:false,
+  priority:priority.value,
+  date:date.value
+ });
+
+ saveTopics();
+
+ input.value = "";
+ date.value = "";
+
+ render();
+
+}
+
+document.getElementById("revisionForm").addEventListener(
+ "submit",
+ addTopic
+);
+
+
+/* TOPIC UPDATES */
+
+function toggleDone(id,checked){
+
+ const topic = topics.find(item=>item.id===id);
+
+ if(!topic) return;
+
+ topic.done = checked;
+
+ saveTopics();
+ render();
+
+}
+
+function toggleWeak(id){
+
+ const topic = topics.find(item=>item.id===id);
+
+ if(!topic) return;
+
+ topic.weak = !topic.weak;
+
+ saveTopics();
+ render();
+
+}
+
+function deleteTopic(id){
+
+ const topic = topics.find(item=>item.id===id);
+
+ if(!topic) return;
+
+ if(!confirm('Remove "' + topic.title + '" from your revision checklist?')){
+  return;
+ }
+
+ topics = topics.filter(item=>item.id!==id);
+
+ saveTopics();
+ render();
+
+}
+
+
+/* FILTERING */
+
+function getFilteredTopics(){
+
+ const term =
+  document.getElementById("topicSearch").value
+  .toLowerCase().trim();
+
+ const status =
+  document.getElementById("statusFilter").value;
+
+ const priority =
+  document.getElementById("priorityFilter").value;
+
+ return topics.filter(topic=>{
+
+  const searchMatch =
+   topic.title.toLowerCase().includes(term);
+
+  const statusMatch =
+   status === "all" ||
+   (status === "pending" && !topic.done) ||
+   (status === "completed" && topic.done) ||
+   (status === "weak" && topic.weak) ||
+   (status === "overdue" && isOverdue(topic));
+
+  const priorityMatch =
+   priority === "all" ||
+   topic.priority === priority;
+
+  return searchMatch && statusMatch && priorityMatch;
+
+ });
+
+}
+
+
+/* RENDER */
+
 function render(){
-const list=document.getElementById("topicList");
-list.innerHTML="";
-topics.forEach(topic=>{
-const row=document.createElement("div");
-row.className="topic-item"+(topic.done?" done":"");
-const checkbox=document.createElement("input");
-checkbox.type="checkbox";checkbox.checked=topic.done;
-checkbox.setAttribute("aria-label","Mark "+topic.title+" complete");
-checkbox.addEventListener("change",()=>{
-topic.done=checkbox.checked;save();render();
-});
-const label=document.createElement("span");label.textContent=topic.title;
-const remove=document.createElement("button");
-remove.type="button";remove.className="remove-topic";remove.textContent="×";
-remove.setAttribute("aria-label","Remove "+topic.title);
-remove.addEventListener("click",()=>{
-topics=topics.filter(t=>t.id!==topic.id);save();render();
-});
-row.append(checkbox,label,remove);list.appendChild(row);
-});
-document.getElementById("emptyState").style.display=topics.length?"none":"block";
-updateStats();
+
+ const list = document.getElementById("topicList");
+
+ list.innerHTML = "";
+
+ const filtered = getFilteredTopics();
+
+ filtered.forEach(topic=>{
+
+  const row = document.createElement("div");
+
+  row.className =
+   "topic-item" +
+   (topic.done ? " done" : "") +
+   (isOverdue(topic) ? " overdue" : "");
+
+  const checkbox = document.createElement("input");
+
+  checkbox.type = "checkbox";
+  checkbox.className = "topic-check";
+  checkbox.checked = !!topic.done;
+  checkbox.setAttribute("aria-label","Mark " + topic.title + " completed");
+
+  checkbox.addEventListener("change",()=>{
+   toggleDone(topic.id,checkbox.checked);
+  });
+
+  const main = document.createElement("div");
+  main.className = "topic-main";
+
+  const title = document.createElement("div");
+  title.className = "topic-title";
+  title.textContent = topic.title;
+
+  const details = document.createElement("div");
+  details.className = "topic-details";
+
+  const priority = document.createElement("span");
+
+  priority.className =
+   "topic-tag " + String(topic.priority || "Medium").toLowerCase();
+
+  priority.textContent =
+   (topic.priority || "Medium") + " Priority";
+
+  const status = document.createElement("span");
+  status.className = "topic-tag";
+  status.textContent = topic.done ? "Completed" : "Pending";
+
+  details.append(priority,status);
+
+  if(topic.weak){
+
+   const weak = document.createElement("span");
+   weak.className = "topic-tag weak";
+   weak.textContent = "Weak Topic";
+
+   details.appendChild(weak);
+
+  }
+
+  if(topic.date){
+
+   const date = document.createElement("span");
+
+   date.className = "topic-tag";
+   date.textContent = "Revision: " + formatDate(topic.date);
+
+   details.appendChild(date);
+
+  }
+
+  if(isOverdue(topic)){
+
+   const overdue = document.createElement("span");
+
+   overdue.className = "topic-tag high";
+   overdue.textContent = "Overdue";
+
+   details.appendChild(overdue);
+
+  }
+
+  main.append(title,details);
+
+  const actions = document.createElement("div");
+  actions.className = "topic-actions";
+
+  const weakButton = document.createElement("button");
+
+  weakButton.type = "button";
+  weakButton.textContent = topic.weak ? "★" : "☆";
+  weakButton.title = topic.weak
+   ? "Remove weak topic mark"
+   : "Mark as weak topic";
+
+  weakButton.setAttribute("aria-label",weakButton.title);
+
+  weakButton.addEventListener("click",()=>{
+   toggleWeak(topic.id);
+  });
+
+  const deleteButton = document.createElement("button");
+
+  deleteButton.type = "button";
+  deleteButton.className = "delete-topic";
+  deleteButton.textContent = "×";
+  deleteButton.title = "Delete topic";
+  deleteButton.setAttribute("aria-label","Delete " + topic.title);
+
+  deleteButton.addEventListener("click",()=>{
+   deleteTopic(topic.id);
+  });
+
+  actions.append(weakButton,deleteButton);
+
+  row.append(checkbox,main,actions);
+
+  list.appendChild(row);
+
+ });
+
+ const empty = document.getElementById("emptyState");
+
+ empty.style.display = filtered.length ? "none" : "block";
+
+ if(!topics.length){
+
+  document.getElementById("emptyTitle").textContent =
+   "Your checklist is empty";
+
+  document.getElementById("emptyDescription").textContent =
+   "Add your first topic using the form above.";
+
+ }else{
+
+  document.getElementById("emptyTitle").textContent =
+   "No matching topics";
+
+  document.getElementById("emptyDescription").textContent =
+   "Try changing your search or filters.";
+
+ }
+
+ updateStats();
+
 }
-function addTopic(){
-const input=document.getElementById("newTopic");
-const title=input.value.trim();
-if(!title){alert("Please enter a topic name.");return;}
-topics.push({id:"custom-"+Date.now(),title,done:false});
-input.value="";save();render();
-}
-document.getElementById("addTopic").addEventListener("click",addTopic);
-document.getElementById("newTopic").addEventListener("keydown",e=>{if(e.key==="Enter")addTopic();});
-document.getElementById("printRevision").addEventListener("click",()=>window.print());
+
+
+/* SEARCH AND FILTER EVENTS */
+
+document.getElementById("topicSearch").addEventListener(
+ "input",render
+);
+
+document.getElementById("statusFilter").addEventListener(
+ "change",render
+);
+
+document.getElementById("priorityFilter").addEventListener(
+ "change",render
+);
+
+
+/* COMPLETE ALL */
+
+document.getElementById("completeAll").addEventListener("click",()=>{
+
+ if(!topics.length){
+  alert("There are no topics to complete.");
+  return;
+ }
+
+ if(!confirm("Mark all revision topics as completed?")){
+  return;
+ }
+
+ topics = topics.map(topic=>({
+  ...topic,
+  done:true
+ }));
+
+ saveTopics();
+ render();
+
+});
+
+
+/* RESET PROGRESS */
+
 document.getElementById("resetRevision").addEventListener("click",()=>{
-if(!confirm("Reset all revision progress for this chapter?"))return;
-topics=topics.map(t=>({...t,done:false}));save();render();
+
+ if(!confirm("Reset completion and weak-topic status for all topics? Your topic names and revision dates will remain.")){
+  return;
+ }
+
+ topics = topics.map(topic=>({
+  ...topic,
+  done:false,
+  weak:false
+ }));
+
+ saveTopics();
+ render();
+
 });
-document.getElementById("themeToggle").addEventListener("click",()=>{
-const next=document.documentElement.dataset.theme==="light"?"dark":"light";
-document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
+
+
+/* PRINT */
+
+document.getElementById("printRevision").addEventListener("click",()=>{
+ window.print();
 });
-const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
+
+
+/* RECORD REVISION SESSION */
+
+document.getElementById("recordSession").addEventListener("click",()=>{
+
+ sessions += 1;
+
+ lastSessionDate = todayString();
+
+ saveSessions();
+
+ updateStats();
+
+ const button = document.getElementById("recordSession");
+
+ button.textContent = "✓ Session Recorded";
+
+ setTimeout(()=>{
+  button.textContent = "✓ Record Revision Session";
+ },1500);
+
+});
+
+
+/* INITIALISE */
+
+loadData();
 render();
+
 })();
 </script>
+
 </body>
 </html>
