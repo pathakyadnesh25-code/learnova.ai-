@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Test Result | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .result-page{max-width:1050px;margin:auto;padding:28px 18px 100px}
+    .result-hero{padding:28px;border-radius:21px;background:linear-gradient(125deg,#28104d,#5423a0);color:white}
+    .result-hero h1{margin:0 0 8px;font-size:clamp(27px,5vw,38px)}
+    .result-hero p{margin:0;color:#e5dafa;line-height:1.6}
+    .score-card{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;margin-top:20px;padding:24px;border:1px solid var(--line,#7774);border-radius:18px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .score-circle{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(#8b5cf6 var(--score-angle,0deg),rgba(139,92,246,.14) 0);position:relative}
+    .score-circle:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card-bg,#211535)}
+    .score-circle div{position:relative;text-align:center}
+    .score-circle strong{display:block;font-size:30px}
+    .score-circle small{opacity:.7}
+    .score-details h2{margin:0 0 8px}
+    .score-details p{opacity:.75;line-height:1.6}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .stat-card{padding:17px;border:1px solid var(--line,#7774);border-radius:15px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .stat-card strong{display:block;font-size:25px;margin-bottom:4px}
+    .stat-card span{font-size:13px;opacity:.7}
+    .result-section{margin-top:25px;padding:22px;border:1px solid var(--line,#7774);border-radius:17px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .result-section h2{margin:0 0 17px}
+    .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .result-btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:12px 17px;border-radius:11px;background:#8b5cf6;color:white;font-weight:750}
+    .result-btn.secondary{background:rgba(139,92,246,.15);color:inherit}
+    .result-note{font-size:13px;opacity:.7;line-height:1.6;margin-top:17px}
+    .result-error{text-align:center;padding:35px;border:1px solid var(--line,#7774);border-radius:17px;margin-top:25px}
+    @media(max-width:650px){.result-page{padding:18px 13px 90px}.score-card{grid-template-columns:1fr;text-align:center;padding:18px}.score-circle{width:145px;height:145px}.stat-grid{grid-template-columns:repeat(2,1fr)}.result-section{padding:16px}.result-actions .result-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="test-series.html">Test Series</a>
+      <a href="mock-tests.html">Mock Tests</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a class="header-cta" href="profile.html">Profile</a>
+  </header>
+
+  <main class="result-page">
+    <section class="result-hero">
+      <h1>Test Completed!</h1>
+      <p id="resultTestTitle">Your test result is ready.</p>
+    </section>
+
+    <div id="resultContent">
+      <section class="score-card">
+        <div class="score-circle" id="scoreCircle">
+          <div>
+            <strong id="percentage">0%</strong>
+            <small>Accuracy</small>
+          </div>
+        </div>
+        <div class="score-details">
+          <h2 id="scoreHeading">Your performance</h2>
+          <p id="scoreMessage">Review your result and understand your performance.</p>
+          <h2><span id="obtainedMarks">0</span> / <span id="maximumMarks">0</span> marks</h2>
+        </div>
+      </section>
+
+      <section class="stat-grid">
+        <div class="stat-card"><strong id="correctCount">0</strong><span>Correct answers</span></div>
+        <div class="stat-card"><strong id="incorrectCount">0</strong><span>Incorrect answers</span></div>
+        <div class="stat-card"><strong id="unansweredCount">0</strong><span>Unanswered</span></div>
+        <div class="stat-card"><strong id="attemptedCount">0</strong><span>Attempted</span></div>
+      </section>
+
+      <section class="result-section">
+        <h2>Performance summary</h2>
+        <p id="summaryText">Your performance summary will appear here.</p>
+        <div class="result-actions">
+          <a class="result-btn" id="analysisLink" href="test-analysis.html">View detailed analysis</a>
+          <a class="result-btn secondary" href="mock-tests.html">Attempt another test</a>
+          <a class="result-btn secondary" href="dashboard.html">Go to dashboard</a>
+        </div>
+      </section>
+
+      <p class="result-note">This is a browser-based demonstration result calculated from the sample questions. It is not an official examination score, percentile, rank or admission prediction. Results are not yet synced to your account.</p>
+    </div>
+
+    <div class="result-error" id="resultError" hidden>
+      <h2>Result not found</h2>
+      <p>There is no completed demo test result available in this browser.</p>
+      <a class="result-btn" href="test-series.html">Go to test series</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      let result = null;
+
+      try {
+        result = JSON.parse(localStorage.getItem("learnova_last_result") || "null");
+      } catch (error) {
+        result = null;
+      }
+
+      const requestedId = new URLSearchParams(location.search).get("attempt");
+
+      if (!result || result.status === "active" || (requestedId && result.id !== requestedId)) {
+        document.getElementById("resultContent").hidden = true;
+        document.getElementById("resultError").hidden = false;
+        return;
+      }
+
+      const total = Number(result.totalQuestions) || 0;
+      const correct = Number(result.correct) || 0;
+      const incorrect = Number(result.incorrect) || 0;
+      const unanswered = Number(result.unanswered) || 0;
+      const attempted = correct + incorrect;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const score = Number(result.score) || 0;
+      const maxMarks = Number(result.maxMarks) || total * 4;
+
+      document.getElementById("resultTestTitle").textContent = result.title || "Practice Test";
+      document.getElementById("percentage").textContent = accuracy + "%";
+      document.getElementById("obtainedMarks").textContent = score;
+      document.getElementById("maximumMarks").textContent = maxMarks;
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("incorrectCount").textContent = incorrect;
+      document.getElementById("unansweredCount").textContent = unanswered;
+      document.getElementById("attemptedCount").textContent = attempted;
+
+      const angle = Math.max(0, Math.min(360, accuracy * 3.6));
+      document.getElementById("scoreCircle").style.setProperty("--score-angle", angle + "deg");
+
+      let heading = "Keep practising!";
+      let message = "Review the questions you missed and continue building your understanding.";
+
+      if (accuracy >= 80) {
+        heading = "Excellent performance!";
+        message = "You answered a high proportion of attempted questions correctly. Keep up the consistent practice.";
+      } else if (accuracy >= 60) {
+        heading = "Good effort!";
+        message = "You have a good foundation. Review mistakes to improve further.";
+      } else if (accuracy >= 40) {
+        heading = "Keep improving!";
+        message = "Focus on concepts behind incorrect answers and practise those topics again.";
+      }
+
+      document.getElementById("scoreHeading").textContent = heading;
+      document.getElementById("scoreMessage").textContent = message;
+
+      document.getElementById("summaryText").textContent =
+        "You attempted " + attempted + " out of " + total +
+        " questions. You answered " + correct + " correctly and " +
+        incorrect + " incorrectly, while " + unanswered +
+        " questions remained unanswered. Your demo accuracy among attempted questions was " +
+        accuracy + "%. Your score was " + score + " out of " + maxMarks +
+        " using the sample marking scheme.";
+
+      document.getElementById("analysisLink").href =
+        "test-analysis.html?attempt=" + encodeURIComponent(result.id);
+    })();
+  </script>
+</body>
+</html>
