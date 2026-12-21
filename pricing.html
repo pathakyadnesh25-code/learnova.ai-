@@ -5,154 +5,380 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Explore proposed LEARNOVA.AI learning plans and pricing.">
-  <title>Pricing | LEARNOVA.AI</title>
+  <meta name="description" content="Explore LEARNOVA.AI proposed free, weekly, monthly, quarterly, half-yearly and annual learning plans.">
+  <title>Pricing & Plans | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .pricing-intro{text-align:center;max-width:760px;margin:0 auto 32px}
+    .pricing-note{font-size:.9rem;opacity:.78}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+    .pricing-card{display:flex;flex-direction:column;padding:25px;border:1px solid var(--border-color,rgba(255,255,255,.14));border-radius:20px;background:var(--card-bg,rgba(255,255,255,.035));position:relative;min-width:0}
+    .pricing-card.featured{border:1px solid #8b5cf6;box-shadow:0 10px 35px rgba(139,92,246,.12)}
+    .pricing-card h3{font-size:1.35rem;margin:10px 0}
+    .pricing-label{font-size:.75rem;font-weight:800;letter-spacing:1px;color:var(--accent-color,#a78bfa)}
+    .pricing-price{font-size:2.2rem;font-weight:850;letter-spacing:-1px;margin:14px 0 6px}
+    .pricing-price small{font-size:.85rem;font-weight:500;letter-spacing:0;opacity:.7}
+    .pricing-description{font-size:.9rem;line-height:1.6;min-height:48px;opacity:.8}
+    .pricing-card ul{padding-left:20px;margin:16px 0 24px;line-height:1.9;flex:1}
+    .pricing-card .button{width:100%;text-align:center;justify-content:center}
+    .pricing-ribbon{display:inline-block;width:max-content;padding:6px 11px;border-radius:20px;background:rgba(139,92,246,.16);color:var(--accent-color,#a78bfa);font-size:.75rem;font-weight:800;margin-bottom:10px}
+    .pricing-comparison{overflow-x:auto;border:1px solid var(--border-color,rgba(255,255,255,.14));border-radius:16px}
+    .pricing-comparison table{width:100%;border-collapse:collapse;min-width:680px}
+    .pricing-comparison th,.pricing-comparison td{padding:15px 17px;text-align:center;border-bottom:1px solid var(--border-color,rgba(255,255,255,.1))}
+    .pricing-comparison th:first-child,.pricing-comparison td:first-child{text-align:left}
+    .pricing-comparison th{background:rgba(139,92,246,.1)}
+    .pricing-comparison tr:last-child td{border-bottom:0}
+    .pricing-check{font-weight:800;color:#16a34a}
+    .pricing-pending{opacity:.65}
+    .pricing-policy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .policy-card{padding:20px;border:1px solid var(--border-color,rgba(255,255,255,.14));border-radius:16px}
+    .policy-card h3{margin:0 0 9px}
+    .policy-card p{margin:0;line-height:1.7;opacity:.82}
+    .pricing-faq details{padding:17px 0;border-bottom:1px solid var(--border-color,rgba(255,255,255,.13))}
+    .pricing-faq summary{cursor:pointer;font-weight:700}
+    .pricing-faq details p{line-height:1.7;opacity:.8;margin:12px 0 0}
+    @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.pricing-grid,.pricing-policy{grid-template-columns:1fr}.pricing-card{padding:21px}.pricing-price{font-size:2rem}}
+  </style>
 </head>
+
 <body>
 <div class="app-shell">
+
 <header class="site-header">
-  <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+  <a href="index.html" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-name">LEARNOVA<span>.AI</span></span>
+  </a>
+
   <nav class="desktop-nav">
-    <a href="index.html" class="nav-link">Home</a><a href="examinations.html" class="nav-link">Examinations</a>
-    <a href="courses.html" class="nav-link">Courses</a><a href="features.html" class="nav-link">Features</a>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="examinations.html" class="nav-link">Examinations</a>
+    <a href="courses.html" class="nav-link">Courses</a>
+    <a href="features.html" class="nav-link">Features</a>
     <a href="pricing.html" class="nav-link active">Pricing</a>
   </nav>
+
   <div class="header-actions">
-    <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
-    <a href="login.html" class="header-login">Log in</a><a href="signup.html" class="button button-primary header-signup">Get started</a>
-    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme">
+      <span id="themeIcon">☀</span>
+    </button>
+    <a href="login.html" class="header-login">Log in</a>
+    <a href="signup.html" class="button button-primary header-signup">Get started</a>
+    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation">
+      <span>☰</span>
+    </button>
   </div>
 </header>
+
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a>
-  <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a>
+  <a href="examinations.html">Examinations</a>
+  <a href="courses.html">Courses</a>
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main>
+
   <section class="page-hero">
-    <span class="section-kicker">SIMPLE AND TRANSPARENT</span>
-    <h1>Choose a plan for your <span class="gradient-text">goals.</span></h1>
-    <p>Explore the proposed LEARNOVA.AI subscription structure. Start with free learning and upgrade when paid plans become available.</p>
+    <span class="section-kicker">SIMPLE AND TRANSPARENT PRICING</span>
+    <h1>Invest in your <span class="gradient-text">learning.</span></h1>
+    <p>Choose a learning plan that matches your preparation timeline. Start with free access and explore the proposed premium plans.</p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <a href="#plans" class="button button-primary">Explore plans ↓</a>
+      <a href="courses.html" class="button button-secondary">Explore courses</a>
+    </div>
   </section>
 
   <div class="page-content">
-    <section class="page-section">
-      <div class="page-section-title"><h2>Proposed learning plans</h2><p>Indicative pricing for planning purposes. These plans are not currently purchasable.</p></div>
-      <div class="plan-grid">
-        <article class="plan-card">
-          <span class="plan-label">GET STARTED</span>
+
+    <section class="page-section" id="plans">
+      <div class="pricing-intro">
+        <span class="section-kicker">PROPOSED SUBSCRIPTIONS</span>
+        <h2>Choose your learning plan</h2>
+        <p class="pricing-note">The prices below are proposed prices in Indian Rupees. Subscriptions are not yet available for purchase.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <article class="pricing-card">
+          <span class="pricing-label">GET STARTED</span>
           <h3>Free</h3>
-          <div class="plan-price">₹0 <small>/ always</small></div>
-          <p>Explore the platform and begin your learning journey.</p>
+          <div class="pricing-price">₹0 <small>/ always</small></div>
+          <p class="pricing-description">Explore the platform and begin your learning journey.</p>
           <ul>
-            <li>Access to available free learning resources</li>
+            <li>Available free learning resources</li>
             <li>Selected practice questions</li>
-            <li>Basic learning dashboard</li>
-            <li>Limited platform features</li>
+            <li>Basic learning experience</li>
+            <li>Access to published content</li>
           </ul>
           <a href="signup.html" class="button button-secondary">Create free account</a>
         </article>
 
-        <article class="plan-card featured">
-          <span class="plan-label">SHORT-TERM ACCESS</span>
+        <article class="pricing-card featured">
+          <span class="pricing-ribbon">SHORT-TERM ACCESS</span>
+          <span class="pricing-label">WEEKLY PLAN</span>
           <h3>Weekly</h3>
-          <div class="plan-price">₹59 <small>/ 7 days</small></div>
-          <p>A short-term option for focused preparation.</p>
+          <div class="pricing-price">₹59 <small>/ 7 days</small></div>
+          <p class="pricing-description">A flexible option for focused short-term preparation.</p>
           <ul>
             <li>Proposed premium learning access</li>
             <li>Expanded practice resources</li>
-            <li>Progress tracking features</li>
-            <li>Plan access subject to final limits</li>
+            <li>Revision resources</li>
+            <li>Available progress features</li>
+            <li>Full-length mock not included</li>
           </ul>
-          <a href="contact.html" class="button button-primary">Plan not yet available</a>
+          <a href="#availability" class="button button-primary">Coming soon</a>
         </article>
 
-        <article class="plan-card">
-          <span class="plan-label">MONTHLY ACCESS</span>
+        <article class="pricing-card">
+          <span class="pricing-label">MONTHLY ACCESS</span>
           <h3>Monthly</h3>
-          <div class="plan-price">₹249 <small>/ month</small></div>
-          <p>For students following a regular study routine.</p>
+          <div class="pricing-price">₹249 <small>/ month</small></div>
+          <p class="pricing-description">For students following a regular study routine.</p>
           <ul>
             <li>Proposed premium learning access</li>
             <li>Expanded practice resources</li>
-            <li>Learning analytics</li>
-            <li>Plan access subject to final limits</li>
+            <li>Revision resources</li>
+            <li>Available progress features</li>
+            <li>Full-length mock not included</li>
           </ul>
-          <a href="contact.html" class="button button-secondary">Plan not yet available</a>
+          <a href="#availability" class="button button-secondary">Coming soon</a>
         </article>
 
-        <article class="plan-card">
-          <span class="plan-label">QUARTERLY ACCESS</span>
+        <article class="pricing-card">
+          <span class="pricing-label">QUARTERLY ACCESS</span>
           <h3>3 Months</h3>
-          <div class="plan-price">₹699 <small>/ 3 months</small></div>
-          <p>For consistent preparation over a longer period.</p>
+          <div class="pricing-price">₹699 <small>/ 3 months</small></div>
+          <p class="pricing-description">For consistent preparation over a longer period.</p>
           <ul>
             <li>Proposed premium learning access</li>
             <li>Practice and revision resources</li>
-            <li>Progress analytics</li>
-            <li>Final benefits to be confirmed</li>
+            <li>Available progress features</li>
+            <li>Longer preparation period</li>
+            <li>Full-length mock not included</li>
           </ul>
-          <a href="contact.html" class="button button-secondary">Plan not yet available</a>
+          <a href="#availability" class="button button-secondary">Coming soon</a>
         </article>
 
-        <article class="plan-card">
-          <span class="plan-label">HALF-YEAR ACCESS</span>
+        <article class="pricing-card">
+          <span class="pricing-label">HALF-YEAR ACCESS</span>
           <h3>6 Months</h3>
-          <div class="plan-price">₹1,299 <small>/ 6 months</small></div>
-          <p>For students planning a longer preparation cycle.</p>
+          <div class="pricing-price">₹1,299 <small>/ 6 months</small></div>
+          <p class="pricing-description">For students planning a longer preparation cycle.</p>
           <ul>
             <li>Proposed premium learning access</li>
             <li>Practice and revision resources</li>
-            <li>Progress analytics</li>
-            <li>Final benefits to be confirmed</li>
+            <li>Available progress features</li>
+            <li>Extended preparation period</li>
+            <li>Mock access subject to final policy</li>
           </ul>
-          <a href="contact.html" class="button button-secondary">Plan not yet available</a>
+          <a href="#availability" class="button button-secondary">Coming soon</a>
         </article>
 
-        <article class="plan-card">
-          <span class="plan-label">YEARLY ACCESS</span>
+        <article class="pricing-card">
+          <span class="pricing-ribbon">LONG-TERM PLAN</span>
+          <span class="pricing-label">ANNUAL ACCESS</span>
           <h3>Annual</h3>
-          <div class="plan-price">₹2,499 <small>/ year</small></div>
-          <p>For students who want a full year of structured learning.</p>
+          <div class="pricing-price">₹2,499 <small>/ year</small></div>
+          <p class="pricing-description">For students who want a full year of structured learning.</p>
           <ul>
             <li>Proposed annual premium access</li>
             <li>Extended learning resources</li>
-            <li>Progress and performance analytics</li>
-            <li>Full-length mock access subject to final policy</li>
+            <li>Available progress features</li>
+            <li>One full-length mock per student</li>
+            <li>Annual preparation access</li>
           </ul>
-          <a href="contact.html" class="button button-secondary">Plan not yet available</a>
+          <a href="#availability" class="button button-secondary">Coming soon</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-section-title">
+        <h2>Compare the proposed plans</h2>
+        <p>Understand the planned differences between subscription durations.</p>
+      </div>
+
+      <div class="pricing-comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free</th>
+              <th>Weekly</th>
+              <th>Monthly</th>
+              <th>3 Months</th>
+              <th>6 Months</th>
+              <th>Annual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Published free resources</td>
+              <td class="pricing-check">✓</td>
+              <td class="pricing-check">✓</td>
+              <td class="pricing-check">✓</td>
+              <td class="pricing-check">✓</td>
+              <td class="pricing-check">✓</td>
+              <td class="pricing-check">✓</td>
+            </tr>
+            <tr>
+              <td>Premium resources</td>
+              <td>Limited</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+            </tr>
+            <tr>
+              <td>Practice resources</td>
+              <td>Selected</td>
+              <td>Expanded</td>
+              <td>Expanded</td>
+              <td>Expanded</td>
+              <td>Expanded</td>
+              <td>Expanded</td>
+            </tr>
+            <tr>
+              <td>Progress features</td>
+              <td>Basic</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+              <td>Planned</td>
+            </tr>
+            <tr>
+              <td>Full-length mock test</td>
+              <td>Not included</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td>To be confirmed</td>
+              <td>1 per student</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pricing-note" style="margin-top:12px">Comparison represents the proposed plan structure. Final entitlements will be configured and published before subscriptions launch.</p>
+    </section>
+
+    <section class="page-section">
+      <div class="page-section-title">
+        <h2>Mock test access policy</h2>
+        <p>Full-length mock tests are treated separately from regular chapter practice.</p>
+      </div>
+
+      <div class="pricing-policy">
+        <article class="policy-card">
+          <h3>Regular practice</h3>
+          <p>Chapter practice and other published assessment resources will follow the access limits defined for each subscription plan.</p>
+        </article>
+        <article class="policy-card">
+          <h3>Full-length mock tests</h3>
+          <p>The proposed annual plan includes one full-length mock test per student. Weekly, monthly and three-month plans do not include this benefit. Other mock access rules will be published before launch.</p>
         </article>
       </div>
     </section>
 
-    <div class="info-panel">
-      <h3>Before subscriptions launch</h3>
-      <p>Final pricing, taxes, plan limits, cancellation terms, refunds, payment security and the exact features included in each plan will be confirmed before accepting payments. Do not make a payment through this page.</p>
+    <section class="page-section pricing-faq">
+      <div class="page-section-title">
+        <h2>Pricing questions</h2>
+        <p>Important information before subscriptions become available.</p>
+      </div>
+
+      <details>
+        <summary>Can I purchase a subscription now?</summary>
+        <p>No. The pricing page currently displays proposed plans only. Payment functionality has not been activated.</p>
+      </details>
+
+      <details>
+        <summary>Will free learning resources remain available?</summary>
+        <p>Published free resources are intended to remain accessible under the free experience. Exact limits and availability will be stated clearly when plans launch.</p>
+      </details>
+
+      <details>
+        <summary>Does every paid plan include full-length mock tests?</summary>
+        <p>No. Under the proposed policy, the annual plan includes one full-length mock test per student. Weekly, monthly and three-month plans do not include it.</p>
+      </details>
+
+      <details>
+        <summary>Will I be able to cancel my subscription?</summary>
+        <p>Cancellation, renewal, refund and subscription-management rules will be published before accepting payments.</p>
+      </details>
+
+      <details>
+        <summary>Are taxes included in the displayed prices?</summary>
+        <p>Final tax treatment and the total payable amount will be clearly displayed before any payment is accepted.</p>
+      </details>
+    </section>
+
+    <div class="info-panel" id="availability">
+      <h3>Subscriptions are not yet available</h3>
+      <p>All prices and benefits on this page are proposed. Before launch, LEARNOVA.AI will implement secure payments, subscription verification, renewal management, cancellation rules, refund policies, tax disclosures and access controls. Do not make payments or share payment information through this page.</p>
     </div>
 
     <div class="page-cta">
-      <h2>Start with the free experience.</h2>
-      <p>Explore available learning resources while the platform is being developed.</p>
-      <a href="signup.html" class="button button-primary">Create an account →</a>
+      <h2>Start exploring LEARNOVA.AI.</h2>
+      <p>Discover the examinations, subjects and learning resources currently available.</p>
+      <a href="examinations.html" class="button button-primary">Explore examinations →</a>
     </div>
+
   </div>
 </main>
 
 <footer class="site-footer section-container">
   <div class="footer-main">
-    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      </a>
+      <p>A new era of learning.</p>
+    </div>
+
     <div class="footer-links">
-      <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
-      <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
-      <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+      <div>
+        <strong>Explore</strong>
+        <a href="examinations.html">Examinations</a>
+        <a href="courses.html">Courses</a>
+        <a href="features.html">Features</a>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+      </div>
+      <div>
+        <strong>Account</strong>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+    <span>Learn smarter. Achieve more.</span>
+  </div>
 </footer>
+
 <nav class="mobile-bottom-nav" aria-label="Student navigation">
-  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a><a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a><a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a><a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a><a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
+  <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
+  <a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a>
+  <a href="test-series.html" class="bottom-nav-item"><span>◎</span><small>Tests</small></a>
+  <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
+  <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
 </nav>
+
 </div>
 <script src="script.js"></script>
 </body>
