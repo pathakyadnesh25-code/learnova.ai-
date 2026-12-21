@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090719">
+  <meta name="description" content="Your LEARNOVA.AI student dashboard.">
+  <title>My Dashboard | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-page{max-width:1180px;margin:auto;padding:28px 18px 100px}
+    .student-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:25px}
+    .student-top h1{margin:0 0 6px;font-size:clamp(25px,5vw,34px)}
+    .student-top p{margin:0;color:var(--muted)}
+    .student-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}
+    .student-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}
+    .student-card h3{margin:0 0 9px;font-size:16px}
+    .stat-number{font-size:27px;font-weight:800;margin:8px 0}
+    .muted{color:var(--muted);font-size:13px}
+    .dashboard-columns{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+    .progress-track{height:9px;border-radius:20px;background:var(--surface-2);overflow:hidden;margin:10px 0}
+    .progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8b5cf6,#c084fc)}
+    .quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .quick-link{display:block;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--text);text-decoration:none;background:var(--surface-2)}
+    .quick-link strong{display:block;margin-bottom:5px}
+    .continue-item{padding:14px 0;border-bottom:1px solid var(--line)}
+    .continue-item:last-child{border-bottom:0}
+    .student-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:12px;background:var(--primary);color:white;text-decoration:none;font-weight:700}
+    .student-button.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+    .student-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+    .student-nav a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface-2);font-size:13px}
+    .student-nav a.active{background:var(--primary);color:white}
+    .notice{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin:16px 0;color:var(--muted);font-size:13px}
+    @media(max-width:800px){.student-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}}
+    @media(max-width:480px){.student-page{padding:20px 13px 100px}.student-card{padding:15px}.quick-links{grid-template-columns:1fr}.stat-number{font-size:24px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+      <a class="header-cta" href="profile.html">My Profile</a>
+    </div>
+  </header>
+
+  <main class="student-page">
+    <nav class="student-nav" aria-label="Student navigation">
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="my-courses.html">My Courses</a>
+      <a href="my-progress.html">My Progress</a>
+      <a href="study-planner.html">Study Planner</a>
+      <a href="bookmarks.html">Bookmarks</a>
+      <a href="my-tests.html">My Tests</a>
+    </nav>
+
+    <section class="student-top">
+      <div>
+        <h1>Welcome to your dashboard 👋</h1>
+        <p>Your learning journey starts here. Keep learning, keep improving.</p>
+      </div>
+      <a class="student-button" href="examinations.html">Explore examinations</a>
+    </section>
+
+    <div class="notice">
+      <strong>Demo dashboard:</strong> These figures are sample values. Your personal learning data will appear after account and database integration.
+    </div>
+
+    <section class="student-grid" aria-label="Learning statistics">
+      <article class="student-card">
+        <div class="muted">Study time this week</div>
+        <div class="stat-number">08h 25m</div>
+        <div class="muted">Sample activity</div>
+      </article>
+      <article class="student-card">
+        <div class="muted">Chapters completed</div>
+        <div class="stat-number">12</div>
+        <div class="muted">Across your courses</div>
+      </article>
+      <article class="student-card">
+        <div class="muted">Questions practiced</div>
+        <div class="stat-number">245</div>
+        <div class="muted">Practice activity</div>
+      </article>
+      <article class="student-card">
+        <div class="muted">Current study streak</div>
+        <div class="stat-number">4 days</div>
+        <div class="muted">Sample streak</div>
+      </article>
+    </section>
+
+    <section class="dashboard-columns">
+      <div>
+        <article class="student-card">
+          <h3>Continue learning</h3>
+          <p class="muted">Pick up where you left off.</p>
+          <div class="continue-item">
+            <strong>Physics — Units and Measurements</strong>
+            <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+            <div class="muted">Sample progress: 65%</div>
+            <p><a class="student-button secondary" href="chapter-learning.html">Continue chapter</a></p>
+          </div>
+          <div class="continue-item">
+            <strong>Mathematics — Sets</strong>
+            <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
+            <div class="muted">Sample progress: 35%</div>
+            <p><a class="student-button secondary" href="chapters.html">Explore chapters</a></p>
+          </div>
+        </article>
+
+        <article class="student-card" style="margin-top:18px">
+          <h3>Weekly learning goal</h3>
+          <div class="stat-number">8.5 / 14 hours</div>
+          <div class="progress-track"><div class="progress-fill" style="width:61%"></div></div>
+          <p class="muted">Sample goal completion: 61%</p>
+          <a href="study-planner.html" class="student-button secondary">Open study planner</a>
+        </article>
+      </div>
+
+      <div>
+        <article class="student-card">
+          <h3>Quick access</h3>
+          <div class="quick-links">
+            <a class="quick-link" href="my-courses.html"><strong>📚 My Courses</strong><span class="muted">Your enrolled courses</span></a>
+            <a class="quick-link" href="practice.html"><strong>✍️ Practice</strong><span class="muted">Improve your skills</span></a>
+            <a class="quick-link" href="mock-tests.html"><strong>📝 Mock Tests</strong><span class="muted">Test your preparation</span></a>
+            <a class="quick-link" href="my-progress.html"><strong>📊 Progress</strong><span class="muted">Review your performance</span></a>
+            <a class="quick-link" href="bookmarks.html"><strong>🔖 Bookmarks</strong><span class="muted">Saved learning material</span></a>
+            <a class="quick-link" href="profile.html"><strong>👤 Profile</strong><span class="muted">Your account details</span></a>
+          </div>
+        </article>
+
+        <article class="student-card" style="margin-top:18px">
+          <h3>Upcoming study plan</h3>
+          <div class="continue-item">
+            <strong>Physics revision</strong>
+            <div class="muted">Today · 45 minutes</div>
+          </div>
+          <div class="continue-item">
+            <strong>Mathematics practice</strong>
+            <div class="muted">Today · 60 minutes</div>
+          </div>
+          <p><a href="study-planner.html">View full planner →</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html" aria-current="page">⌂<span>Home</span></a>
+    <a href="my-courses.html">▤<span>Learn</span></a>
+    <a href="my-tests.html">✎<span>Tests</span></a>
+    <a href="my-progress.html">▥<span>Progress</span></a>
+    <a href="profile.html">◉<span>Profile</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
