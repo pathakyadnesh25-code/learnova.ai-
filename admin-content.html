@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b25">
+  <meta name="description" content="LEARNOVA.AI admin content management">
+  <title>Manage Content | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-page{max-width:1200px;margin:auto;padding:28px 18px 60px;color:var(--text,#f5f1ff)}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+    .admin-top h1{margin:0 0 7px;font-size:clamp(25px,4vw,34px)}
+    .admin-muted{color:var(--muted,#aaa1bd);font-size:14px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-btn{border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 15px;background:rgba(255,255,255,.07);color:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .admin-btn.primary{background:linear-gradient(120deg,#8655ed,#6135c5);border-color:transparent;color:white}
+    .admin-btn.danger{color:#ffb7c0;border-color:rgba(255,100,120,.35)}
+    .admin-btn:hover{filter:brightness(1.13)}
+    .admin-notice{padding:13px 15px;border:1px solid rgba(190,155,255,.25);background:rgba(130,80,220,.11);border-radius:12px;margin-bottom:20px;font-size:13px;line-height:1.6}
+    .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+    .admin-stat,.admin-panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:17px;padding:18px}
+    .admin-stat span{display:block;color:var(--muted,#aaa1bd);font-size:13px}
+    .admin-stat strong{display:block;font-size:27px;margin-top:8px}
+    .admin-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:18px;align-items:start}
+    .admin-panel h2{font-size:19px;margin:0 0 16px}
+    .admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+    .admin-input,.admin-select,.admin-textarea{width:100%;background:rgba(12,8,28,.75);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;color:inherit;font:inherit;outline:none;min-width:0}
+    .admin-input:focus,.admin-select:focus,.admin-textarea:focus{border-color:#a47aff;box-shadow:0 0 0 3px rgba(164,122,255,.12)}
+    .admin-toolbar .admin-input{flex:1;min-width:170px}
+    .admin-toolbar .admin-select{width:auto;min-width:140px}
+    .admin-table-wrap{overflow-x:auto}
+    .admin-table{width:100%;border-collapse:collapse;min-width:570px;font-size:13px}
+    .admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.09);vertical-align:middle}
+    .admin-table th{color:var(--muted,#aaa1bd);font-weight:600}
+    .admin-table td:first-child{font-weight:650}
+    .admin-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(150,110,255,.14);color:#cdbaff;font-size:11px}
+    .admin-tag.draft{background:rgba(255,190,80,.12);color:#ffd18b}
+    .admin-row-actions{display:flex;gap:6px}
+    .admin-row-actions button{padding:6px 9px;font-size:11px}
+    .admin-form{display:grid;gap:12px}
+    .admin-field label{display:block;font-size:13px;margin-bottom:6px;color:#d7cfea}
+    .admin-textarea{min-height:95px;resize:vertical}
+    .admin-empty{text-align:center;padding:25px;color:var(--muted,#aaa1bd)}
+    .admin-footer{margin-top:18px;color:var(--muted,#aaa1bd);font-size:12px;line-height:1.6}
+    @media(max-width:850px){.admin-layout{grid-template-columns:1fr}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.admin-page{padding:20px 12px 45px}.admin-stats{gap:9px}.admin-stat{padding:13px}.admin-stat strong{font-size:23px}.admin-panel{padding:14px}.admin-actions{width:100%}.admin-actions .admin-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <main class="admin-page">
+    <div class="admin-top">
+      <div>
+        <p class="admin-muted">LEARNOVA.AI / ADMIN</p>
+        <h1>Content Management</h1>
+        <p class="admin-muted">Organise and review your learning resources.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="admin-btn" href="admin-dashboard.html">← Dashboard</a>
+        <a class="admin-btn" href="index.html">View website</a>
+      </div>
+    </div>
+
+    <div class="admin-notice">
+      <strong>Demo administration screen:</strong> Records on this page are sample data or saved in this browser only. No content is published to students, and no server-side admin permissions are active yet. Secure database integration will be configured in Batch 8.
+    </div>
+
+    <section class="admin-stats">
+      <div class="admin-stat"><span>Total resources</span><strong id="totalCount">0</strong></div>
+      <div class="admin-stat"><span>Published</span><strong id="publishedCount">0</strong></div>
+      <div class="admin-stat"><span>Drafts</span><strong id="draftCount">0</strong></div>
+      <div class="admin-stat"><span>Categories</span><strong>6</strong></div>
+    </section>
+
+    <div class="admin-layout">
+      <section class="admin-panel">
+        <h2>Learning resources</h2>
+        <div class="admin-toolbar">
+          <input class="admin-input" id="searchContent" type="search" placeholder="Search title, exam or subject...">
+          <select class="admin-select" id="filterType" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="Notes">Notes</option>
+            <option value="Formulas">Formulas</option>
+            <option value="Practice">Practice</option>
+            <option value="PYQ">PYQ</option>
+            <option value="Video">Video</option>
+            <option value="Revision">Revision</option>
+          </select>
+          <select class="admin-select" id="filterStatus" aria-label="Filter by status">
+            <option value="all">All status</option>
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Resource</th><th>Exam / Subject</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="contentRows"></tbody>
+          </table>
+        </div>
+        <p class="admin-footer">Sample resources are provided to preview the interface. Verify educational material before publishing it to students.</p>
+      </section>
+
+      <section class="admin-panel">
+        <h2 id="formHeading">Add a resource</h2>
+        <form class="admin-form" id="contentForm">
+          <input type="hidden" id="contentId">
+          <div class="admin-field">
+            <label for="contentTitle">Resource title *</label>
+            <input class="admin-input" id="contentTitle" required maxlength="120" placeholder="e.g. Laws of Motion - Complete Notes">
+          </div>
+          <div class="admin-field">
+            <label for="contentExam">Examination *</label>
+            <select class="admin-select" id="contentExam" required>
+              <option value="">Select examination</option>
+              <option>JEE Main</option>
+              <option>JEE Advanced</option>
+              <option>NEET UG</option>
+              <option>MHT CET PCM</option>
+              <option>MHT CET PCB</option>
+              <option>CBSE</option>
+              <option>ICSE</option>
+              <option>Maharashtra Board</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="contentSubject">Subject *</label>
+            <select class="admin-select" id="contentSubject" required>
+              <option value="">Select subject</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Mathematics</option>
+              <option>Biology</option>
+              <option>Science</option>
+              <option>English</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="contentType">Resource type *</label>
+            <select class="admin-select" id="contentType" required>
+              <option>Notes</option>
+              <option>Formulas</option>
+              <option>Practice</option>
+              <option>PYQ</option>
+              <option>Video</option>
+              <option>Revision</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="contentChapter">Chapter / topic</label>
+            <input class="admin-input" id="contentChapter" maxlength="120" placeholder="e.g. Laws of Motion">
+          </div>
+          <div class="admin-field">
+            <label for="contentDescription">Description</label>
+            <textarea class="admin-textarea" id="contentDescription" maxlength="500" placeholder="Short description of this resource"></textarea>
+          </div>
+          <div class="admin-field">
+            <label for="contentStatus">Status</label>
+            <select class="admin-select" id="contentStatus">
+              <option>Draft</option>
+              <option>Published</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-btn primary" type="submit" id="saveContentBtn">Save resource</button>
+            <button class="admin-btn" type="button" id="resetContentBtn">Clear</button>
+          </div>
+        </form>
+        <p class="admin-footer">This form creates a local demo record. It does not upload files, create a database record or publish live content.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "learnova_admin_content_demo_v1";
+
+    const sampleContent = [
+      {id:"demo-1",title:"Units and Measurements",exam:"JEE Main",subject:"Physics",type:"Notes",chapter:"Units and Measurements",description:"Sample chapter notes.",status:"Published"},
+      {id:"demo-2",title:"Chemical Bonding Formula Sheet",exam:"NEET UG",subject:"Chemistry",type:"Formulas",chapter:"Chemical Bonding",description:"Sample formula resource.",status:"Published"},
+      {id:"demo-3",title:"Limits and Derivatives Practice",exam:"MHT CET PCM",subject:"Mathematics",type:"Practice",chapter:"Calculus",description:"Sample practice questions.",status:"Draft"},
+      {id:"demo-4",title:"Human Physiology Revision",exam:"NEET UG",subject:"Biology",type:"Revision",chapter:"Human Physiology",description:"Sample revision notes.",status:"Draft"},
+      {id:"demo-5",title:"Previous Year Questions - Motion",exam:"JEE Advanced",subject:"Physics",type:"PYQ",chapter:"Motion",description:"Placeholder for verified PYQs.",status:"Draft"}
+    ];
+
+    let contentItems = loadContent();
+
+    function loadContent() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : sampleContent.slice();
+      } catch (error) {
+        return sampleContent.slice();
+      }
+    }
+
+    function persistContent() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(contentItems));
+      } catch (error) {
+        alert("Could not save this demo data in your browser.");
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[char]);
+    }
+
+    function renderContent() {
+      const query = document.getElementById("searchContent").value.trim().toLowerCase();
+      const type = document.getElementById("filterType").value;
+      const status = document.getElementById("filterStatus").value;
+
+      const filtered = contentItems.filter(item => {
+        const searchable = [item.title,item.exam,item.subject,item.chapter,item.type].join(" ").toLowerCase();
+        return searchable.includes(query) &&
+          (type === "all" || item.type === type) &&
+          (status === "all" || item.status === status);
+      });
+
+      document.getElementById("totalCount").textContent = contentItems.length;
+      document.getElementById("publishedCount").textContent = contentItems.filter(x => x.status === "Published").length;
+      document.getElementById("draftCount").textContent = contentItems.filter(x => x.status === "Draft").length;
+
+      const tbody = document.getElementById("contentRows");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="admin-empty">No matching resources found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td>${escapeHTML(item.title)}</td>
+          <td>${escapeHTML(item.exam)}<br><span class="admin-muted">${escapeHTML(item.subject)}</span></td>
+          <td>${escapeHTML(item.type)}</td>
+          <td><span class="admin-tag ${item.status === "Draft" ? "draft" : ""}">${escapeHTML(item.status)}</span></td>
+          <td>
+            <div class="admin-row-actions">
+              <button class="admin-btn" type="button" data-edit="${escapeHTML(item.id)}">Edit</button>
+              <button class="admin-btn danger" type="button" data-delete="${escapeHTML(item.id)}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function resetForm() {
+      document.getElementById("contentForm").reset();
+      document.getElementById("contentId").value = "";
+      document.getElementById("formHeading").textContent = "Add a resource";
+      document.getElementById("saveContentBtn").textContent = "Save resource";
+    }
+
+    function editContent(id) {
+      const item = contentItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("contentId").value = item.id;
+      document.getElementById("contentTitle").value = item.title;
+      document.getElementById("contentExam").value = item.exam;
+      document.getElementById("contentSubject").value = item.subject;
+      document.getElementById("contentType").value = item.type;
+      document.getElementById("contentChapter").value = item.chapter || "";
+      document.getElementById("contentDescription").value = item.description || "";
+      document.getElementById("contentStatus").value = item.status;
+      document.getElementById("formHeading").textContent = "Edit resource";
+      document.getElementById("saveContentBtn").textContent = "Update resource";
+      document.getElementById("contentTitle").focus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    document.getElementById("contentForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const id = document.getElementById("contentId").value;
+      const item = {
+        id: id || "local-" + Date.now(),
+        title: document.getElementById("contentTitle").value.trim(),
+        exam: document.getElementById("contentExam").value,
+        subject: document.getElementById("contentSubject").value,
+        type: document.getElementById("contentType").value,
+        chapter: document.getElementById("contentChapter").value.trim(),
+        description: document.getElementById("contentDescription").value.trim(),
+        status: document.getElementById("contentStatus").value
+      };
+
+      if (!item.title || !item.exam || !item.subject) {
+        alert("Please complete all required fields.");
+        return;
+      }
+
+      if (id) {
+        contentItems = contentItems.map(old => old.id === id ? item : old);
+      } else {
+        contentItems.unshift(item);
+      }
+
+      persistContent();
+      renderContent();
+      resetForm();
+      alert("Demo resource saved in this browser.");
+    });
+
+    document.getElementById("contentRows").addEventListener("click", event => {
+      const editButton = event.target.closest("[data-edit]");
+      const deleteButton = event.target.closest("[data-delete]");
+
+      if (editButton) editContent(editButton.dataset.edit);
+
+      if (deleteButton) {
+        const id = deleteButton.dataset.delete;
+        if (!confirm("Delete this demo resource from this browser?")) return;
+        contentItems = contentItems.filter(item => item.id !== id);
+        persistContent();
+        renderContent();
+      }
+    });
+
+    document.getElementById("searchContent").addEventListener("input", renderContent);
+    document.getElementById("filterType").addEventListener("change", renderContent);
+    document.getElementById("filterStatus").addEventListener("change", renderContent);
+    document.getElementById("resetContentBtn").addEventListener("click", resetForm);
+
+    renderContent();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
