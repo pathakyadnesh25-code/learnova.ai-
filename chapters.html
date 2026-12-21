@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Explore subject chapters and learning resources on LEARNOVA.AI.">
+  <title>Chapters | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learning-page{padding:32px 0 110px}
+    .page-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25);margin-bottom:22px}
+    .page-hero h1{font-size:clamp(26px,5vw,38px);margin:8px 0}
+    .page-hero p{opacity:.75;margin:0}
+    .breadcrumb{font-size:13px;opacity:.7;margin-bottom:10px}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+    .toolbar input,.toolbar select{flex:1;min-width:150px;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
+    .chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .chapter-card{padding:18px;border:1px solid rgba(168,85,247,.22);border-radius:17px;background:rgba(255,255,255,.035)}
+    .chapter-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .chapter-number{font-size:12px;color:#C4A7FF;background:rgba(113,56,216,.17);padding:6px 9px;border-radius:20px}
+    .chapter-card h3{font-size:17px;margin:14px 0 7px}
+    .chapter-card p{font-size:13px;opacity:.72;min-height:36px}
+    .chapter-resources{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+    .resource-tag{font-size:11px;padding:5px 8px;border-radius:20px;background:rgba(98,229,255,.09);color:#8DEBFF}
+    .chapter-card .btn{margin-top:8px}
+    .empty-state{display:none;padding:25px;text-align:center;opacity:.7}
+    .mobile-learning-nav{display:none}
+    @media(max-width:700px){.learning-page{padding-top:18px}.toolbar{display:grid;grid-template-columns:1fr}.chapter-list{grid-template-columns:1fr}.mobile-learning-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25);backdrop-filter:blur(15px)}.mobile-learning-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-learning-nav span{display:block;font-size:19px;margin-bottom:3px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="subjects.html">All Subjects</a>
+      <button class="btn btn-secondary" id="themeToggle" type="button">☼</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="container learning-page">
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="subjects.html">Subjects</a> / Chapters</div>
+    <p style="color:#C4A7FF;font-weight:700">YOUR COURSE CONTENT</p>
+    <h1 id="pageTitle">Explore Chapters</h1>
+    <p id="pageSubtitle">Choose a chapter and continue learning.</p>
+  </section>
+
+  <div class="toolbar">
+    <input type="search" id="chapterSearch" placeholder="Search chapters...">
+    <select id="sortChapters" aria-label="Sort chapters">
+      <option value="default">Default chapter order</option>
+      <option value="az">Name: A to Z</option>
+      <option value="za">Name: Z to A</option>
+    </select>
+  </div>
+
+  <div class="chapter-list" id="chapterList"></div>
+  <p class="empty-state" id="emptyState">No chapters match your search.</p>
+
+  <p style="font-size:12px;opacity:.65;margin-top:22px">Note: The chapter list currently contains sample entries. The complete syllabus and verified chapter mapping will be connected through the content database.</p>
+</main>
+
+<nav class="mobile-learning-nav" aria-label="Mobile navigation">
+  <a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+</nav>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<script src="script.js" defer></script>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  const exam=params.get("exam")||"jee-main";
+  const subject=params.get("subject")||"Physics";
+  const examNames={
+    "jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG",
+    "mht-cet-pcm":"MHT-CET PCM","mht-cet-pcb":"MHT-CET PCB",
+    "maharashtra-8":"Maharashtra Board Standard 8","maharashtra-9":"Maharashtra Board Standard 9","maharashtra-10":"Maharashtra Board Standard 10",
+    "cbse-8":"CBSE Class 8","cbse-9":"CBSE Class 9","cbse-10":"CBSE Class 10",
+    "icse-8":"ICSE Class 8","icse-9":"ICSE Class 9","icse-10":"ICSE Class 10"
+  };
+  document.getElementById("pageTitle").textContent=subject==="All"?"Explore "+(examNames[exam]||exam)+" Subjects":subject+" Chapters";
+  document.getElementById("pageSubtitle").textContent=(examNames[exam]||exam)+" · "+subject+" · Select a chapter to open its learning resources.";
+
+  const commonPhysics=[
+    ["Units and Measurements","Physical quantities, SI units, dimensions and measurement."],
+    ["Motion in a Straight Line","Position, displacement, velocity and acceleration."],
+    ["Motion in a Plane","Vectors and two-dimensional motion."],
+    ["Laws of Motion","Force, inertia, friction and Newton's laws."],
+    ["Work, Energy and Power","Work-energy theorem, power and conservation of energy."],
+    ["System of Particles and Rotational Motion","Centre of mass, torque and angular momentum."],
+    ["Gravitation","Universal law of gravitation and satellite motion."],
+    ["Mechanical Properties of Solids","Stress, strain and elastic behaviour."],
+    ["Mechanical Properties of Fluids","Pressure, buoyancy and fluid flow."],
+    ["Thermal Properties of Matter","Heat, temperature and thermal expansion."],
+    ["Thermodynamics","Laws of thermodynamics and heat engines."],
+    ["Kinetic Theory","Molecular motion and gas behaviour."],
+    ["Oscillations","Simple harmonic motion."],
+    ["Waves","Wave motion, sound and superposition."]
+  ];
+  const commonChemistry=[
+    ["Some Basic Concepts of Chemistry","Mole concept, atomic and molecular masses."],
+    ["Structure of Atom","Atomic models, quantum numbers and electronic configuration."],
+    ["Classification of Elements and Periodicity","Periodic trends and element properties."],
+    ["Chemical Bonding and Molecular Structure","Ionic, covalent bonding and molecular geometry."],
+    ["States of Matter","Gas laws and molecular behaviour."],
+    ["Thermodynamics","Enthalpy, entropy and Gibbs energy."],
+    ["Equilibrium","Chemical and ionic equilibrium."],
+    ["Redox Reactions","Oxidation number and redox balancing."],
+    ["Organic Chemistry: Basic Principles","Nomenclature, isomerism and reaction basics."],
+    ["Hydrocarbons","Alkanes, alkenes, alkynes and aromatic compounds."]
+  ];
+  const commonMaths=[
+    ["Sets","Set notation, operations and Venn diagrams."],
+    ["Relations and Functions","Types of relations and functions."],
+    ["Trigonometric Functions","Identities, equations and graphs."],
+    ["Complex Numbers","Algebra of complex numbers and Argand plane."],
+    ["Quadratic Equations","Roots, nature of roots and applications."],
+    ["Sequences and Series","Arithmetic and geometric progressions."],
+    ["Permutations and Combinations","Counting principles and arrangements."],
+    ["Binomial Theorem","Expansion and general term."],
+    ["Straight Lines","Slope, equations and distance."],
+    ["Conic Sections","Circle, parabola, ellipse and hyperbola."],
+    ["Limits and Derivatives","Limits, continuity and differentiation."],
+    ["Integrals","Indefinite and definite integration."],
+    ["Differential Equations","Formation and solution of differential equations."],
+    ["Probability","Events, probability rules and distributions."]
+  ];
+  const commonBiology=[
+    ["The Living World","Characteristics of living organisms and taxonomy."],
+    ["Biological Classification","Kingdoms and classification systems."],
+    ["Plant Kingdom","Algae, bryophytes, pteridophytes and seed plants."],
+    ["Animal Kingdom","Animal classification and body organisation."],
+    ["Morphology of Flowering Plants","Root, stem, leaf, flower, fruit and seed."],
+    ["Anatomy of Flowering Plants","Plant tissues and internal structure."],
+    ["Cell: The Unit of Life","Cell structure and organelles."],
+    ["Biomolecules","Carbohydrates, proteins, lipids and nucleic acids."],
+    ["Cell Cycle and Cell Division","Mitosis and meiosis."],
+    ["Human Physiology","Major systems and their functions."]
+  ];
+  const classChapters=[
+    ["Mathematics","Number systems, algebra, geometry and data handling."],
+    ["Science","Core concepts in physics, chemistry and biology."],
+    ["Social Science","History, geography, civics and economics."],
+    ["English","Reading, writing, grammar and literature."],
+    ["Languages","Language learning and communication."]
+  ];
+  let chapters=subject.toLowerCase().includes("physics")?commonPhysics:
+    subject.toLowerCase().includes("chemistry")?commonChemistry:
+    subject.toLowerCase().includes("math")?commonMaths:
+    subject.toLowerCase().includes("biology")?commonBiology:
+    subject==="All"?classChapters:classChapters;
+
+  if(exam==="neet-ug"&&subject==="Biology"){
+    chapters=[...commonBiology,["Plant Physiology","Transport, nutrition and growth in plants."],["Human Reproduction","Reproductive systems and development."],["Genetics and Evolution","Inheritance, molecular basis and evolution."],["Biology and Human Welfare","Health, disease and microbes."],["Ecology and Environment","Organisms, populations, ecosystems and biodiversity."]];
+  }
+
+  const list=document.getElementById("chapterList");
+  function render(){
+    const query=document.getElementById("chapterSearch").value.toLowerCase().trim();
+    const sort=document.getElementById("sortChapters").value;
+    let items=chapters.map((item,index)=>({name:item[0],desc:item[1],number:index+1}));
+    if(sort==="az")items.sort((a,b)=>a.name.localeCompare(b.name));
+    if(sort==="za")items.sort((a,b)=>b.name.localeCompare(a.name));
+    items=items.filter(item=>(item.name+" "+item.desc).toLowerCase().includes(query));
+    list.innerHTML="";
+    items.forEach(item=>{
+      const card=document.createElement("article");
+      card.className="chapter-card";
+      const url="chapter-learning.html?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject)+"&chapter="+encodeURIComponent(item.name)+"&number="+item.number;
+      card.innerHTML='<div class="chapter-top"><span class="chapter-number">CHAPTER '+item.number+'</span><span style="font-size:12px;opacity:.65">Learning unit</span></div><h3></h3><p></p><div class="chapter-resources"><span class="resource-tag">Notes</span><span class="resource-tag">Formulas</span><span class="resource-tag">Practice</span></div><a class="btn btn-primary" style="display:inline-block;text-decoration:none" href="'+url+'">Start Learning →</a>';
+      card.querySelector("h3").textContent=item.name;
+      card.querySelector("p").textContent=item.desc;
+      list.appendChild(card);
+    });
+    document.getElementById("emptyState").style.display=items.length?"none":"block";
+  }
+  document.getElementById("chapterSearch").addEventListener("input",render);
+  document.getElementById("sortChapters").addEventListener("change",render);
+  render();
+
+  document.getElementById("themeToggle").addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem("learnova_theme",next);
+  });
+  const saved=localStorage.getItem("learnova_theme");
+  if(saved)document.documentElement.dataset.theme=saved;
+})();
+</script>
+</body>
+</html>
