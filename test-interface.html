@@ -5,402 +5,1199 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#160d2b">
+  <meta name="description" content="Attempt your LEARNOVA.AI online mock test.">
   <title>Live Test | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    *{box-sizing:border-box}
-    .exam-page{max-width:1250px;margin:auto;padding:16px 16px 40px}
-    .exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border:1px solid var(--line,#7774);border-radius:15px;background:var(--card-bg,rgba(120,90,170,.08));margin-bottom:15px}
-    .exam-title{font-weight:800;font-size:17px}
-    .exam-subtitle{font-size:12px;opacity:.7;margin-top:4px}
-    .exam-timer{padding:10px 15px;border-radius:12px;background:rgba(139,92,246,.15);font-weight:800;font-size:19px;white-space:nowrap}
-    .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-    .question-panel,.palette-panel{border:1px solid var(--line,#7774);border-radius:16px;background:var(--card-bg,rgba(120,90,170,.08));padding:20px}
-    .question-header{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line,#7774);padding-bottom:14px;margin-bottom:20px}
-    .question-number{font-weight:800}
-    .question-subject{font-size:12px;padding:6px 10px;border-radius:20px;background:rgba(139,92,246,.15)}
-    .question-text{font-size:19px;line-height:1.7;font-weight:650;margin-bottom:20px}
-    .options{display:grid;gap:11px}
-    .option{display:flex;gap:12px;align-items:center;border:1px solid var(--line,#7774);border-radius:12px;padding:13px;cursor:pointer;transition:.15s}
-    .option:hover{border-color:#8b5cf6;background:rgba(139,92,246,.08)}
-    .option.selected{border-color:#8b5cf6;background:rgba(139,92,246,.18)}
-    .option input{accent-color:#8b5cf6;width:18px;height:18px;flex-shrink:0}
-    .option span{line-height:1.5}
-    .question-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
-    .exam-btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
-    .exam-btn.primary{background:#8b5cf6;color:white}
-    .exam-btn.secondary{background:rgba(139,92,246,.14);color:inherit}
-    .exam-btn.danger{background:rgba(239,68,68,.14);color:inherit}
-    .exam-btn:disabled{opacity:.4;cursor:not-allowed}
-    .palette-title{font-size:18px;margin:0 0 15px}
-    .palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-    .palette-number{aspect-ratio:1;border:1px solid var(--line,#7774);border-radius:9px;background:transparent;color:inherit;font-weight:750;cursor:pointer}
-    .palette-number.current{outline:2px solid #8b5cf6;outline-offset:2px}
-    .palette-number.answered{background:#16a36a;color:white;border-color:#16a36a}
-    .palette-number.review{background:#a855f7;color:white;border-color:#a855f7}
-    .palette-number.answered-review{background:#0d9488;color:white;border-color:#0d9488}
-    .palette-number.visited-empty{background:#e99b35;color:#241506;border-color:#e99b35}
-    .legend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;font-size:12px}
-    .legend-item{display:flex;align-items:center;gap:7px}
-    .legend-dot{width:12px;height:12px;border-radius:4px;display:inline-block}
-    .dot-answered{background:#16a36a}.dot-unanswered{background:#e99b35}.dot-review{background:#a855f7}.dot-answered-review{background:#0d9488}.dot-notvisited{border:1px solid #999}
-    .palette-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-    .palette-counts div{padding:10px;border-radius:10px;background:rgba(139,92,246,.1);font-size:12px}
-    .palette-counts strong{display:block;font-size:18px}
-    .submit-full{width:100%;margin-top:18px}
-    .exam-warning{font-size:12px;opacity:.7;line-height:1.5;margin-top:15px}
-    .progress-track{height:6px;border-radius:10px;background:rgba(139,92,246,.15);overflow:hidden;margin-top:12px}
-    .progress-fill{height:100%;background:#8b5cf6;width:0;transition:width .2s}
-    @media(max-width:850px){.exam-layout{grid-template-columns:1fr}.palette-panel{order:-1}.palette-grid{grid-template-columns:repeat(10,1fr)}.legend{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:520px){.exam-page{padding:9px 9px 25px}.exam-top{padding:12px}.exam-title{font-size:14px}.exam-timer{font-size:16px;padding:9px}.question-panel,.palette-panel{padding:14px}.question-text{font-size:17px}.palette-grid{grid-template-columns:repeat(5,1fr)}.legend{grid-template-columns:1fr 1fr}.question-actions .exam-btn{flex:1;min-width:42%}}
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    .exam-page {
+      max-width: 1250px;
+      margin: auto;
+      padding: 16px 16px 40px;
+    }
+
+    .exam-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border: 1px solid var(--line,#7774);
+      border-radius: 15px;
+      background: var(--card-bg,rgba(120,90,170,.08));
+      margin-bottom: 15px;
+    }
+
+    .exam-title { font-weight: 800; font-size: 17px; }
+
+    .exam-subtitle {
+      font-size: 12px;
+      opacity: .7;
+      margin-top: 4px;
+    }
+
+    .exam-timer {
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: rgba(139,92,246,.15);
+      font-weight: 800;
+      font-size: 19px;
+      white-space: nowrap;
+    }
+
+    .exam-timer.warning {
+      background: rgba(239,68,68,.2);
+      color: #ef4444;
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .question-panel,
+    .palette-panel {
+      border: 1px solid var(--line,#7774);
+      border-radius: 16px;
+      background: var(--card-bg,rgba(120,90,170,.08));
+      padding: 20px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid var(--line,#7774);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .question-number { font-weight: 800; }
+
+    .question-subject {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: rgba(139,92,246,.15);
+    }
+
+    .question-text {
+      font-size: 19px;
+      line-height: 1.7;
+      font-weight: 650;
+      margin-bottom: 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .question-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .answer-hint {
+      font-size: 13px;
+      opacity: .7;
+      margin: -8px 0 14px;
+    }
+
+    .options { display: grid; gap: 11px; }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line,#7774);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .option:hover {
+      border-color: #8b5cf6;
+      background: rgba(139,92,246,.08);
+    }
+
+    .option.selected {
+      border-color: #8b5cf6;
+      background: rgba(139,92,246,.18);
+    }
+
+    .option input {
+      accent-color: #8b5cf6;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .option span { line-height: 1.5; }
+
+    .numerical-answer {
+      width: 100%;
+      max-width: 350px;
+      padding: 14px;
+      border: 1px solid var(--line,#7774);
+      border-radius: 11px;
+      background: var(--card-bg,transparent);
+      color: inherit;
+      font-size: 17px;
+    }
+
+    .numerical-answer:focus {
+      outline: 2px solid #8b5cf6;
+      border-color: #8b5cf6;
+    }
+
+    .question-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .exam-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-btn.primary {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    .exam-btn.secondary {
+      background: rgba(139,92,246,.14);
+      color: inherit;
+    }
+
+    .exam-btn.danger {
+      background: rgba(239,68,68,.14);
+      color: inherit;
+    }
+
+    .exam-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .palette-title {
+      font-size: 18px;
+      margin: 0 0 15px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 8px;
+    }
+
+    .palette-number {
+      aspect-ratio: 1;
+      border: 1px solid var(--line,#7774);
+      border-radius: 9px;
+      background: transparent;
+      color: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .palette-number.current {
+      outline: 2px solid #8b5cf6;
+      outline-offset: 2px;
+    }
+
+    .palette-number.answered {
+      background: #16a36a;
+      color: white;
+      border-color: #16a36a;
+    }
+
+    .palette-number.review {
+      background: #a855f7;
+      color: white;
+      border-color: #a855f7;
+    }
+
+    .palette-number.answered-review {
+      background: #0d9488;
+      color: white;
+      border-color: #0d9488;
+    }
+
+    .palette-number.visited-empty {
+      background: #e99b35;
+      color: #241506;
+      border-color: #e99b35;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .dot-answered { background: #16a36a; }
+    .dot-unanswered { background: #e99b35; }
+    .dot-review { background: #a855f7; }
+    .dot-answered-review { background: #0d9488; }
+    .dot-notvisited { border: 1px solid #999; }
+
+    .palette-counts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .palette-counts div {
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(139,92,246,.1);
+      font-size: 12px;
+    }
+
+    .palette-counts strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .submit-full {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .exam-warning {
+      font-size: 12px;
+      opacity: .7;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 10px;
+      background: rgba(139,92,246,.15);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #8b5cf6;
+      width: 0;
+      transition: width .2s;
+    }
+
+    .save-status {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12px;
+      opacity: .75;
+    }
+
+    .loading-screen {
+      max-width: 600px;
+      margin: 12vh auto;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .error-message {
+      color: #dc5555;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .loading-screen a {
+      color: #8b5cf6;
+    }
+
+    @media(max-width:850px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .palette-panel { order: -1; }
+      .palette-grid { grid-template-columns: repeat(10,1fr); }
+      .legend { grid-template-columns: repeat(3,1fr); }
+    }
+
+    @media(max-width:520px) {
+      .exam-page { padding: 9px 9px 25px; }
+      .exam-top { padding: 12px; }
+      .exam-title { font-size: 14px; }
+      .exam-timer { font-size: 16px; padding: 9px; }
+      .question-panel,.palette-panel { padding: 14px; }
+      .question-text { font-size: 17px; }
+      .palette-grid { grid-template-columns: repeat(5,1fr); }
+      .legend { grid-template-columns: 1fr 1fr; }
+      .question-actions .exam-btn {
+        flex: 1;
+        min-width: 42%;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="exam-page">
+
+  <main class="exam-page" id="examApp" hidden>
+
     <header class="exam-top">
       <div>
-        <div class="exam-title" id="examTitle">LEARNOVA.AI Practice Test</div>
-        <div class="exam-subtitle">Demo examination · Your answers are saved in this browser</div>
+        <div class="exam-title" id="examTitle">LEARNOVA.AI Live Test</div>
+        <div class="exam-subtitle" id="connectionStatus">
+          Connecting to your test...
+        </div>
       </div>
-      <div class="exam-timer" id="timer" role="timer" aria-live="off">20:00</div>
+
+      <div class="exam-timer" id="timer" role="timer" aria-live="off">
+        --:--
+      </div>
     </header>
 
     <div class="exam-layout">
+
       <section class="question-panel">
+
         <div class="question-header">
-          <span class="question-number" id="questionNumber">Question 1 of 10</span>
-          <span class="question-subject" id="questionSubject">Physics</span>
+          <span class="question-number" id="questionNumber">
+            Question 1
+          </span>
+
+          <span class="question-subject" id="questionSubject">
+            Question
+          </span>
         </div>
 
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
 
-        <div class="question-text" id="questionText">Loading question...</div>
+        <div class="question-text" id="questionText">
+          Loading question...
+        </div>
+
+        <p class="answer-hint" id="answerHint"></p>
+
         <div class="options" id="optionsContainer"></div>
 
+        <div class="save-status" id="saveStatus" aria-live="polite"></div>
+
         <div class="question-actions">
-          <button class="exam-btn secondary" id="previousBtn" type="button">← Previous</button>
-          <button class="exam-btn secondary" id="clearBtn" type="button">Clear Response</button>
-          <button class="exam-btn secondary" id="reviewBtn" type="button">Mark for Review</button>
-          <button class="exam-btn primary" id="nextBtn" type="button">Save & Next →</button>
+          <button class="exam-btn secondary" id="previousBtn" type="button">
+            ← Previous
+          </button>
+
+          <button class="exam-btn secondary" id="clearBtn" type="button">
+            Clear Response
+          </button>
+
+          <button class="exam-btn secondary" id="reviewBtn" type="button">
+            Mark for Review
+          </button>
+
+          <button class="exam-btn primary" id="nextBtn" type="button">
+            Save & Next →
+          </button>
         </div>
+
       </section>
 
       <aside class="palette-panel">
+
         <h2 class="palette-title">Question palette</h2>
+
         <div class="palette-grid" id="palette"></div>
 
         <div class="legend">
-          <div class="legend-item"><i class="legend-dot dot-answered"></i> Answered</div>
-          <div class="legend-item"><i class="legend-dot dot-unanswered"></i> Not answered</div>
-          <div class="legend-item"><i class="legend-dot dot-review"></i> Review</div>
-          <div class="legend-item"><i class="legend-dot dot-answered-review"></i> Answered + review</div>
-          <div class="legend-item"><i class="legend-dot dot-notvisited"></i> Not visited</div>
+          <div class="legend-item">
+            <i class="legend-dot dot-answered"></i> Answered
+          </div>
+
+          <div class="legend-item">
+            <i class="legend-dot dot-unanswered"></i> Not answered
+          </div>
+
+          <div class="legend-item">
+            <i class="legend-dot dot-review"></i> Review
+          </div>
+
+          <div class="legend-item">
+            <i class="legend-dot dot-answered-review"></i> Answered + review
+          </div>
+
+          <div class="legend-item">
+            <i class="legend-dot dot-notvisited"></i> Not visited
+          </div>
         </div>
 
         <div class="palette-counts">
-          <div><strong id="answeredCount">0</strong>Answered</div>
-          <div><strong id="unansweredCount">10</strong>Unanswered</div>
-          <div><strong id="reviewCount">0</strong>Marked for review</div>
-          <div><strong id="remainingCount">10</strong>Remaining</div>
+          <div>
+            <strong id="answeredCount">0</strong>
+            Answered
+          </div>
+
+          <div>
+            <strong id="unansweredCount">0</strong>
+            Unanswered
+          </div>
+
+          <div>
+            <strong id="reviewCount">0</strong>
+            Marked for review
+          </div>
+
+          <div>
+            <strong id="remainingCount">0</strong>
+            Remaining
+          </div>
         </div>
 
-        <button class="exam-btn primary submit-full" id="submitBtn" type="button">Submit Test</button>
-        <p class="exam-warning">The timer will submit your test automatically when it reaches zero. Do not close this tab during the demo attempt.</p>
+        <button class="exam-btn primary submit-full" id="submitBtn" type="button">
+          Submit Test
+        </button>
+
+        <p class="exam-warning">
+          Your responses are saved to your LEARNOVA.AI account.
+          The test will be submitted automatically when the timer reaches zero.
+          Avoid closing this tab during your test.
+        </p>
+
       </aside>
     </div>
   </main>
+
+  <main class="loading-screen" id="loadingScreen">
+    <h2>Preparing your test...</h2>
+    <p id="loadingMessage">Connecting securely to LEARNOVA.AI.</p>
+  </main>
+
+  <!-- Supabase JavaScript library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- LEARNOVA.AI Supabase configuration -->
+  <script src="js/supabase-config.js"></script>
+
+  <!-- LEARNOVA.AI Mock Test Engine -->
+  <script src="js/mock-test-engine.js"></script>
 
   <script>
     (function () {
       "use strict";
 
-      const QUESTION_BANK = {
-        "jee-main-demo": [
-          {subject:"Physics",topic:"Units",text:"Which of the following is the SI unit of force?",options:["Joule","Newton","Watt","Pascal"],answer:1,explanation:"The SI unit of force is the newton (N)."},
-          {subject:"Physics",topic:"Motion",text:"What is the SI unit of velocity?",options:["m/s","m/s²","kg m/s","N"],answer:0,explanation:"Velocity is displacement per unit time, measured in metres per second."},
-          {subject:"Physics",topic:"Energy",text:"The SI unit of work is:",options:["Watt","Newton","Joule","Ampere"],answer:2,explanation:"Work is measured in joules (J)."},
-          {subject:"Chemistry",topic:"Atoms",text:"The atomic number of an element represents the number of:",options:["Neutrons","Protons","Nucleons","Molecules"],answer:1,explanation:"Atomic number equals the number of protons in the nucleus."},
-          {subject:"Chemistry",topic:"Matter",text:"Which state of matter has a definite volume but no definite shape?",options:["Solid","Liquid","Gas","Plasma"],answer:1,explanation:"A liquid has a definite volume but takes the shape of its container."},
-          {subject:"Chemistry",topic:"Periodic Table",text:"Which element has the chemical symbol O?",options:["Gold","Osmium","Oxygen","Iron"],answer:2,explanation:"O is the chemical symbol for oxygen."},
-          {subject:"Mathematics",topic:"Algebra",text:"What is the value of 5²?",options:["10","15","20","25"],answer:3,explanation:"5 squared means 5 × 5 = 25."},
-          {subject:"Mathematics",topic:"Calculus",text:"The derivative of x² with respect to x is:",options:["x","2x","x³","2"],answer:1,explanation:"Using the power rule, d(x²)/dx = 2x."},
-          {subject:"Mathematics",topic:"Geometry",text:"The sum of angles in a triangle is:",options:["90°","180°","270°","360°"],answer:1,explanation:"The interior angles of a Euclidean triangle sum to 180°."},
-          {subject:"Mathematics",topic:"Arithmetic",text:"What is 12 × 8?",options:["86","92","96","108"],answer:2,explanation:"12 multiplied by 8 equals 96."}
-        ],
-        "jee-advanced-demo": [
-          {subject:"Physics",topic:"Mechanics",text:"If the net external force on a body is zero, its acceleration is:",options:["Zero","Constant but non-zero","Increasing","Always negative"],answer:0,explanation:"Newton's second law gives zero acceleration when the net force is zero."},
-          {subject:"Physics",topic:"Energy",text:"Which quantity is conserved in an isolated system?",options:["Total energy","Velocity of every particle","Kinetic energy only","Momentum of each particle"],answer:0,explanation:"Total energy is conserved in an isolated system."},
-          {subject:"Physics",topic:"Waves",text:"The SI unit of frequency is:",options:["Metre","Hertz","Second","Newton"],answer:1,explanation:"Frequency is measured in hertz (Hz)."},
-          {subject:"Chemistry",topic:"Atomic Structure",text:"The maximum number of electrons in the first shell is:",options:["2","8","18","32"],answer:0,explanation:"The first shell has n = 1, so its maximum capacity is 2n² = 2."},
-          {subject:"Chemistry",topic:"Bonding",text:"A covalent bond involves:",options:["Transfer of protons","Sharing of electrons","Transfer of neutrons","Sharing of nuclei"],answer:1,explanation:"Covalent bonds form when atoms share electron pairs."},
-          {subject:"Chemistry",topic:"Solutions",text:"The pH of a neutral aqueous solution at 25°C is approximately:",options:["0","5","7","14"],answer:2,explanation:"At 25°C, a neutral aqueous solution has pH 7."},
-          {subject:"Mathematics",topic:"Algebra",text:"If x + 3 = 8, then x equals:",options:["3","4","5","11"],answer:2,explanation:"Subtract 3 from both sides: x = 5."},
-          {subject:"Mathematics",topic:"Trigonometry",text:"The value of sin 90° is:",options:["0","1","-1","1/2"],answer:1,explanation:"sin 90° = 1."},
-          {subject:"Mathematics",topic:"Calculus",text:"The derivative of a constant is:",options:["1","The constant itself","0","Undefined"],answer:2,explanation:"The derivative of a constant is zero."},
-          {subject:"Mathematics",topic:"Geometry",text:"The area of a circle of radius r is:",options:["2πr","πr²","πd","r²/2"],answer:1,explanation:"The area of a circle is πr²."}
-        ],
-        "neet-ug-demo": [
-          {subject:"Biology",topic:"Cell Biology",text:"Which organelle is commonly called the powerhouse of the cell?",options:["Nucleus","Mitochondrion","Ribosome","Golgi apparatus"],answer:1,explanation:"Mitochondria produce much of the cell's ATP."},
-          {subject:"Biology",topic:"Plant Biology",text:"Photosynthesis primarily occurs in:",options:["Mitochondria","Chloroplasts","Nucleus","Ribosomes"],answer:1,explanation:"Chloroplasts contain chlorophyll and are the main site of photosynthesis."},
-          {subject:"Biology",topic:"Human Biology",text:"Which component of blood helps in clotting?",options:["Red blood cells","White blood cells","Platelets","Plasma only"],answer:2,explanation:"Platelets play an important role in blood clotting."},
-          {subject:"Biology",topic:"Genetics",text:"DNA stands for:",options:["Deoxyribonucleic acid","Dinitrogen acid","Ribonuclear acid","Deoxyribose nitrogen acid"],answer:0,explanation:"DNA stands for deoxyribonucleic acid."},
-          {subject:"Biology",topic:"Ecology",text:"The primary producers in most ecosystems are:",options:["Carnivores","Green plants","Fungi","Herbivores"],answer:1,explanation:"Green plants capture solar energy and form the base of many food chains."},
-          {subject:"Biology",topic:"Cell Biology",text:"Which structure controls the movement of substances into and out of a cell?",options:["Cell membrane","Nucleolus","Chromosome","Vacuole only"],answer:0,explanation:"The cell membrane regulates the movement of substances."},
-          {subject:"Physics",topic:"Units",text:"The SI unit of electric current is:",options:["Volt","Ohm","Ampere","Coulomb"],answer:2,explanation:"Electric current is measured in amperes."},
-          {subject:"Physics",topic:"Optics",text:"A convex lens is generally:",options:["Diverging","Converging","A plane mirror","A prism"],answer:1,explanation:"A convex lens converges parallel rays of light."},
-          {subject:"Chemistry",topic:"Atoms",text:"The chemical symbol for sodium is:",options:["S","So","Na","N"],answer:2,explanation:"The symbol Na comes from the Latin name natrium."},
-          {subject:"Chemistry",topic:"Acids and Bases",text:"A solution with pH 3 is:",options:["Acidic","Neutral","Basic","Always pure water"],answer:0,explanation:"A pH below 7 indicates an acidic solution at 25°C."}
-        ],
-        "mht-cet-demo": [
-          {subject:"Physics",topic:"Motion",text:"The SI unit of acceleration is:",options:["m/s","m/s²","km/h","N"],answer:1,explanation:"Acceleration is change in velocity per unit time, measured in m/s²."},
-          {subject:"Physics",topic:"Electricity",text:"The SI unit of resistance is:",options:["Volt","Ampere","Ohm","Watt"],answer:2,explanation:"Electrical resistance is measured in ohms."},
-          {subject:"Physics",topic:"Optics",text:"The speed of light in vacuum is approximately:",options:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10⁵ m/s","3 × 10¹⁰ m/s"],answer:1,explanation:"The speed of light in vacuum is approximately 3 × 10⁸ m/s."},
-          {subject:"Chemistry",topic:"Elements",text:"Which gas is essential for ordinary combustion?",options:["Nitrogen","Oxygen","Helium","Argon"],answer:1,explanation:"Oxygen supports ordinary combustion."},
-          {subject:"Chemistry",topic:"Molecules",text:"The molecular formula of water is:",options:["CO₂","H₂O","O₂","H₂O₂"],answer:1,explanation:"Water contains two hydrogen atoms and one oxygen atom."},
-          {subject:"Chemistry",topic:"Acids",text:"Which of these is a strong mineral acid?",options:["Hydrochloric acid","Acetic acid","Citric acid","Carbonic acid"],answer:0,explanation:"Hydrochloric acid is a strong acid in aqueous solution."},
-          {subject:"Mathematics",topic:"Algebra",text:"The roots of x² - 4 = 0 are:",options:["2 only","-2 only","2 and -2","4 and -4"],answer:2,explanation:"x² = 4 gives x = ±2."},
-          {subject:"Mathematics",topic:"Trigonometry",text:"The value of cos 0° is:",options:["0","1","-1","1/2"],answer:1,explanation:"cos 0° = 1."},
-          {subject:"Mathematics",topic:"Arithmetic",text:"The average of 4, 6 and 8 is:",options:["5","6","7","8"],answer:1,explanation:"(4 + 6 + 8) / 3 = 6."},
-          {subject:"Mathematics",topic:"Geometry",text:"The perimeter of a square with side 5 cm is:",options:["10 cm","15 cm","20 cm","25 cm"],answer:2,explanation:"Perimeter = 4 × side = 20 cm."}
-        ]
-      };
+      const engine = window.LearnovaMockTest;
 
       const attemptKey = "learnova_active_attempt";
-      const resultKey = "learnova_last_result";
-      let attempt;
-      let questions;
+      const reviewPrefix = "learnova_review_";
+
+      let attempt = null;
+      let questions = [];
       let current = 0;
       let timerInterval = null;
       let submitted = false;
+      let saving = false;
+      let reviewMarks = new Set();
+      let visited = new Set([0]);
+      let answers = {};
 
-      function loadAttempt() {
+      const $ = id => document.getElementById(id);
+
+      function showError(message) {
+        clearInterval(timerInterval);
+
+        $("examApp").hidden = true;
+        $("loadingScreen").hidden = false;
+
+        $("loadingScreen").innerHTML = `
+          <h2>Unable to open your test</h2>
+          <p class="error-message"></p>
+          <p>
+            <a href="mock-tests.html">Return to mock tests</a>
+          </p>
+        `;
+
+        $("loadingScreen").querySelector(".error-message").textContent =
+          message;
+      }
+
+      function getSavedReviewMarks() {
         try {
-          attempt = JSON.parse(localStorage.getItem(attemptKey) || "null");
+          const saved = JSON.parse(
+            localStorage.getItem(reviewPrefix + attempt.id) || "[]"
+          );
+
+          return new Set(
+            Array.isArray(saved) ? saved : []
+          );
         } catch (error) {
-          attempt = null;
+          return new Set();
+        }
+      }
+
+      function saveReviewMarks() {
+        localStorage.setItem(
+          reviewPrefix + attempt.id,
+          JSON.stringify(Array.from(reviewMarks))
+        );
+      }
+
+      function normalizeOptions(options) {
+        if (Array.isArray(options)) {
+          return options.map((option, index) => {
+            if (
+              option !== null &&
+              typeof option === "object"
+            ) {
+              return {
+                value: index,
+                label: String(
+                  option.text ??
+                  option.label ??
+                  option.value ??
+                  ("Option " + (index + 1))
+                )
+              };
+            }
+
+            return {
+              value: index,
+              label: String(option)
+            };
+          });
         }
 
-        const requestedId = new URLSearchParams(location.search).get("attempt");
+        if (
+          options &&
+          typeof options === "object"
+        ) {
+          return Object.entries(options).map(([key, value], index) => ({
+            value: index,
+            label: String(value)
+          }));
+        }
 
-        if (!attempt || attempt.status !== "active" || (requestedId && attempt.id !== requestedId)) {
-          document.body.innerHTML = '<main style="max-width:600px;margin:12vh auto;padding:25px;text-align:center"><h1>Test attempt not found</h1><p>Start a new demo test from the test listings.</p><a href="test-series.html">Open test series</a></main>';
+        return [];
+      }
+
+      function normalizeSavedAnswer(value) {
+        if (value === undefined || value === null) {
+          return undefined;
+        }
+
+        if (typeof value === "string") {
+          const trimmed = value.trim();
+
+          if (trimmed !== "" && !Number.isNaN(Number(trimmed))) {
+            return Number(trimmed);
+          }
+        }
+
+        return value;
+      }
+
+      function hasAnswer(index) {
+        const value = answers[questions[index].id];
+
+        if (value === undefined || value === null) {
           return false;
         }
 
-        return true;
+        if (Array.isArray(value)) {
+          return value.length > 0;
+        }
+
+        return String(value).trim() !== "";
       }
 
-      if (!loadAttempt()) return;
+      function getQuestionState(index) {
+        const answered = hasAnswer(index);
+        const marked = reviewMarks.has(index);
 
-      questions = QUESTION_BANK[attempt.testId] || QUESTION_BANK["jee-main-demo"];
-      document.getElementById("examTitle").textContent = attempt.title;
-
-      attempt.answers = attempt.answers || {};
-      attempt.marked = attempt.marked || [];
-      attempt.visited = attempt.visited || [0];
-
-      current = 0;
-
-      function saveAttempt() {
-        localStorage.setItem(attemptKey, JSON.stringify(attempt));
-      }
-
-      function getState(index) {
-        const answered = attempt.answers[index] !== undefined;
-        const marked = attempt.marked.includes(index);
         if (answered && marked) return "answered-review";
         if (answered) return "answered";
         if (marked) return "review";
-        if (attempt.visited.includes(index)) return "visited-empty";
+        if (visited.has(index)) return "visited-empty";
+
         return "notvisited";
       }
 
       function renderPalette() {
-        const palette = document.getElementById("palette");
+        const palette = $("palette");
         palette.innerHTML = "";
 
         questions.forEach((question, index) => {
           const button = document.createElement("button");
-          const state = getState(index);
+          const state = getQuestionState(index);
+
           button.type = "button";
-          button.textContent = index + 1;
-          button.className = "palette-number " + state + (index === current ? " current" : "");
-          button.setAttribute("aria-label", "Question " + (index + 1) + ", " + state.replace("-", " "));
-          button.addEventListener("click", () => showQuestion(index));
+          button.textContent = String(index + 1);
+          button.className =
+            "palette-number " +
+            state +
+            (index === current ? " current" : "");
+
+          button.setAttribute(
+            "aria-label",
+            "Question " +
+            (index + 1) +
+            ", " +
+            state.replace("-", " ")
+          );
+
+          button.addEventListener("click", () => {
+            showQuestion(index);
+          });
+
           palette.appendChild(button);
         });
 
-        const answered = Object.keys(attempt.answers).length;
-        const marked = attempt.marked.length;
+        let answered = 0;
+        let marked = 0;
 
-        document.getElementById("answeredCount").textContent = answered;
-        document.getElementById("unansweredCount").textContent = questions.length - answered;
-        document.getElementById("reviewCount").textContent = marked;
-        document.getElementById("remainingCount").textContent = questions.length - answered;
+        questions.forEach((question, index) => {
+          if (hasAnswer(index)) answered++;
+          if (reviewMarks.has(index)) marked++;
+        });
+
+        $("answeredCount").textContent = answered;
+        $("unansweredCount").textContent = questions.length - answered;
+        $("reviewCount").textContent = marked;
+        $("remainingCount").textContent = questions.length - answered;
       }
 
-      function renderQuestion() {
+      function isSelected(question, optionIndex) {
+        const answer = answers[question.id];
+
+        if (question.question_format === "multiple_select") {
+          return Array.isArray(answer) &&
+            answer.includes(optionIndex);
+        }
+
+        return answer === optionIndex;
+      }
+
+      function setSaveStatus(message) {
+        $("saveStatus").textContent = message;
+      }
+
+      async function saveCurrentAnswer(value) {
+        if (saving || submitted) return;
+
         const question = questions[current];
 
-        document.getElementById("questionNumber").textContent = "Question " + (current + 1) + " of " + questions.length;
-        document.getElementById("questionSubject").textContent = question.subject;
-        document.getElementById("questionText").textContent = question.text;
-        document.getElementById("progressFill").style.width = ((current + 1) / questions.length * 100) + "%";
+        saving = true;
+        setSaveStatus("Saving your response...");
 
-        const container = document.getElementById("optionsContainer");
+        try {
+          await engine.saveAnswer(question.id, value);
+
+          answers[question.id] = value;
+
+          setSaveStatus("Response saved to your account.");
+          renderPalette();
+
+        } catch (error) {
+          console.error("Answer save failed:", error);
+
+          setSaveStatus(
+            "Could not save your answer. Please try again."
+          );
+
+          alert(
+            "Your answer could not be saved. Check your internet connection and try again."
+          );
+
+          renderQuestion();
+        } finally {
+          saving = false;
+        }
+      }
+
+      function renderOptions(question) {
+        const container = $("optionsContainer");
         container.innerHTML = "";
 
-        question.options.forEach((option, index) => {
+        const format = question.question_format || "mcq";
+
+        if (format === "numerical") {
+          const input = document.createElement("input");
+
+          input.type = "number";
+          input.step = "any";
+          input.className = "numerical-answer";
+          input.placeholder = "Enter your numerical answer";
+          input.value =
+            answers[question.id] === undefined
+              ? ""
+              : String(answers[question.id]);
+
+          input.addEventListener("change", async () => {
+            const raw = input.value.trim();
+
+            if (raw === "") {
+              await clearCurrentAnswer();
+              return;
+            }
+
+            const number = Number(raw);
+
+            if (!Number.isFinite(number)) {
+              alert("Please enter a valid number.");
+              return;
+            }
+
+            await saveCurrentAnswer(number);
+          });
+
+          container.appendChild(input);
+
+          $("answerHint").textContent =
+            "Enter your numerical response.";
+
+          return;
+        }
+
+        const options = normalizeOptions(question.options);
+
+        if (!options.length) {
+          $("answerHint").textContent = "No options are available.";
+          return;
+        }
+
+        $("answerHint").textContent =
+          format === "multiple_select"
+            ? "Select all applicable options."
+            : "Select one correct option.";
+
+        options.forEach(option => {
           const label = document.createElement("label");
-          label.className = "option" + (attempt.answers[current] === index ? " selected" : "");
+
+          label.className =
+            "option" +
+            (isSelected(question, option.value) ? " selected" : "");
 
           const input = document.createElement("input");
-          input.type = "radio";
-          input.name = "answer";
-          input.value = index;
-          input.checked = attempt.answers[current] === index;
 
-          input.addEventListener("change", () => {
-            attempt.answers[current] = index;
-            saveAttempt();
-            renderQuestion();
-            renderPalette();
+          input.type =
+            format === "multiple_select"
+              ? "checkbox"
+              : "radio";
+
+          input.name = "question_" + question.id;
+          input.checked = isSelected(question, option.value);
+          input.disabled = saving || submitted;
+
+          input.addEventListener("change", async () => {
+            if (format === "multiple_select") {
+              const currentAnswer = Array.isArray(answers[question.id])
+                ? [...answers[question.id]]
+                : [];
+
+              const existingIndex = currentAnswer.indexOf(option.value);
+
+              if (input.checked && existingIndex === -1) {
+                currentAnswer.push(option.value);
+              } else if (!input.checked && existingIndex !== -1) {
+                currentAnswer.splice(existingIndex, 1);
+              }
+
+              await saveCurrentAnswer(currentAnswer);
+            } else {
+              await saveCurrentAnswer(option.value);
+            }
           });
 
           const text = document.createElement("span");
-          text.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+          text.textContent =
+            String.fromCharCode(65 + option.value) +
+            ". " +
+            option.label;
 
           label.append(input, text);
           container.appendChild(label);
         });
+      }
 
-        document.getElementById("previousBtn").disabled = current === 0;
-        document.getElementById("nextBtn").textContent = current === questions.length - 1 ? "Finish Questions" : "Save & Next →";
-        document.getElementById("reviewBtn").textContent = attempt.marked.includes(current) ? "Remove Review Mark" : "Mark for Review";
+      function renderQuestion() {
+        if (!questions.length) return;
 
+        const question = questions[current];
+
+        $("questionNumber").textContent =
+          "Question " + (current + 1) + " of " + questions.length;
+
+        $("questionSubject").textContent =
+          question.subject_name ||
+          question.subject ||
+          question.difficulty ||
+          "Question";
+
+        $("questionText").textContent =
+          question.question_text || "Question text unavailable.";
+
+        $("progressFill").style.width =
+          ((current + 1) / questions.length * 100) + "%";
+
+        $("previousBtn").disabled = current === 0;
+
+        $("nextBtn").textContent =
+          current === questions.length - 1
+            ? "Finish Questions"
+            : "Save & Next →";
+
+        $("reviewBtn").textContent =
+          reviewMarks.has(current)
+            ? "Remove Review Mark"
+            : "Mark for Review";
+
+        renderOptions(question);
         renderPalette();
       }
 
       function showQuestion(index) {
-        current = Math.max(0, Math.min(index, questions.length - 1));
-        if (!attempt.visited.includes(current)) attempt.visited.push(current);
-        saveAttempt();
+        if (saving || submitted) return;
+
+        current = Math.max(
+          0,
+          Math.min(index, questions.length - 1)
+        );
+
+        visited.add(current);
+
         renderQuestion();
       }
 
-      function moveNext() {
-        if (current < questions.length - 1) showQuestion(current + 1);
-        else {
-          const confirmSubmit = confirm("You have reached the last question. Do you want to submit the test now?");
-          if (confirmSubmit) submitTest("manual");
+      async function clearCurrentAnswer() {
+        if (saving || submitted) return;
+
+        const question = questions[current];
+
+        try {
+          saving = true;
+          setSaveStatus("Clearing response...");
+
+          await engine.saveAnswer(question.id, null);
+
+          delete answers[question.id];
+
+          setSaveStatus("Response cleared.");
+          renderQuestion();
+
+        } catch (error) {
+          console.error(error);
+
+          setSaveStatus("Could not clear response.");
+
+          alert(
+            "The response could not be cleared. Please try again."
+          );
+        } finally {
+          saving = false;
         }
+      }
+
+      function moveNext() {
+        if (saving || submitted) return;
+
+        if (current < questions.length - 1) {
+          showQuestion(current + 1);
+          return;
+        }
+
+        const confirmed = confirm(
+          "You have reached the last question. Submit your test now?"
+        );
+
+        if (confirmed) {
+          submitTest("manual");
+        }
+      }
+
+      function getRemainingSeconds() {
+        const duration = Number(attempt.durationSeconds || 0);
+
+        let startTime = Number(attempt.startedAt || 0);
+
+        if (!startTime && attempt.started_at) {
+          startTime = new Date(attempt.started_at).getTime();
+        }
+
+        if (!startTime) {
+          startTime = Date.now();
+        }
+
+        const endsAt = startTime + duration * 1000;
+
+        return Math.max(
+          0,
+          Math.ceil((endsAt - Date.now()) / 1000)
+        );
       }
 
       function updateTimer() {
         if (submitted) return;
 
-        const remaining = Math.max(0, Math.ceil((attempt.endsAt - Date.now()) / 1000));
+        const remaining = getRemainingSeconds();
+
         const minutes = Math.floor(remaining / 60);
         const seconds = remaining % 60;
 
-        document.getElementById("timer").textContent =
-          String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+        $("timer").textContent =
+          String(minutes).padStart(2, "0") +
+          ":" +
+          String(seconds).padStart(2, "0");
 
-        if (remaining <= 60) document.getElementById("timer").style.background = "rgba(239,68,68,.2)";
+        if (remaining <= 60) {
+          $("timer").classList.add("warning");
+        }
 
-        if (remaining <= 0) submitTest("auto");
+        if (remaining <= 0) {
+          submitTest("auto");
+        }
       }
 
-      function submitTest(reason) {
-        if (submitted) return;
+      async function submitTest(reason) {
+        if (submitted || saving) return;
+
+        const answered = questions.filter((question, index) => {
+          return hasAnswer(index);
+        }).length;
+
+        const unanswered = questions.length - answered;
 
         if (reason === "manual") {
-          const unanswered = questions.length - Object.keys(attempt.answers).length;
-          const confirmed = confirm("Submit your test now? You have " + unanswered + " unanswered question(s). You cannot change your answers after submission.");
+          const confirmed = confirm(
+            "Submit your test now?\n\n" +
+            unanswered +
+            " question(s) are unanswered.\n\n" +
+            "You cannot change your answers after submission."
+          );
+
           if (!confirmed) return;
         }
 
         submitted = true;
+
         clearInterval(timerInterval);
 
-        let correct = 0;
-        let incorrect = 0;
-        let unanswered = 0;
-        let score = 0;
+        $("submitBtn").disabled = true;
+        $("submitBtn").textContent = "Submitting...";
 
-        questions.forEach((question, index) => {
-          if (attempt.answers[index] === undefined) {
-            unanswered++;
-          } else if (attempt.answers[index] === question.answer) {
-            correct++;
-            score += 4;
-          } else {
-            incorrect++;
-            score -= 1;
+        $("connectionStatus").textContent =
+          "Submitting your responses securely...";
+
+        try {
+          const timeTaken = Math.max(
+            0,
+            Number(attempt.durationSeconds || 0) -
+            getRemainingSeconds()
+          );
+
+          const result = await engine.submit(timeTaken);
+
+          localStorage.setItem(
+            "learnova_last_result",
+            JSON.stringify({
+              attemptId: attempt.id,
+              result: result,
+              submittedAt: new Date().toISOString()
+            })
+          );
+
+          localStorage.removeItem(attemptKey);
+
+          window.location.href =
+            "test-result.html?attempt=" +
+            encodeURIComponent(attempt.id);
+
+        } catch (error) {
+          console.error("Test submission failed:", error);
+
+          submitted = false;
+
+          $("submitBtn").disabled = false;
+          $("submitBtn").textContent = "Submit Test";
+
+          $("connectionStatus").textContent =
+            "Submission failed. Your attempt is still active.";
+
+          alert(
+            "We could not submit your test. Please check your internet connection and try again."
+          );
+
+          updateTimer();
+        }
+      }
+
+      async function initialiseTest() {
+        if (!engine) {
+          throw new Error(
+            "Mock test engine not found. Check js/mock-test-engine.js."
+          );
+        }
+
+        if (!window.learnovaSupabase) {
+          throw new Error(
+            "Supabase is not initialised. Check js/supabase-config.js."
+          );
+        }
+
+        const requestedId =
+          new URLSearchParams(location.search).get("attempt");
+
+        if (!requestedId) {
+          throw new Error(
+            "Attempt ID is missing from the URL. Start your test from the instructions page."
+          );
+        }
+
+        attempt = engine.getAttempt();
+
+        if (!attempt || !attempt.id) {
+          throw new Error(
+            "Your test attempt could not be restored. Please return to mock tests."
+          );
+        }
+
+        if (String(attempt.id) !== String(requestedId)) {
+          throw new Error(
+            "The attempt ID in the URL does not match your active test."
+          );
+        }
+
+        if (
+          attempt.status &&
+          !["in_progress", "active"].includes(attempt.status)
+        ) {
+          throw new Error("This test attempt is no longer active.");
+        }
+
+        questions = engine.getQuestions();
+
+        if (!Array.isArray(questions) || questions.length === 0) {
+          throw new Error(
+            "No published questions were found for this mock test."
+          );
+        }
+
+        if (!attempt.durationSeconds) {
+          throw new Error(
+            "Test duration is missing from the attempt. Please check the mock-test engine."
+          );
+        }
+
+        questions.forEach(question => {
+          const saved = normalizeSavedAnswer(question.selected_answer);
+
+          if (saved !== undefined) {
+            answers[question.id] = saved;
           }
         });
 
-        const result = {
-          id: attempt.id,
-          testId: attempt.testId,
-          title: attempt.title,
-          submittedAt: Date.now(),
-          reason: reason,
-          durationSeconds: attempt.durationSeconds,
-          totalQuestions: questions.length,
-          correct: correct,
-          incorrect: incorrect,
-          unanswered: unanswered,
-          score: score,
-          maxMarks: questions.length * 4,
-          answers: attempt.answers,
-          marked: attempt.marked,
-          questions: questions
-        };
+        reviewMarks = getSavedReviewMarks();
 
-        attempt.status = "submitted";
-        saveAttempt();
-        localStorage.setItem(resultKey, JSON.stringify(result));
-        localStorage.removeItem(attemptKey);
+        visited = new Set([0]);
 
-        window.location.href = "test-result.html?attempt=" + encodeURIComponent(result.id);
+        const oldAttempt = JSON.parse(
+          localStorage.getItem(attemptKey) || "null"
+        );
+
+        if (
+          oldAttempt &&
+          Array.isArray(oldAttempt.visited)
+        ) {
+          visited = new Set(oldAttempt.visited);
+          visited.add(0);
+        }
+
+        $("examTitle").textContent =
+          attempt.title || "LEARNOVA.AI Live Test";
+
+        $("connectionStatus").textContent =
+          "Connected · Responses are saved to your account";
+
+        $("loadingScreen").hidden = true;
+        $("examApp").hidden = false;
+
+        renderQuestion();
+        updateTimer();
+
+        timerInterval = setInterval(updateTimer, 1000);
+
+        $("previousBtn").addEventListener("click", () => {
+          showQuestion(current - 1);
+        });
+
+        $("nextBtn").addEventListener("click", moveNext);
+
+        $("clearBtn").addEventListener(
+          "click",
+          clearCurrentAnswer
+        );
+
+        $("reviewBtn").addEventListener("click", () => {
+          if (saving || submitted) return;
+
+          if (reviewMarks.has(current)) {
+            reviewMarks.delete(current);
+          } else {
+            reviewMarks.add(current);
+          }
+
+          saveReviewMarks();
+          renderQuestion();
+        });
+
+        $("submitBtn").addEventListener("click", () => {
+          submitTest("manual");
+        });
+
+        window.addEventListener("beforeunload", function (event) {
+          if (!submitted) {
+            event.preventDefault();
+            event.returnValue = "";
+          }
+        });
       }
 
-      document.getElementById("previousBtn").addEventListener("click", () => showQuestion(current - 1));
-      document.getElementById("nextBtn").addEventListener("click", moveNext);
+      initialiseTest().catch(error => {
+        console.error("LEARNOVA.AI test initialisation:", error);
 
-      document.getElementById("clearBtn").addEventListener("click", () => {
-        delete attempt.answers[current];
-        saveAttempt();
-        renderQuestion();
+        showError(
+          error.message ||
+          "An unexpected error occurred while loading your test."
+        );
       });
 
-      document.getElementById("reviewBtn").addEventListener("click", () => {
-        if (attempt.marked.includes(current)) {
-          attempt.marked = attempt.marked.filter(index => index !== current);
-        } else {
-          attempt.marked.push(current);
-        }
-        saveAttempt();
-        renderQuestion();
-      });
-
-      document.getElementById("submitBtn").addEventListener("click", () => submitTest("manual"));
-
-      if (!attempt.visited.includes(0)) attempt.visited.push(0);
-      saveAttempt();
-      renderQuestion();
-      updateTimer();
-      timerInterval = setInterval(updateTimer, 1000);
-
-      window.addEventListener("beforeunload", function (event) {
-        if (!submitted) {
-          event.preventDefault();
-          event.returnValue = "";
-        }
-      });
     })();
   </script>
+
 </body>
-  <script src="js/mock-test-engine.js"></script>
 </html>
