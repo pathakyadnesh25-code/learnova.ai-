@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <title>You are offline | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .offline-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .offline-card {
+      width: min(100%, 430px);
+      padding: 35px 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+    }
+
+    .offline-symbol {
+      font-size: 48px;
+      color: var(--primary);
+    }
+
+    .offline-card h1 {
+      margin-top: 18px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 29px;
+    }
+
+    .offline-card p {
+      margin: 12px 0 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="offline-page">
+    <section class="offline-card">
+      <div class="offline-symbol">◈</div>
+      <h1>You're offline.</h1>
+      <p>
+        Your internet connection is unavailable.
+        Reconnect to continue using LEARNOVA.AI.
+      </p>
+      <a href="index.html" class="button button-primary">Try again</a>
+    </section>
+  </main>
+</body>
+</html>
