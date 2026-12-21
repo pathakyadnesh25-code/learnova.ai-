@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Learn chapter concepts, formulas and practice questions on LEARNOVA.AI.">
+  <title>Chapter Learning | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learning-page{padding:30px 0 110px}
+    .chapter-hero{padding:26px;border-radius:21px;border:1px solid rgba(168,85,247,.25);background:linear-gradient(135deg,rgba(113,56,216,.23),rgba(98,229,255,.06))}
+    .breadcrumb{font-size:13px;opacity:.7;margin-bottom:13px}
+    .chapter-hero h1{font-size:clamp(25px,5vw,39px);margin:8px 0}
+    .chapter-hero p{opacity:.75;margin:6px 0}
+    .chapter-label{display:inline-block;padding:6px 11px;border-radius:20px;background:rgba(168,85,247,.17);color:#D5BCFF;font-size:12px}
+    .progress-panel{margin:18px 0;padding:18px;border:1px solid rgba(168,85,247,.2);border-radius:16px;background:rgba(255,255,255,.035)}
+    .progress-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}
+    .progress-track{height:9px;background:rgba(255,255,255,.10);border-radius:20px;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7138D8,#62E5FF);border-radius:20px;transition:width .3s}
+    .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+    .resource-card{padding:19px;border:1px solid rgba(168,85,247,.22);border-radius:17px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;min-height:190px}
+    .resource-icon{font-size:27px}
+    .resource-card h3{margin:12px 0 7px;font-size:18px}
+    .resource-card p{font-size:13px;opacity:.72;flex:1}
+    .resource-card a{text-decoration:none;display:inline-block;align-self:flex-start;margin-top:12px}
+    .learning-tips{padding:20px;border-radius:16px;background:rgba(98,229,255,.06);border:1px solid rgba(98,229,255,.17)}
+    .learning-tips h2{font-size:19px;margin:0 0 10px}
+    .learning-tips li{margin:8px 0;font-size:14px;opacity:.82}
+    .action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+    .action-row button{cursor:pointer}
+    .mobile-learning-nav{display:none}
+    @media(max-width:700px){.learning-page{padding-top:18px}.chapter-hero{padding:21px}.resource-grid{grid-template-columns:1fr 1fr;gap:10px}.resource-card{padding:14px;min-height:190px}.resource-card h3{font-size:15px}.resource-card p{font-size:12px}.mobile-learning-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25);backdrop-filter:blur(15px)}.mobile-learning-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-learning-nav span{display:block;font-size:19px;margin-bottom:3px}}
+    @media(max-width:370px){.resource-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="subjects.html">Subjects</a>
+      <button class="btn btn-secondary" id="themeToggle" type="button">☼</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="container learning-page">
+  <section class="chapter-hero">
+    <div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="backToChapters" href="chapters.html">Chapters</a> / Learning</div>
+    <span class="chapter-label" id="chapterLabel">CHAPTER 1</span>
+    <h1 id="chapterTitle">Chapter Learning</h1>
+    <p id="chapterSubtitle">Understand concepts, revise formulas and test your knowledge.</p>
+    <div class="action-row">
+      <button class="btn btn-primary" id="markComplete" type="button">✓ Mark Chapter Complete</button>
+      <a class="btn btn-outline" id="backButton" href="chapters.html">← All Chapters</a>
+    </div>
+  </section>
+
+  <section class="progress-panel">
+    <div class="progress-head"><strong>Your chapter progress</strong><span id="progressText">0% completed</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p style="font-size:12px;opacity:.65;margin:10px 0 0">Progress is currently saved in this browser only. Account-based progress syncing will be added during backend integration.</p>
+  </section>
+
+  <h2 style="font-size:22px;margin:25px 0 5px">Chapter resources</h2>
+  <p style="opacity:.7;font-size:14px;margin-top:0">Choose how you want to study this chapter.</p>
+
+  <section class="resource-grid">
+    <article class="resource-card">
+      <div class="resource-icon">📖</div>
+      <h3>Chapter Notes</h3>
+      <p>Read structured notes, important concepts, definitions and explanations.</p>
+      <a class="btn btn-primary" id="notesLink" href="notes.html">Open Notes →</a>
+    </article>
+    <article class="resource-card">
+      <div class="resource-icon">📐</div>
+      <h3>Formula Sheet</h3>
+      <p>Review important formulas, equations, symbols and explanations.</p>
+      <a class="btn btn-primary" id="formulasLink" href="formulas.html">View Formulas →</a>
+    </article>
+    <article class="resource-card">
+      <div class="resource-icon">✍️</div>
+      <h3>Practice Questions</h3>
+      <p>Improve your understanding with original topic-based practice questions.</p>
+      <a class="btn btn-primary" id="practiceLink" href="practice.html">Start Practice →</a>
+    </article>
+    <article class="resource-card">
+      <div class="resource-icon">📚</div>
+      <h3>Previous-Year Questions</h3>
+      <p>Prepare with exam questions from previous years where verified sources are available.</p>
+      <a class="btn btn-primary" id="pyqLink" href="pyq.html">Explore PYQs →</a>
+    </article>
+    <article class="resource-card">
+      <div class="resource-icon">▶️</div>
+      <h3>Video Lessons</h3>
+      <p>Study concepts through curated video lessons and explanations.</p>
+      <a class="btn btn-primary" id="videosLink" href="videos.html">Watch Videos →</a>
+    </article>
+    <article class="resource-card">
+      <div class="resource-icon">🔁</div>
+      <h3>Quick Revision</h3>
+      <p>Revise key ideas, formulas and important points before your test.</p>
+      <a class="btn btn-primary" id="revisionLink" href="revision.html">Revise Now →</a>
+    </article>
+  </section>
+
+  <section class="learning-tips">
+    <h2>Suggested study sequence</h2>
+    <ol>
+      <li>Start with the chapter notes and understand the basic concepts.</li>
+      <li>Review the formula sheet and write down important formulas.</li>
+      <li>Solve practice questions without looking at the solutions first.</li>
+      <li>Attempt verified previous-year questions separately.</li>
+      <li>Watch the relevant video lessons for concepts that need more clarity.</li>
+      <li>Finish with quick revision and update your chapter progress.</li>
+    </ol>
+  </section>
+</main>
+
+<nav class="mobile-learning-nav" aria-label="Mobile navigation">
+  <a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+</nav>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<script src="script.js" defer></script>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  const exam=params.get("exam")||"jee-main";
+  const subject=params.get("subject")||"Physics";
+  const chapter=params.get("chapter")||"Chapter Learning";
+  const number=params.get("number")||"1";
+  const examNames={
+    "jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG",
+    "mht-cet-pcm":"MHT-CET PCM","mht-cet-pcb":"MHT-CET PCB",
+    "maharashtra-8":"Maharashtra Board Standard 8","maharashtra-9":"Maharashtra Board Standard 9","maharashtra-10":"Maharashtra Board Standard 10",
+    "cbse-8":"CBSE Class 8","cbse-9":"CBSE Class 9","cbse-10":"CBSE Class 10",
+    "icse-8":"ICSE Class 8","icse-9":"ICSE Class 9","icse-10":"ICSE Class 10"
+  };
+  document.title=chapter+" | LEARNOVA.AI";
+  document.getElementById("chapterTitle").textContent=chapter;
+  document.getElementById("chapterLabel").textContent="CHAPTER "+number;
+  document.getElementById("chapterSubtitle").textContent=(examNames[exam]||exam)+" · "+subject+" · Learn, practise and revise.";
+  const chapterQuery="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
+  document.getElementById("backToChapters").href="chapters.html"+chapterQuery;
+  document.getElementById("backButton").href="chapters.html"+chapterQuery;
+
+  const resourceQuery=chapterQuery+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
+  ["notes","formulas","practice","pyq","videos","revision"].forEach(page=>{
+    document.getElementById(page+"Link").href=page+".html"+resourceQuery;
+  });
+
+  const storageKey="learnova_chapter_done_"+exam+"_"+subject+"_"+chapter;
+  const button=document.getElementById("markComplete");
+  const fill=document.getElementById("progressFill");
+  const text=document.getElementById("progressText");
+  function update(done){
+    fill.style.width=done?"100%":"0%";
+    text.textContent=done?"100% completed":"0% completed";
+    button.textContent=done?"✓ Chapter Completed — Undo":"✓ Mark Chapter Complete";
+    button.classList.toggle("btn-secondary",done);
+    button.classList.toggle("btn-primary",!done);
+  }
+  let completed=localStorage.getItem(storageKey)==="true";
+  update(completed);
+  button.addEventListener("click",()=>{
+    completed=!completed;
+    localStorage.setItem(storageKey,String(completed));
+    update(completed);
+    if(typeof window.showToast==="function"){
+      window.showToast(completed?"Chapter marked as complete":"Chapter completion undone");
+    }
+  });
+
+  document.getElementById("themeToggle").addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem("learnova_theme",next);
+  });
+  const saved=localStorage.getItem("learnova_theme");
+  if(saved)document.documentElement.dataset.theme=saved;
+})();
+</script>
+</body>
+</html>
