@@ -1,321 +1,262 @@
 
-/* ==========================================================
-   LEARNOVA.AI — PREMIUM 3D HOMEPAGE ANIMATION ENGINE
-   Version: 1.0
-   Engine: Three.js
-   ========================================================== */
+/* ============================================================
+   LEARNOVA.AI — ADVANCED 3D ANIMATION ENGINE
+   Version: 2.0
+   File: 3d-animations.js
 
-(() => {
-  "use strict";
+   Scenes:
+   1. Galaxy
+   2. NEET
+   3. JEE
+   4. MHT-CET PCM
+   5. MHT-CET PCB
+   6. School Boards
 
-  if (window.__LEARNOVA_3D_STARTED__) return;
-  window.__LEARNOVA_3D_STARTED__ = true;
+   Requires Three.js as an ES module.
+============================================================ */
 
-  const CONFIG = {
-    threeVersion: "0.170.0",
-    storageKey: "learnova-home-scene",
-    defaultScene: "galaxy",
-    maxPixelRatio: 1.7,
-    starCount: 1800,
-    mobileStarCount: 850,
-    transitionSpeed: 0.035,
-    cameraMovement: 0.035
-  };
+import * as THREE from
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-  const SCENES = [
-    "galaxy",
-    "neet",
-    "jee",
-    "mht-pcm",
-    "mht-pcb",
-    "boards"
-  ];
+/* ============================================================
+   CONFIGURATION
+============================================================ */
 
-  let THREE;
+const CONFIG = {
+  maxPixelRatio: 1.7,
+  mobilePixelRatio: 1.25,
+  transitionDuration: 1.15,
+  cameraDistance: 7,
+  particleCount: 950,
+  mobileParticleCount: 420,
+  starCount: 750,
+  mobileStarCount: 320
+};
+
+const SCENES = {
+  galaxy: {
+    title: "Explore the universe of knowledge",
+    labels: ["Knowledge", "Discovery", "Learning", "Innovation"],
+    color: 0xa855f7
+  },
+
+  neet: {
+    title: "Discover biology, medicine and life sciences",
+    labels: ["DNA Science", "Human Biology", "Cell Structure", "Medical Science"],
+    color: 0x48d6a5
+  },
+
+  jee: {
+    title: "Explore physics, atoms and engineering",
+    labels: ["Atomic Physics", "Energy", "Engineering", "Mathematics"],
+    color: 0xff9c48
+  },
+
+  "mhtcet-pcm": {
+    title: "Visualise mathematics, physics and technology",
+    labels: ["Mathematics", "Physics", "Circuits", "Innovation"],
+    color: 0x5d9cff
+  },
+
+  "mhtcet-pcb": {
+    title: "Explore cells, genetics and biological science",
+    labels: ["Genetics", "Cells", "Biology", "Life Science"],
+    color: 0x3ed5ad
+  },
+
+  boards: {
+    title: "Build strong foundations across school subjects",
+    labels: ["Mathematics", "Science", "Knowledge", "Creativity"],
+    color: 0xe8b35d
+  }
+};
+
+/* ============================================================
+   DOM REFERENCES
+============================================================ */
+
+const container = document.getElementById("learnova3D");
+const visual = document.getElementById("learnovaScene");
+
+if (!container || !visual) {
+  console.warn("LEARNOVA 3D: Homepage animation container not found.");
+} else {
+  initialiseLearnova3D();
+}
+
+/* ============================================================
+   MAIN ENGINE
+============================================================ */
+
+function initialiseLearnova3D() {
   let renderer;
   let scene;
   let camera;
-  let mainGroup;
-  let starField;
-  let animationFrame;
-  let resizeObserver;
-  let currentScene = CONFIG.defaultScene;
-  let targetCameraX = 0;
-  let targetCameraY = 0;
-  let pointerX = 0;
-  let pointerY = 0;
   let clock;
-  let animationObjects = [];
-  let isReady = false;
-  let isVisible = true;
 
+  let activeScene = "galaxy";
+  let currentGroup = null;
+  let nextGroup = null;
+
+  let transitionProgress = 1;
+  let transitionStart = 0;
+
+  let animationFrame = null;
+  let isRunning = false;
+  let isDisposed = false;
+
+  let width = 0;
+  let height = 0;
+
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const isMobile = window.matchMedia(
-    "(max-width: 700px)"
-  ).matches;
+  const pixelRatio = Math.min(
+    window.devicePixelRatio || 1,
+    isMobile ? CONFIG.mobilePixelRatio : CONFIG.maxPixelRatio
+  );
 
-  /* ----------------------------------------------------------
-     CREATE BACKGROUND CONTAINER
-  ---------------------------------------------------------- */
+  const particleCount = isMobile
+    ? CONFIG.mobileParticleCount
+    : CONFIG.particleCount;
 
-  const container = document.createElement("div");
-  container.id = "learnova-3d-background";
+  const starCount = isMobile
+    ? CONFIG.mobileStarCount
+    : CONFIG.starCount;
 
-  Object.assign(container.style, {
-    position: "fixed",
-    inset: "0",
-    width: "100%",
-    height: "100%",
-    overflow: "hidden",
-    pointerEvents: "none",
-    zIndex: "0",
-    opacity: "0",
-    transition: "opacity 1.2s ease",
-    background:
-      "radial-gradient(ellipse at 50% 40%, rgba(42,18,91,.22), transparent 70%)"
-  });
+  const groups = new Map();
 
-  document.documentElement.style.backgroundColor = "#080512";
+  const sceneDescription =
+    document.getElementById("sceneDescription");
 
-  function mountBackground() {
-    if (!document.body || container.isConnected) return;
+  const labels = [
+    document.getElementById("sceneLabelOne"),
+    document.getElementById("sceneLabelTwo"),
+    document.getElementById("sceneLabelThree"),
+    document.getElementById("sceneLabelFour")
+  ];
 
-    document.body.insertBefore(
-      container,
-      document.body.firstChild
+  const buttons = [
+    ...document.querySelectorAll("[data-scene-select]")
+  ];
+
+  const cleanupCallbacks = [];
+
+  /* ==========================================================
+     THREE.JS INITIALISATION
+  ========================================================== */
+
+  try {
+    scene = new THREE.Scene();
+
+    scene.background = new THREE.Color(0x080512);
+
+    camera = new THREE.PerspectiveCamera(
+      42,
+      1,
+      0.1,
+      100
     );
 
-    // Keep normal page content above the 3D background.
-    const style = document.createElement("style");
-    style.id = "learnova-3d-styles";
+    camera.position.set(0, 0, CONFIG.cameraDistance);
 
-    style.textContent = `
-      #learnova-3d-background {
-        isolation: isolate;
-      }
-
-      #learnova-3d-background canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      body > :not(#learnova-3d-background) {
-        position: relative;
-        z-index: 1;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #learnova-3d-background {
-          transition: none !important;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
-  }
-
-  /* ----------------------------------------------------------
-     THREE.JS LOADER
-  ---------------------------------------------------------- */
-
-  async function loadThree() {
-    try {
-      const url =
-        `https://cdn.jsdelivr.net/npm/three@${CONFIG.threeVersion}/build/three.module.js`;
-
-      const module = await import(url);
-      return module;
-    } catch (error) {
-      console.error(
-        "LEARNOVA.AI: Three.js could not be loaded.",
-        error
-      );
-
-      return null;
-    }
-  }
-
-  /* ----------------------------------------------------------
-     INITIALISE ENGINE
-  ---------------------------------------------------------- */
-
-  async function init() {
-    mountBackground();
-
-    THREE = await loadThree();
-
-    if (!THREE) {
-      container.style.background =
-        "radial-gradient(circle at 50% 35%, #25114e, #080512 75%)";
-
-      container.style.opacity = "1";
-      return;
-    }
-
-    try {
-      createRenderer();
-      createScene();
-      createCamera();
-      createLighting();
-      createStarField();
-
-      currentScene = getSavedScene();
-
-      buildScene(currentScene);
-      connectSceneControls();
-      connectMouseMovement();
-      connectVisibility();
-
-      if (!reducedMotion) {
-        startAnimation();
-      } else {
-        renderStaticScene();
-      }
-
-      isReady = true;
-      container.style.opacity = "1";
-
-      window.dispatchEvent(
-        new CustomEvent("learnova:3d-ready", {
-          detail: { scene: currentScene }
-        })
-      );
-
-    } catch (error) {
-      console.error("LEARNOVA.AI 3D initialisation error:", error);
-
-      container.style.opacity = "1";
-      container.style.background =
-        "radial-gradient(circle at center, #27114d, #080512)";
-    }
-  }
-
-  /* ----------------------------------------------------------
-     RENDERER
-  ---------------------------------------------------------- */
-
-  function createRenderer() {
     renderer = new THREE.WebGLRenderer({
       antialias: !isMobile,
       alpha: true,
       powerPreference: "high-performance"
     });
 
-    renderer.setPixelRatio(
-      Math.min(
-        window.devicePixelRatio || 1,
-        CONFIG.maxPixelRatio
-      )
-    );
-
-    renderer.setSize(
-      window.innerWidth,
-      window.innerHeight
-    );
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(1, 1);
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
+
+    renderer.domElement.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.domElement.style.display = "block";
 
     container.appendChild(renderer.domElement);
 
     clock = new THREE.Clock();
-  }
 
-  /* ----------------------------------------------------------
-     SCENE AND CAMERA
-  ---------------------------------------------------------- */
-
-  function createScene() {
-    scene = new THREE.Scene();
-
-    mainGroup = new THREE.Group();
-    scene.add(mainGroup);
-  }
-
-  function createCamera() {
-    camera = new THREE.PerspectiveCamera(
-      55,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
+  } catch (error) {
+    showFallback(
+      "3D visualisation is unavailable on this device."
     );
 
-    camera.position.set(0, 0, 16);
+    console.error("LEARNOVA 3D initialisation failed:", error);
+    return;
   }
 
-  /* ----------------------------------------------------------
+  /* ==========================================================
      LIGHTING
-  ---------------------------------------------------------- */
+  ========================================================== */
 
-  function createLighting() {
-    const ambient = new THREE.AmbientLight(
-      0xffffff,
-      1.3
-    );
+  const ambientLight = new THREE.AmbientLight(
+    0xffffff,
+    1.8
+  );
 
-    scene.add(ambient);
+  scene.add(ambientLight);
 
-    const purpleLight = new THREE.PointLight(
-      0x873dff,
-      90,
-      70
-    );
+  const mainLight = new THREE.PointLight(
+    0xb47aff,
+    65,
+    35
+  );
 
-    purpleLight.position.set(-7, 5, 8);
-    scene.add(purpleLight);
+  mainLight.position.set(3, 4, 6);
+  scene.add(mainLight);
 
-    const cyanLight = new THREE.PointLight(
-      0x00d9ff,
-      65,
-      65
-    );
+  const cyanLight = new THREE.PointLight(
+    0x62e5ff,
+    35,
+    30
+  );
 
-    cyanLight.position.set(7, -4, 7);
-    scene.add(cyanLight);
+  cyanLight.position.set(-4, -2, 3);
+  scene.add(cyanLight);
 
-    const whiteLight = new THREE.DirectionalLight(
-      0xffffff,
-      1.2
-    );
-
-    whiteLight.position.set(4, 8, 10);
-    scene.add(whiteLight);
-  }
-
-  /* ----------------------------------------------------------
+  /* ==========================================================
      MATERIAL HELPERS
-  ---------------------------------------------------------- */
+  ========================================================== */
 
-  function material(color, options = {}) {
+  function material(
+    color,
+    options = {}
+  ) {
     return new THREE.MeshStandardMaterial({
       color,
-      roughness: 0.32,
-      metalness: 0.35,
-      ...options
+      roughness: options.roughness ?? 0.42,
+      metalness: options.metalness ?? 0.35,
+      emissive: options.emissive ?? color,
+      emissiveIntensity: options.emissiveIntensity ?? 0.12,
+      transparent: options.transparent ?? false,
+      opacity: options.opacity ?? 1,
+      wireframe: options.wireframe ?? false
     });
   }
 
-  function glowingMaterial(color) {
-    return new THREE.MeshStandardMaterial({
-      color,
-      emissive: color,
-      emissiveIntensity: 1.5,
-      roughness: 0.3,
-      metalness: 0.2
-    });
-  }
-
-  function addSphere(group, x, y, z, radius, color) {
+  function createSphere(
+    radius,
+    color,
+    position,
+    group,
+    segments = 32
+  ) {
     const geometry = new THREE.SphereGeometry(
       radius,
-      24,
-      24
+      segments,
+      segments
     );
 
     const mesh = new THREE.Mesh(
@@ -323,31 +264,21 @@
       material(color)
     );
 
-    mesh.position.set(x, y, z);
+    mesh.position.set(...position);
+
     group.add(mesh);
 
     return mesh;
   }
 
-  function addGlowSphere(group, x, y, z, radius, color) {
-    const geometry = new THREE.SphereGeometry(
-      radius,
-      24,
-      24
-    );
-
-    const mesh = new THREE.Mesh(
-      geometry,
-      glowingMaterial(color)
-    );
-
-    mesh.position.set(x, y, z);
-    group.add(mesh);
-
-    return mesh;
-  }
-
-  function addRing(group, radius, tube, color) {
+  function createRing(
+    radius,
+    tube,
+    color,
+    group,
+    position = [0, 0, 0],
+    rotation = [0, 0, 0]
+  ) {
     const geometry = new THREE.TorusGeometry(
       radius,
       tube,
@@ -357,77 +288,65 @@
 
     const mesh = new THREE.Mesh(
       geometry,
-      glowingMaterial(color)
+      material(color, {
+        metalness: 0.7,
+        roughness: 0.25
+      })
     );
+
+    mesh.position.set(...position);
+    mesh.rotation.set(...rotation);
 
     group.add(mesh);
 
     return mesh;
   }
 
-  function addLine(group, start, end, color, thickness = 0.025) {
-    const direction = new THREE.Vector3()
-      .subVectors(end, start);
+  function createLine(
+    points,
+    color,
+    group,
+    opacity = 0.8
+  ) {
+    const geometry = new THREE.BufferGeometry()
+      .setFromPoints(
+        points.map(
+          point => new THREE.Vector3(...point)
+        )
+      );
 
-    const length = direction.length();
-
-    const geometry = new THREE.CylinderGeometry(
-      thickness,
-      thickness,
-      length,
-      8
-    );
-
-    const mesh = new THREE.Mesh(
+    const line = new THREE.Line(
       geometry,
-      glowingMaterial(color)
+      new THREE.LineBasicMaterial({
+        color,
+        transparent: true,
+        opacity
+      })
     );
 
-    mesh.position.copy(start)
-      .add(end)
-      .multiplyScalar(0.5);
+    group.add(line);
 
-    mesh.quaternion.setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      direction.normalize()
-    );
-
-    group.add(mesh);
-
-    return mesh;
+    return line;
   }
 
-  function cylinderBetween(group, a, b, color, radius = 0.035) {
-    return addLine(group, a, b, color, radius);
-  }
-
-  /* ----------------------------------------------------------
-     STAR FIELD
-  ---------------------------------------------------------- */
-
-  function createStarField() {
-    const count = isMobile
-      ? CONFIG.mobileStarCount
-      : CONFIG.starCount;
-
+  function createParticleField(
+    count,
+    color,
+    spread,
+    group,
+    size = 0.035
+  ) {
     const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
       positions[i * 3] =
-        (Math.random() - 0.5) * 100;
+        (Math.random() - 0.5) * spread;
 
       positions[i * 3 + 1] =
-        (Math.random() - 0.5) * 65;
+        (Math.random() - 0.5) * spread;
 
       positions[i * 3 + 2] =
-        (Math.random() - 0.5) * 75;
-
-      const shade = Math.random();
-
-      colors[i * 3] = 0.65 + shade * 0.35;
-      colors[i * 3 + 1] = 0.65 + shade * 0.35;
-      colors[i * 3 + 2] = 0.85 + shade * 0.15;
+        (Math.random() - 0.5) * spread;
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -437,877 +356,1267 @@
       new THREE.BufferAttribute(positions, 3)
     );
 
-    geometry.setAttribute(
-      "color",
-      new THREE.BufferAttribute(colors, 3)
-    );
-
     const points = new THREE.Points(
       geometry,
       new THREE.PointsMaterial({
-        size: isMobile ? 0.075 : 0.095,
-        vertexColors: true,
+        color,
+        size,
         transparent: true,
-        opacity: 0.85,
-        sizeAttenuation: true
+        opacity: 0.8,
+        sizeAttenuation: true,
+        depthWrite: false
       })
     );
 
-    starField = points;
-    scene.add(starField);
+    group.add(points);
+
+    return points;
   }
 
-  /* ----------------------------------------------------------
-     SCENE CLEANUP
-  ---------------------------------------------------------- */
+  function createOrbitalSystem(
+    group,
+    options = {}
+  ) {
+    const orbitCount = options.orbitCount ?? 3;
+    const colors = options.colors ?? [
+      0xa855f7,
+      0x62e5ff,
+      0xff78c9
+    ];
 
-  function clearMainGroup() {
-    animationObjects = [];
+    const radius = options.radius ?? 1.6;
 
-    while (mainGroup.children.length) {
-      const object = mainGroup.children[0];
+    for (let i = 0; i < orbitCount; i++) {
+      const orbitRadius = radius + i * 0.55;
 
-      mainGroup.remove(object);
+      const ring = createRing(
+        orbitRadius,
+        0.012,
+        colors[i % colors.length],
+        group,
+        [0, 0, 0],
+        [
+          Math.PI * 0.5 + i * 0.35,
+          i * 0.45,
+          i * 0.3
+        ]
+      );
 
-      object.traverse(child => {
-        if (child.geometry) {
-          child.geometry.dispose();
-        }
-
-        if (child.material) {
-          if (Array.isArray(child.material)) {
-            child.material.forEach(m => m.dispose());
-          } else {
-            child.material.dispose();
-          }
-        }
-      });
+      ring.userData.orbitSpeed = 0.12 + i * 0.08;
     }
   }
 
-  function registerAnimation(object, speed = 0.2) {
-    animationObjects.push({
-      object,
-      speed,
-      initialY: object.position.y,
-      rotationX: object.rotation.x,
-      rotationY: object.rotation.y,
-      rotationZ: object.rotation.z
-    });
-  }
-
-  /* ----------------------------------------------------------
-     1. GALAXY SCENE
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE 1 — GALAXY
+  ========================================================== */
 
   function buildGalaxy() {
-    const galaxy = new THREE.Group();
-    mainGroup.add(galaxy);
+    const group = new THREE.Group();
 
-    const core = addGlowSphere(
-      galaxy,
-      0, 0, 0,
-      1.15,
-      0x8b5cff
+    const core = createSphere(
+      0.7,
+      0xa855f7,
+      [0, 0, 0],
+      group,
+      48
     );
 
-    const coreRing = addRing(
-      galaxy,
-      2.1,
+    core.material.emissiveIntensity = 0.7;
+
+    createRing(
+      1.1,
       0.035,
-      0x9e65ff
+      0x62e5ff,
+      group,
+      [0, 0, 0],
+      [1.1, 0.2, 0.4]
     );
 
-    coreRing.rotation.x = 1.1;
-    coreRing.rotation.y = 0.4;
-
-    const ring2 = addRing(
-      galaxy,
-      3.1,
-      0.022,
-      0x13d9ff
+    createRing(
+      1.55,
+      0.018,
+      0xff78c9,
+      group,
+      [0, 0, 0],
+      [0.7, 0.5, 0.8]
     );
 
-    ring2.rotation.x = 1.65;
-    ring2.rotation.y = -0.3;
+    createOrbitalSystem(group, {
+      orbitCount: 3,
+      radius: 1.9
+    });
 
-    for (let i = 0; i < 12; i++) {
-      const angle = (i / 12) * Math.PI * 2;
+    createParticleField(
+      starCount,
+      0xd9c9ff,
+      14,
+      group,
+      0.025
+    );
 
-      const radius = 3.5 + Math.random() * 2.3;
+    const planetColors = [
+      0x62e5ff,
+      0xff78c9,
+      0x9a75ff,
+      0xffbd6d
+    ];
 
-      const planet = addSphere(
-        galaxy,
-        Math.cos(angle) * radius,
-        Math.sin(angle) * radius * 0.55,
-        (Math.random() - 0.5) * 2.2,
-        0.13 + Math.random() * 0.22,
+    planetColors.forEach((color, index) => {
+      const angle = index * Math.PI / 2;
+
+      const planet = createSphere(
+        0.12 + index * 0.025,
+        color,
         [
-          0x9c72ff,
-          0x13d9ff,
-          0xff75c8,
-          0x7d9bff
-        ][i % 4]
+          Math.cos(angle) * 2.1,
+          Math.sin(angle) * 1.25,
+          0
+        ],
+        group,
+        20
       );
 
-      registerAnimation(planet, 0.35 + Math.random() * 0.4);
-    }
+      planet.userData.floatOffset = index;
+    });
 
-    for (let i = 0; i < 7; i++) {
-      const angle = Math.random() * Math.PI * 2;
+    group.userData.animationType = "galaxy";
 
-      const planet = addGlowSphere(
-        galaxy,
-        Math.cos(angle) * (5 + Math.random() * 2),
-        Math.sin(angle) * 3,
-        (Math.random() - 0.5) * 3,
-        0.09,
-        i % 2 ? 0x00d9ff : 0xb67aff
-      );
-
-      registerAnimation(planet, 0.4);
-    }
-
-    registerAnimation(core, 0.1);
-    registerAnimation(coreRing, 0.12);
-    registerAnimation(ring2, -0.08);
-    registerAnimation(galaxy, 0.04);
+    return group;
   }
 
-  /* ----------------------------------------------------------
-     2. NEET — DNA AND BIOLOGY
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE 2 — NEET
+     DNA + CELL + BIOLOGY
+  ========================================================== */
 
-  function buildNEET() {
-    const dna = new THREE.Group();
-    mainGroup.add(dna);
+  function buildNeet() {
+    const group = new THREE.Group();
 
-    const count = 34;
-    const height = 11;
-    const turns = 3.3;
-    const radius = 1.65;
+    const helixGroup = new THREE.Group();
 
-    for (let i = 0; i < count; i++) {
-      const t = i / count;
+    group.add(helixGroup);
+
+    const height = 4.4;
+    const steps = 42;
+    const radius = 0.72;
+
+    const strandA = [];
+    const strandB = [];
+
+    for (let i = 0; i < steps; i++) {
+      const t = i / (steps - 1);
       const y = (t - 0.5) * height;
-      const angle = t * Math.PI * 2 * turns;
+      const angle = t * Math.PI * 5;
 
       const x1 = Math.cos(angle) * radius;
       const z1 = Math.sin(angle) * radius;
 
-      const x2 = Math.cos(angle + Math.PI) * radius;
-      const z2 = Math.sin(angle + Math.PI) * radius;
+      const x2 = -x1;
+      const z2 = -z1;
 
-      const bead1 = addGlowSphere(
-        dna, x1, y, z1, 0.11, 0x00d9ff
+      strandA.push([x1, y, z1]);
+      strandB.push([x2, y, z2]);
+
+      const beadA = createSphere(
+        0.075,
+        0x48d6a5,
+        [x1, y, z1],
+        helixGroup,
+        14
       );
 
-      const bead2 = addGlowSphere(
-        dna, x2, y, z2, 0.11, 0xb46cff
+      const beadB = createSphere(
+        0.075,
+        0x7baaff,
+        [x2, y, z2],
+        helixGroup,
+        14
       );
 
-      cylinderBetween(
-        dna,
-        new THREE.Vector3(x1, y, z1),
-        new THREE.Vector3(x2, y, z2),
-        0xff8bdb,
-        0.025
-      );
+      beadA.material.emissiveIntensity = 0.4;
+      beadB.material.emissiveIntensity = 0.4;
 
-      registerAnimation(bead1, 0.15);
-      registerAnimation(bead2, 0.15);
+      if (i % 2 === 0) {
+        createLine(
+          [
+            [x1, y, z1],
+            [x2, y, z2]
+          ],
+          0xd4fff0,
+          helixGroup,
+          0.7
+        );
+      }
     }
 
-    const molecule = new THREE.Group();
-    dna.add(molecule);
+    createLine(
+      strandA,
+      0x48d6a5,
+      helixGroup,
+      0.9
+    );
 
-    for (let i = 0; i < 14; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const distance = 3.5 + Math.random() * 2.4;
+    createLine(
+      strandB,
+      0x7baaff,
+      helixGroup,
+      0.9
+    );
 
-      const atom = addSphere(
-        molecule,
-        Math.cos(angle) * distance,
-        (Math.random() - 0.5) * 8,
-        Math.sin(angle) * distance,
-        0.17 + Math.random() * 0.12,
-        i % 2 ? 0x21d9ff : 0xa96dff
-      );
+    createSphere(
+      0.85,
+      0x3ed5ad,
+      [0, 0, -1.4],
+      group,
+      36
+    ).material.transparent = true;
 
-      registerAnimation(atom, 0.2);
-    }
+    group.children[group.children.length - 1]
+      .material.opacity = 0.18;
 
-    registerAnimation(dna, 0.1);
-    registerAnimation(molecule, -0.08);
+    createRing(
+      1.15,
+      0.025,
+      0x8df5cb,
+      group,
+      [0, 0, -1.4],
+      [0.5, 0.8, 0]
+    );
+
+    createParticleField(
+      particleCount,
+      0x8df5cb,
+      10,
+      group,
+      0.025
+    );
+
+    helixGroup.position.set(0.1, 0, 0.2);
+
+    group.userData.animationType = "neet";
+
+    return group;
   }
 
-  /* ----------------------------------------------------------
-     3. JEE — ATOM AND PHYSICS
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE 3 — JEE
+     ATOM + PHYSICS + ENGINEERING
+  ========================================================== */
 
-  function buildJEE() {
-    const atom = new THREE.Group();
-    mainGroup.add(atom);
+  function buildJee() {
+    const group = new THREE.Group();
 
-    addGlowSphere(
-      atom,
-      0, 0, 0,
-      0.95,
-      0xb26bff
-    );
+    const nucleus = new THREE.Group();
 
-    const colors = [
-      0x13d9ff,
-      0xa56aff,
-      0xff71ca
+    group.add(nucleus);
+
+    const nucleusColors = [
+      0xff9c48,
+      0xffd36b,
+      0xd58aff,
+      0x70dfff
     ];
 
-    for (let i = 0; i < 3; i++) {
-      const orbit = addRing(
-        atom,
-        2.5,
-        0.035,
-        colors[i]
+    nucleusColors.forEach((color, index) => {
+      createSphere(
+        0.22,
+        color,
+        [
+          Math.sin(index * 2) * 0.23,
+          Math.cos(index * 2) * 0.23,
+          (index % 2) * 0.2
+        ],
+        nucleus,
+        24
+      );
+    });
+
+    const orbitalColors = [
+      0xff9c48,
+      0x70dfff,
+      0xd58aff
+    ];
+
+    orbitalColors.forEach((color, index) => {
+      const orbit = createRing(
+        1.55,
+        0.025,
+        color,
+        group,
+        [0, 0, 0],
+        [
+          Math.PI / 2 + index * 0.7,
+          index * 0.7,
+          index * 0.5
+        ]
       );
 
-      orbit.rotation.x = i * 0.85;
-      orbit.rotation.y = i * 0.65;
-
-      registerAnimation(orbit, 0.18 + i * 0.05);
-
-      const electron = addGlowSphere(
-        orbit,
-        2.5, 0, 0,
-        0.17,
-        colors[i]
+      const electron = createSphere(
+        0.12,
+        color,
+        [1.55, 0, 0],
+        group,
+        20
       );
 
-      registerAnimation(electron, 0.3);
-    }
+      electron.userData.orbit = orbit;
+      electron.userData.orbitIndex = index;
+      electron.userData.electron = true;
+    });
 
-    // Engineering geometry: wireframe cube.
-    const cubeGeometry = new THREE.BoxGeometry(
-      2.2, 2.2, 2.2
+    createParticleField(
+      180,
+      0xffd6aa,
+      9,
+      group,
+      0.025
     );
 
-    const cube = new THREE.LineSegments(
-      new THREE.EdgesGeometry(cubeGeometry),
-      new THREE.LineBasicMaterial({
-        color: 0x19dfff,
+    group.userData.animationType = "jee";
+
+    return group;
+  }
+
+  /* ==========================================================
+     SCENE 4 — MHT-CET PCM
+     MATHEMATICS + CIRCUITS + PHYSICS
+  ========================================================== */
+
+  function buildPcm() {
+    const group = new THREE.Group();
+
+    const geometryMaterial = material(
+      0x5d9cff,
+      {
+        metalness: 0.55,
+        roughness: 0.3
+      }
+    );
+
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(1.25, 1.25, 1.25),
+      geometryMaterial
+    );
+
+    group.add(cube);
+
+    const wireCube = new THREE.Mesh(
+      new THREE.BoxGeometry(1.65, 1.65, 1.65),
+      material(0x75e8ff, {
+        wireframe: true,
         transparent: true,
-        opacity: 0.8
+        opacity: 0.65,
+        emissiveIntensity: 0.5
       })
     );
 
-    cube.position.set(4.4, 1.8, -1);
-    atom.add(cube);
+    group.add(wireCube);
 
-    registerAnimation(cube, 0.16);
-
-    // Floating physics spheres.
-    for (let i = 0; i < 9; i++) {
-      const ball = addGlowSphere(
-        atom,
-        (Math.random() - 0.5) * 10,
-        (Math.random() - 0.5) * 8,
-        (Math.random() - 0.5) * 5,
-        0.12 + Math.random() * 0.12,
-        i % 2 ? 0x17dcff : 0x9e6cff
-      );
-
-      registerAnimation(ball, 0.25);
-    }
-
-    registerAnimation(atom, 0.08);
-  }
-
-  /* ----------------------------------------------------------
-     4. MHT-CET PCM — PHYSICS AND CIRCUITS
-  ---------------------------------------------------------- */
-
-  function buildPCM() {
-    const physics = new THREE.Group();
-    mainGroup.add(physics);
-
-    // Circuit path.
-    const points = [
-      [-4, 2, 0],
-      [-2, 2, 0],
-      [-2, 0, 0],
-      [1, 0, 0],
-      [1, 2, 0],
-      [4, 2, 0],
-      [4, -2, 0],
-      [0, -2, 0]
-    ];
-
-    for (let i = 0; i < points.length - 1; i++) {
-      cylinderBetween(
-        physics,
-        new THREE.Vector3(...points[i]),
-        new THREE.Vector3(...points[i + 1]),
-        0x16dfff,
-        0.035
-      );
-    }
-
-    // Circuit nodes.
-    points.forEach((p, i) => {
-      const node = addGlowSphere(
-        physics,
-        p[0], p[1], p[2],
-        0.16,
-        i % 2 ? 0xb66bff : 0x00dfff
-      );
-
-      registerAnimation(node, 0.25);
-    });
-
-    // Floating 3D geometric shapes.
-    const shapes = [
-      new THREE.TetrahedronGeometry(0.85),
-      new THREE.OctahedronGeometry(0.75),
-      new THREE.IcosahedronGeometry(0.8)
-    ];
-
-    shapes.forEach((geometry, i) => {
-      const mesh = new THREE.Mesh(
-        geometry,
-        material(i % 2 ? 0x8f65ff : 0x00cce8, {
-          wireframe: true
-        })
-      );
-
-      mesh.position.set(
-        -5 + i * 5,
-        -3.1,
-        -1
-      );
-
-      physics.add(mesh);
-      registerAnimation(mesh, 0.2);
-    });
-
-    // Motion path.
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-5, -4, -2),
-      new THREE.Vector3(-2, -1, -2),
-      new THREE.Vector3(1, 2, -2),
-      new THREE.Vector3(4, 3, -2)
-    ]);
-
-    const path = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 80, 0.035, 8, false),
-      glowingMaterial(0xff75d1)
+    createRing(
+      1.75,
+      0.025,
+      0xa78bfa,
+      group,
+      [0, 0, 0],
+      [0.8, 0.5, 0.3]
     );
 
-    physics.add(path);
+    const circuitPoints = [
+      [-2.4, 1.2, 0],
+      [-1.4, 1.2, 0],
+      [-1.4, 0.4, 0],
+      [1.4, 0.4, 0],
+      [1.4, 1.2, 0],
+      [2.4, 1.2, 0]
+    ];
 
-    registerAnimation(physics, 0.06);
+    createLine(
+      circuitPoints,
+      0x75e8ff,
+      group,
+      0.9
+    );
+
+    const circuitNodes = [
+      [-2.4, 1.2, 0],
+      [-1.4, 0.4, 0],
+      [1.4, 0.4, 0],
+      [2.4, 1.2, 0]
+    ];
+
+    circuitNodes.forEach((position, index) => {
+      createSphere(
+        0.09,
+        index % 2 ? 0xa78bfa : 0x75e8ff,
+        position,
+        group,
+        16
+      );
+    });
+
+    createParticleField(
+      particleCount,
+      0x9ccaff,
+      9,
+      group,
+      0.025
+    );
+
+    group.userData.animationType = "pcm";
+
+    return group;
   }
 
-  /* ----------------------------------------------------------
-     5. MHT-CET PCB — CELL AND BIOLOGY
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE 5 — MHT-CET PCB
+     CELLS + ORGANELLES + BIOLOGY
+  ========================================================== */
 
-  function buildPCB() {
+  function buildPcb() {
+    const group = new THREE.Group();
+
     const cell = new THREE.Group();
-    mainGroup.add(cell);
 
-    // Cell membrane.
+    group.add(cell);
+
     const membrane = new THREE.Mesh(
-      new THREE.SphereGeometry(3.5, 40, 40),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x8d5dff,
+      new THREE.SphereGeometry(1.7, 48, 48),
+      material(0x3ed5ad, {
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.17,
         roughness: 0.2,
-        metalness: 0.1,
-        side: THREE.DoubleSide
+        emissiveIntensity: 0.35
       })
     );
 
     cell.add(membrane);
 
-    const membraneOutline = addRing(
+    createRing(
+      1.72,
+      0.035,
+      0x8df5cb,
       cell,
-      3.55,
-      0.07,
-      0x13d9ff
+      [0, 0, 0],
+      [0.2, 0.4, 0]
     );
 
-    membraneOutline.rotation.x = 0.4;
-
-    // Nucleus.
-    const nucleus = addGlowSphere(
+    const nucleus = createSphere(
+      0.62,
+      0x79baff,
+      [0, 0, 0],
       cell,
-      0, 0, 0,
-      1.05,
-      0xb76cff
+      36
     );
 
-    // Organelles.
-    for (let i = 0; i < 12; i++) {
-      const angle = i * Math.PI * 2 / 12;
+    nucleus.material.emissiveIntensity = 0.45;
 
-      const organelle = addSphere(
+    createSphere(
+      0.22,
+      0xc6e6ff,
+      [0.1, 0.1, 0.35],
+      cell,
+      24
+    );
+
+    const organelleColors = [
+      0x8df5cb,
+      0x79baff,
+      0x48d6a5,
+      0xd58aff,
+      0xffc47a,
+      0x62e5ff
+    ];
+
+    for (let i = 0; i < 13; i++) {
+      const angle = i * Math.PI * 2 / 13;
+
+      const radius = 0.95 + (i % 3) * 0.18;
+
+      const organelle = createSphere(
+        0.13 + (i % 3) * 0.035,
+        organelleColors[i % organelleColors.length],
+        [
+          Math.cos(angle) * radius,
+          Math.sin(angle) * radius,
+          (i % 3 - 1) * 0.35
+        ],
         cell,
-        Math.cos(angle) * 2.25,
-        Math.sin(angle) * 1.7,
-        (Math.random() - 0.5) * 1.5,
-        0.27,
-        i % 2 ? 0x00d9ff : 0xff79c9
+        18
       );
 
-      registerAnimation(organelle, 0.2);
+      organelle.userData.floatOffset = i;
     }
 
-    // Mitochondria-like structures.
-    for (let i = 0; i < 4; i++) {
-      const mitochondrion = new THREE.Mesh(
-        new THREE.SphereGeometry(0.45, 20, 16),
-        glowingMaterial(0xff9a56)
-      );
+    createParticleField(
+      200,
+      0x8df5cb,
+      8,
+      group,
+      0.025
+    );
 
-      mitochondrion.scale.set(1.4, 0.65, 0.75);
+    group.userData.animationType = "pcb";
 
-      mitochondrion.position.set(
-        (Math.random() - 0.5) * 4,
-        (Math.random() - 0.5) * 4,
-        1
-      );
-
-      cell.add(mitochondrion);
-      registerAnimation(mitochondrion, 0.16);
-    }
-
-    registerAnimation(cell, 0.09);
-    registerAnimation(nucleus, 0.2);
-    registerAnimation(membraneOutline, -0.08);
+    return group;
   }
 
-  /* ----------------------------------------------------------
-     6. SCHOOL BOARDS — MATHEMATICS AND SCIENCE
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE 6 — SCHOOL BOARDS
+     MATHEMATICS + GEOMETRY + SCIENCE
+  ========================================================== */
 
   function buildBoards() {
-    const geometryWorld = new THREE.Group();
-    mainGroup.add(geometryWorld);
+    const group = new THREE.Group();
 
-    // Rotating cube.
-    const cube = new THREE.Mesh(
-      new THREE.BoxGeometry(2.5, 2.5, 2.5),
-      new THREE.MeshStandardMaterial({
-        color: 0x8e5cff,
-        wireframe: true,
-        emissive: 0x5930b0,
-        emissiveIntensity: 0.8
-      })
+    const torus = new THREE.Mesh(
+      new THREE.TorusGeometry(
+        1.1,
+        0.06,
+        16,
+        80
+      ),
+      material(0xe8b35d)
     );
 
-    cube.position.set(-3, 0.5, 0);
-    geometryWorld.add(cube);
+    group.add(torus);
 
-    // Sphere.
     const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.3, 28, 28),
-      material(0x13d9ff, {
-        wireframe: true
-      })
+      new THREE.SphereGeometry(
+        0.62,
+        32,
+        32
+      ),
+      material(0x83d9ff)
     );
 
-    sphere.position.set(2.5, 1.2, 0);
-    geometryWorld.add(sphere);
+    sphere.position.set(-1.3, 0.3, 0);
+    group.add(sphere);
 
-    // Pyramid.
     const pyramid = new THREE.Mesh(
-      new THREE.ConeGeometry(1.5, 2.5, 4),
-      material(0xff78c9, {
-        wireframe: true
-      })
+      new THREE.ConeGeometry(
+        0.75,
+        1.35,
+        4
+      ),
+      material(0xd99aff)
     );
 
-    pyramid.position.set(0, -2.3, 0);
-    geometryWorld.add(pyramid);
+    pyramid.position.set(1.3, -0.2, 0);
+    pyramid.rotation.y = Math.PI / 4;
 
-    // Orbit rings.
-    const orbit1 = addRing(
-      geometryWorld,
-      4.9,
-      0.025,
-      0x16dfff
-    );
+    group.add(pyramid);
 
-    orbit1.rotation.x = 1.1;
+    const geometry = new THREE.BufferGeometry();
 
-    const orbit2 = addRing(
-      geometryWorld,
-      5.7,
-      0.025,
-      0xa66cff
-    );
+    const gridPoints = [];
 
-    orbit2.rotation.y = 0.8;
-
-    // Floating geometry particles.
-    for (let i = 0; i < 15; i++) {
-      const ball = addGlowSphere(
-        geometryWorld,
-        (Math.random() - 0.5) * 12,
-        (Math.random() - 0.5) * 8,
-        (Math.random() - 0.5) * 4,
-        0.09 + Math.random() * 0.08,
-        i % 2 ? 0x00dfff : 0xb36cff
+    for (let i = -5; i <= 5; i++) {
+      gridPoints.push(
+        [i * 0.35, -1.65, -0.6],
+        [i * 0.35, 1.65, -0.6]
       );
 
-      registerAnimation(ball, 0.2);
+      gridPoints.push(
+        [-1.75, i * 0.33, -0.6],
+        [1.75, i * 0.33, -0.6]
+      );
     }
 
-    registerAnimation(cube, 0.2);
-    registerAnimation(sphere, 0.18);
-    registerAnimation(pyramid, 0.15);
-    registerAnimation(orbit1, 0.09);
-    registerAnimation(orbit2, -0.08);
-    registerAnimation(geometryWorld, 0.04);
+    geometry.setFromPoints(
+      gridPoints.map(
+        point => new THREE.Vector3(...point)
+      )
+    );
+
+    const grid = new THREE.LineSegments(
+      geometry,
+      new THREE.LineBasicMaterial({
+        color: 0x83d9ff,
+        transparent: true,
+        opacity: 0.3
+      })
+    );
+
+    group.add(grid);
+
+    createRing(
+      1.8,
+      0.018,
+      0xe8b35d,
+      group,
+      [0, 0, -0.5],
+      [0.5, 0.3, 0]
+    );
+
+    createParticleField(
+      180,
+      0xd9caff,
+      9,
+      group,
+      0.025
+    );
+
+    group.userData.animationType = "boards";
+
+    return group;
   }
 
-  /* ----------------------------------------------------------
-     SCENE BUILDER
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     SCENE FACTORY
+  ========================================================== */
 
-  function buildScene(name) {
-    if (!THREE || !mainGroup) return;
+  const builders = {
+    galaxy: buildGalaxy,
+    neet: buildNeet,
+    jee: buildJee,
+    "mhtcet-pcm": buildPcm,
+    "mhtcet-pcb": buildPcb,
+    boards: buildBoards
+  };
 
-    const selected = SCENES.includes(name)
-      ? name
-      : CONFIG.defaultScene;
+  function getSceneGroup(name) {
+    if (groups.has(name)) {
+      return groups.get(name);
+    }
 
-    clearMainGroup();
+    const builder = builders[name];
 
-    currentScene = selected;
+    if (!builder) {
+      console.warn("Unknown LEARNOVA scene:", name);
+      return null;
+    }
 
-    switch (selected) {
+    const group = builder();
+
+    group.visible = false;
+    group.scale.setScalar(0.9);
+
+    scene.add(group);
+    groups.set(name, group);
+
+    return group;
+  }
+
+  /* ==========================================================
+     SCENE LABELS AND BUTTONS
+  ========================================================== */
+
+  function updateSceneUI(name) {
+    const data = SCENES[name];
+
+    if (!data) return;
+
+    visual.dataset.scene = name;
+
+    if (sceneDescription) {
+      sceneDescription.textContent = data.title;
+    }
+
+    labels.forEach((label, index) => {
+      if (label) {
+        label.textContent = data.labels[index] || "";
+      }
+    });
+
+    buttons.forEach(button => {
+      const selected =
+        button.dataset.sceneSelect === name;
+
+      button.classList.toggle("active", selected);
+
+      button.setAttribute(
+        "aria-pressed",
+        selected ? "true" : "false"
+      );
+    });
+
+    const color = new THREE.Color(data.color);
+
+    mainLight.color.copy(color);
+
+    if (scene.background) {
+      scene.background.set(0x080512);
+    }
+  }
+
+  /* ==========================================================
+     SCENE TRANSITIONS
+  ========================================================== */
+
+  function switchScene(name, force = false) {
+    if (!builders[name] || isDisposed) return;
+
+    if (name === activeScene && !force) return;
+
+    const target = getSceneGroup(name);
+
+    if (!target) return;
+
+    if (nextGroup && nextGroup !== target) {
+      nextGroup.visible = false;
+      nextGroup.scale.setScalar(0.9);
+    }
+
+    if (currentGroup) {
+      currentGroup.visible = true;
+    }
+
+    nextGroup = target;
+
+    nextGroup.visible = true;
+    nextGroup.scale.setScalar(0.9);
+
+    transitionProgress = reducedMotion ? 1 : 0;
+    transitionStart = clock.elapsedTime;
+
+    if (reducedMotion && currentGroup) {
+      currentGroup.visible = false;
+    }
+
+    activeScene = name;
+
+    updateSceneUI(name);
+
+    if (transitionProgress >= 1) {
+      if (currentGroup) {
+        currentGroup.visible = false;
+      }
+
+      currentGroup = nextGroup;
+      nextGroup = null;
+      currentGroup.scale.setScalar(1);
+    }
+  }
+
+  /* ==========================================================
+     ANIMATION LOGIC
+  ========================================================== */
+
+  function animateGroup(group, elapsed, delta) {
+    if (!group) return;
+
+    const type = group.userData.animationType;
+
+    switch (type) {
+      case "galaxy":
+        group.rotation.y += delta * 0.12;
+        group.rotation.z += delta * 0.04;
+
+        group.children.forEach(child => {
+          if (child.userData.floatOffset !== undefined) {
+            child.position.y +=
+              Math.sin(
+                elapsed * 1.4 +
+                child.userData.floatOffset
+              ) * delta * 0.12;
+          }
+        });
+        break;
+
       case "neet":
-        buildNEET();
+        group.rotation.y = Math.sin(elapsed * 0.3) * 0.25;
+
+        group.children[0].rotation.y += delta * 0.25;
+        group.children[0].rotation.z =
+          Math.sin(elapsed * 0.5) * 0.1;
         break;
 
       case "jee":
-        buildJEE();
+        group.rotation.y += delta * 0.1;
+        group.rotation.x =
+          Math.sin(elapsed * 0.35) * 0.12;
+
+        group.children.forEach(child => {
+          if (child.userData.electron) {
+            const index = child.userData.orbitIndex;
+
+            const angle =
+              elapsed * (0.8 + index * 0.25) +
+              index * Math.PI * 0.8;
+
+            const orbitRadius = 1.55;
+
+            const orbit = child.userData.orbit;
+
+            const position = new THREE.Vector3(
+              Math.cos(angle) * orbitRadius,
+              Math.sin(angle) * orbitRadius,
+              0
+            );
+
+            position.applyEuler(orbit.rotation);
+
+            child.position.copy(position);
+          }
+        });
         break;
 
-      case "mht-pcm":
-        buildPCM();
+      case "pcm":
+        group.children[0].rotation.x += delta * 0.28;
+        group.children[0].rotation.y += delta * 0.4;
+
+        group.children[1].rotation.x -= delta * 0.18;
+        group.children[1].rotation.y += delta * 0.22;
+
+        group.rotation.y =
+          Math.sin(elapsed * 0.35) * 0.12;
         break;
 
-      case "mht-pcb":
-        buildPCB();
+      case "pcb":
+        group.rotation.y = Math.sin(elapsed * 0.35) * 0.25;
+        group.rotation.x = Math.sin(elapsed * 0.2) * 0.08;
+
+        group.children[0].rotation.y += delta * 0.12;
+
+        group.children[0].children.forEach(child => {
+          if (child.userData.floatOffset !== undefined) {
+            child.position.z =
+              Math.sin(
+                elapsed * 1.2 +
+                child.userData.floatOffset
+              ) * 0.08;
+          }
+        });
         break;
 
       case "boards":
-        buildBoards();
+        group.children[0].rotation.x += delta * 0.2;
+        group.children[0].rotation.y += delta * 0.25;
+
+        group.children[1].rotation.y += delta * 0.35;
+        group.children[2].rotation.y -= delta * 0.3;
+
+        group.rotation.y =
+          Math.sin(elapsed * 0.3) * 0.12;
         break;
-
-      default:
-        buildGalaxy();
-        break;
-    }
-
-    try {
-      localStorage.setItem(
-        CONFIG.storageKey,
-        selected
-      );
-    } catch (error) {
-      // Storage may be unavailable.
-    }
-
-    window.dispatchEvent(
-      new CustomEvent("learnova:scene-changed", {
-        detail: { scene: selected }
-      })
-    );
-
-    if (reducedMotion) {
-      renderStaticScene();
     }
   }
 
-  /* ----------------------------------------------------------
-     GET SAVED SCENE
-  ---------------------------------------------------------- */
-
-  function getSavedScene() {
-    try {
-      const saved = localStorage.getItem(
-        CONFIG.storageKey
-      );
-
-      if (SCENES.includes(saved)) return saved;
-    } catch (error) {
-      // Use default scene.
-    }
-
-    return CONFIG.defaultScene;
-  }
-
-  /* ----------------------------------------------------------
-     CONNECT SCENE SELECTOR
-  ---------------------------------------------------------- */
-
-  function connectSceneControls() {
-    const selectors = document.querySelectorAll(
-      [
-        "[data-learnova-scene]",
-        "#sceneSelector",
-        "#homeSceneSelector",
-        "#scene-selector",
-        "#home-scene-selector"
-      ].join(",")
-    );
-
-    selectors.forEach(selector => {
-      if (selector.dataset.learnova3dConnected === "true") {
-        return;
-      }
-
-      selector.dataset.learnova3dConnected = "true";
-
-      if (selector.tagName === "SELECT") {
-        selector.value = currentScene;
-
-        selector.addEventListener("change", () => {
-          changeScene(selector.value);
-        });
-      }
-    });
-
-    const sceneButtons = document.querySelectorAll(
-      "[data-scene]"
-    );
-
-    sceneButtons.forEach(button => {
-      if (button.dataset.learnova3dConnected === "true") {
-        return;
-      }
-
-      button.dataset.learnova3dConnected = "true";
-
-      button.addEventListener("click", () => {
-        changeScene(button.dataset.scene);
-      });
-    });
-  }
-
-  /* ----------------------------------------------------------
-     CHANGE SCENE — PUBLIC FUNCTION
-  ---------------------------------------------------------- */
-
-  function changeScene(name) {
-    if (!SCENES.includes(name)) return;
-
-    if (!isReady) {
-      try {
-        localStorage.setItem(CONFIG.storageKey, name);
-      } catch (error) {}
-      return;
-    }
-
-    buildScene(name);
-  }
-
-  /* ----------------------------------------------------------
-     MOUSE MOVEMENT
-  ---------------------------------------------------------- */
-
-  function connectMouseMovement() {
-    if (isMobile || reducedMotion) return;
-
-    window.addEventListener(
-      "pointermove",
-      event => {
-        pointerX =
-          (event.clientX / window.innerWidth - 0.5) * 2;
-
-        pointerY =
-          (event.clientY / window.innerHeight - 0.5) * 2;
-      },
-      { passive: true }
-    );
-  }
-
-  /* ----------------------------------------------------------
-     VISIBILITY OPTIMISATION
-  ---------------------------------------------------------- */
-
-  function connectVisibility() {
-    document.addEventListener(
-      "visibilitychange",
-      () => {
-        isVisible = !document.hidden;
-
-        if (isVisible && !reducedMotion) {
-          startAnimation();
-        }
-      }
-    );
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        isVisible = entries[0].isIntersecting;
-
-        if (isVisible && !reducedMotion) {
-          startAnimation();
-        }
-      });
-
-      observer.observe(document.documentElement);
-    }
-  }
-
-  /* ----------------------------------------------------------
-     RESIZE
-  ---------------------------------------------------------- */
+  /* ==========================================================
+     CAMERA AND RESPONSIVE RESIZE
+  ========================================================== */
 
   function resize() {
-    if (!renderer || !camera) return;
+    if (isDisposed) return;
 
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const rect = container.getBoundingClientRect();
+
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
 
     camera.aspect = width / height;
+
+    camera.position.z = width < 420 ? 8.2 : 7;
+
     camera.updateProjectionMatrix();
 
-    renderer.setSize(width, height);
-
-    renderer.setPixelRatio(
-      Math.min(
-        window.devicePixelRatio || 1,
-        CONFIG.maxPixelRatio
-      )
-    );
+    renderer.setSize(width, height, false);
   }
 
-  window.addEventListener("resize", resize, {
-    passive: true
+  const resizeObserver = new ResizeObserver(resize);
+
+  resizeObserver.observe(container);
+
+  cleanupCallbacks.push(() => {
+    resizeObserver.disconnect();
   });
 
-  /* ----------------------------------------------------------
-     ANIMATION LOOP
-  ---------------------------------------------------------- */
+  window.addEventListener("resize", resize);
 
-  function animate() {
-    animationFrame = null;
+  cleanupCallbacks.push(() => {
+    window.removeEventListener("resize", resize);
+  });
 
-    if (!isVisible || !renderer || !scene) return;
+  resize();
 
-    animationFrame = requestAnimationFrame(animate);
+  /* ==========================================================
+     SCENE BUTTON EVENTS
+  ========================================================== */
 
-    const elapsed = clock.getElapsedTime();
+  buttons.forEach(button => {
+    const handler = () => {
+      const name = button.dataset.sceneSelect;
+
+      if (name) {
+        switchScene(name);
+
+        try {
+          localStorage.setItem(
+            "learnova-home-scene",
+            name
+          );
+        } catch (error) {
+          // Storage may be disabled.
+        }
+      }
+    };
+
+    button.addEventListener("click", handler);
+
+    cleanupCallbacks.push(() => {
+      button.removeEventListener("click", handler);
+    });
+  });
+
+  /* ==========================================================
+     MOUSE MOVEMENT — SUBTLE 3D PARALLAX
+  ========================================================== */
+
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const pointerHandler = event => {
+    const rect = visual.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    pointerX =
+      ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+
+    pointerY =
+      ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
+
+  if (!isMobile && !reducedMotion) {
+    visual.addEventListener("pointermove", pointerHandler);
+
+    cleanupCallbacks.push(() => {
+      visual.removeEventListener(
+        "pointermove",
+        pointerHandler
+      );
+    });
+
+    const leaveHandler = () => {
+      pointerX = 0;
+      pointerY = 0;
+    };
+
+    visual.addEventListener("pointerleave", leaveHandler);
+
+    cleanupCallbacks.push(() => {
+      visual.removeEventListener(
+        "pointerleave",
+        leaveHandler
+      );
+    });
+  }
+
+  /* ==========================================================
+     RENDER LOOP
+  ========================================================== */
+
+  function render() {
+    if (!isRunning || isDisposed) return;
+
+    animationFrame = requestAnimationFrame(render);
 
     const delta = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.elapsedTime;
 
-    // Gentle camera response.
-    targetCameraX = pointerX * CONFIG.cameraMovement * 12;
-    targetCameraY = -pointerY * CONFIG.cameraMovement * 12;
-
-    camera.position.x +=
-      (targetCameraX - camera.position.x) * 0.025;
-
-    camera.position.y +=
-      (targetCameraY - camera.position.y) * 0.025;
-
-    camera.lookAt(0, 0, 0);
-
-    // Slowly rotate star field.
-    if (starField) {
-      starField.rotation.y += delta * 0.006;
-      starField.rotation.x += delta * 0.002;
+    if (currentGroup) {
+      animateGroup(currentGroup, elapsed, delta);
     }
 
-    // Animate scene objects.
-    animationObjects.forEach(item => {
-      const object = item.object;
+    if (nextGroup) {
+      animateGroup(nextGroup, elapsed, delta);
 
-      if (!object) return;
+      const progress = reducedMotion
+        ? 1
+        : Math.min(
+            (elapsed - transitionStart) /
+              CONFIG.transitionDuration,
+            1
+          );
 
-      object.rotation.y += delta * item.speed;
-      object.rotation.x += delta * item.speed * 0.35;
+      const eased = progress * progress * (3 - 2 * progress);
 
-      object.position.y =
-        item.initialY +
-        Math.sin(elapsed * item.speed + item.initialY) * 0.035;
-    });
+      nextGroup.scale.setScalar(
+        0.9 + 0.1 * eased
+      );
+
+      if (currentGroup) {
+        currentGroup.scale.setScalar(
+          1 - 0.1 * eased
+        );
+      }
+
+      if (progress >= 1) {
+        if (currentGroup) {
+          currentGroup.visible = false;
+          currentGroup.scale.setScalar(0.9);
+        }
+
+        currentGroup = nextGroup;
+        nextGroup = null;
+
+        currentGroup.scale.setScalar(1);
+      }
+    }
+
+    if (!reducedMotion) {
+      camera.position.x +=
+        (pointerX * 0.25 - camera.position.x) *
+        Math.min(delta * 2, 1);
+
+      camera.position.y +=
+        (-pointerY * 0.18 - camera.position.y) *
+        Math.min(delta * 2, 1);
+
+      camera.lookAt(0, 0, 0);
+    }
 
     renderer.render(scene, camera);
   }
 
+  /* ==========================================================
+     VISIBILITY AND PERFORMANCE
+  ========================================================== */
+
   function startAnimation() {
-    if (animationFrame || reducedMotion || !isVisible) {
-      return;
-    }
+    if (isRunning || isDisposed) return;
 
-    if (clock) clock.start();
+    if (document.hidden) return;
 
-    animate();
+    isRunning = true;
+
+    clock.start();
+
+    animationFrame = requestAnimationFrame(render);
   }
 
-  function renderStaticScene() {
-    if (renderer && scene && camera) {
-      renderer.render(scene, camera);
+  function stopAnimation() {
+    if (!isRunning) return;
+
+    isRunning = false;
+
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+
+    clock.stop();
+  }
+
+  function handleVisibility() {
+    if (document.hidden) {
+      stopAnimation();
+    } else {
+      startAnimation();
     }
   }
 
-  /* ----------------------------------------------------------
-     PUBLIC API
-  ---------------------------------------------------------- */
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibility
+  );
+
+  cleanupCallbacks.push(() => {
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibility
+    );
+  });
+
+  /* ==========================================================
+     WEBGL CONTEXT HANDLING
+  ========================================================== */
+
+  const canvas = renderer.domElement;
+
+  function handleContextLost(event) {
+    event.preventDefault();
+    stopAnimation();
+
+    showFallback(
+      "3D visualisation paused. Please refresh the page to restore it."
+    );
+  }
+
+  function handleContextRestored() {
+    if (isDisposed) return;
+
+    startAnimation();
+  }
+
+  canvas.addEventListener(
+    "webglcontextlost",
+    handleContextLost
+  );
+
+  canvas.addEventListener(
+    "webglcontextrestored",
+    handleContextRestored
+  );
+
+  cleanupCallbacks.push(() => {
+    canvas.removeEventListener(
+      "webglcontextlost",
+      handleContextLost
+    );
+
+    canvas.removeEventListener(
+      "webglcontextrestored",
+      handleContextRestored
+    );
+  });
+
+  /* ==========================================================
+     CLEANUP
+  ========================================================== */
+
+  function dispose() {
+    if (isDisposed) return;
+
+    isDisposed = true;
+
+    stopAnimation();
+
+    cleanupCallbacks.forEach(callback => {
+      try {
+        callback();
+      } catch (error) {
+        console.warn("LEARNOVA cleanup warning:", error);
+      }
+    });
+
+    groups.forEach(group => {
+      group.traverse(object => {
+        if (object.geometry) {
+          object.geometry.dispose();
+        }
+
+        if (object.material) {
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach(item => item.dispose());
+        }
+      });
+
+      scene.remove(group);
+    });
+
+    renderer.dispose();
+
+    renderer.domElement.remove();
+
+    groups.clear();
+  }
+
+  /* ==========================================================
+     FALLBACK
+  ========================================================== */
+
+  function showFallback(message) {
+    const existing = container.querySelector(
+      ".learnova-3d-fallback"
+    );
+
+    if (existing) return;
+
+    const fallback = document.createElement("div");
+
+    fallback.className = "learnova-3d-fallback";
+
+    fallback.textContent = message;
+
+    fallback.style.cssText = `
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:25px;
+      text-align:center;
+      color:#d9c9f5;
+      font-size:13px;
+      line-height:1.7;
+      background:radial-gradient(
+        circle,
+        rgba(168,85,247,.14),
+        transparent 70%
+      );
+      z-index:2;
+    `;
+
+    container.appendChild(fallback);
+  }
+
+  /* ==========================================================
+     INITIAL SCENE
+  ========================================================== */
+
+  let initialScene = "galaxy";
+
+  try {
+    const savedScene = localStorage.getItem(
+      "learnova-home-scene"
+    );
+
+    if (savedScene && builders[savedScene]) {
+      initialScene = savedScene;
+    }
+  } catch (error) {
+    // Continue with Galaxy.
+  }
+
+  const firstGroup = getSceneGroup(initialScene);
+
+  if (!firstGroup) {
+    showFallback("Unable to load the selected 3D environment.");
+    dispose();
+    return;
+  }
+
+  firstGroup.visible = true;
+  firstGroup.scale.setScalar(1);
+
+  currentGroup = firstGroup;
+  activeScene = initialScene;
+
+  updateSceneUI(initialScene);
+
+  /* ==========================================================
+     PUBLIC ENGINE API
+  ========================================================== */
 
   window.LEARNOVA3D = {
-    changeScene,
+    switchScene(name) {
+      switchScene(name);
+
+      try {
+        localStorage.setItem(
+          "learnova-home-scene",
+          name
+        );
+      } catch (error) {
+        // Ignore storage errors.
+      }
+    },
 
     getCurrentScene() {
-      return currentScene;
-    },
-
-    getAvailableScenes() {
-      return [...SCENES];
-    },
-
-    isReady() {
-      return isReady;
+      return activeScene;
     },
 
     pause() {
-      isVisible = false;
-
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
+      stopAnimation();
     },
 
     resume() {
-      isVisible = true;
+      startAnimation();
+    },
 
-      if (!reducedMotion) {
-        startAnimation();
-      } else {
-        renderStaticScene();
-      }
+    destroy() {
+      dispose();
+      delete window.LEARNOVA3D;
     }
   };
 
-  /* ----------------------------------------------------------
-     START WHEN DOCUMENT IS READY
-  ---------------------------------------------------------- */
+  startAnimation();
 
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      init,
-      { once: true }
-    );
-  } else {
-    init();
-  }
-
-})();
+  console.info(
+    "LEARNOVA.AI 3D Animation Engine v2.0 loaded successfully."
+  );
+}
