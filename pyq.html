@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080512">
+<meta name="description" content="Practise previous-year examination questions on LEARNOVA.AI.">
+<title>Previous Year Questions | LEARNOVA.AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.pyq-page{padding:30px 0 110px}
+.pyq-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
+.pyq-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
+.pyq-hero p{opacity:.75}
+.breadcrumb{font-size:13px;opacity:.7}
+.pyq-warning{padding:13px 15px;margin:18px 0;border:1px solid rgba(245,180,80,.3);background:rgba(245,180,80,.08);border-radius:12px;font-size:13px;line-height:1.6}
+.pyq-toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
+.pyq-toolbar input,.pyq-toolbar select{width:100%;box-sizing:border-box;padding:13px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
+.pyq-layout{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.pyq-sidebar,.question-card{border:1px solid rgba(168,85,247,.2);border-radius:16px;background:rgba(255,255,255,.035);padding:18px}
+.pyq-sidebar h3{margin-top:0}
+.pyq-sidebar p{font-size:13px;opacity:.7;line-height:1.7}
+.question-card{padding:22px}
+.question-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;opacity:.7;flex-wrap:wrap}
+.question-card h2{font-size:19px;line-height:1.6;margin:22px 0}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:13px;border:1px solid rgba(168,85,247,.25);border-radius:11px;background:rgba(255,255,255,.025);color:inherit;cursor:pointer}
+.option.selected{background:rgba(113,56,216,.18);border-color:#A855F7}
+.option.correct{border-color:#36C98F;background:rgba(54,201,143,.12)}
+.option.wrong{border-color:#F87171;background:rgba(248,113,113,.1)}
+.option:disabled{cursor:default}
+.option strong{color:#C4A7FF}
+.explanation{display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(98,229,255,.07);font-size:13px;line-height:1.7}
+.pyq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pyq-actions button{cursor:pointer}
+.pyq-result{font-size:13px;opacity:.75;margin-top:12px}
+.empty-state{display:none;text-align:center;padding:25px;opacity:.7}
+.mobile-nav{display:none}
+@media(max-width:750px){.pyq-page{padding-top:18px}.pyq-layout{grid-template-columns:1fr}.pyq-sidebar{display:none}.pyq-toolbar{grid-template-columns:1fr}.question-card{padding:16px}.question-card h2{font-size:17px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="container navbar">
+<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+<nav class="nav-links">
+<a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a>
+</nav>
+<div class="nav-actions">
+<a class="btn btn-outline" href="subjects.html">Subjects</a>
+<button class="btn btn-secondary" id="themeToggle" type="button">☼</button>
+<button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+</div>
+</div>
+</header>
+
+<main class="container pyq-page">
+<section class="pyq-hero">
+<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / PYQs</div>
+<p style="color:#C4A7FF;font-weight:700">EXAM PRACTICE LIBRARY</p>
+<h1 id="pyqTitle">Previous-Year Questions</h1>
+<p id="pyqSubtitle">Prepare using examination questions and detailed solutions.</p>
+<a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
+</section>
+
+<div class="pyq-warning">
+<strong>Question authenticity:</strong> The questions currently shown on this page are illustrative demo questions. They are not claimed to be authentic previous-year questions. Verified PYQs will be published with their exam, year and source details after verification.
+</div>
+
+<div class="pyq-toolbar">
+<input id="questionSearch" type="search" placeholder="Search questions...">
+<select id="yearFilter" aria-label="Filter by year">
+<option value="all">All years</option>
+<option value="demo">Demo questions</option>
+</select>
+</div>
+
+<div class="pyq-layout">
+<aside class="pyq-sidebar">
+<h3>Question details</h3>
+<p id="examDetails">Examination: JEE Main</p>
+<p id="subjectDetails">Subject: Physics</p>
+<p id="chapterDetails">Chapter: Selected chapter</p>
+<hr style="border-color:rgba(168,85,247,.2)">
+<p>Attempt the question first. Then check your answer and read the explanation.</p>
+</aside>
+
+<section>
+<article class="question-card" id="questionCard">
+<div class="question-meta">
+<span id="questionNumber">Question 1</span>
+<span id="questionYear">DEMO QUESTION</span>
+</div>
+<h2 id="questionText">Loading question...</h2>
+<div class="options" id="options"></div>
+<div class="explanation" id="explanation"></div>
+<div class="pyq-actions">
+<button class="btn btn-primary" id="checkAnswer" type="button">Check Answer</button>
+<button class="btn btn-outline" id="nextQuestion" type="button" disabled>Next Question →</button>
+</div>
+<div class="pyq-result" id="resultText"></div>
+</article>
+<div class="empty-state" id="emptyState">No matching questions found.</div>
+</section>
+</div>
+</main>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+</nav>
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<script src="script.js" defer></script>
+<script>
+(function(){
+const params=new URLSearchParams(location.search);
+const exam=params.get("exam")||"jee-main";
+const subject=params.get("subject")||"Physics";
+const chapter=params.get("chapter")||"Selected Chapter";
+const number=params.get("number")||"1";
+const examNames={"jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG","mht-cet-pcm":"MHT-CET PCM","mht-cet-pcb":"MHT-CET PCB"};
+document.getElementById("pyqTitle").textContent=chapter+" — PYQs";
+document.getElementById("pyqSubtitle").textContent=(examNames[exam]||exam)+" · "+subject+" · Chapter "+number;
+document.getElementById("examDetails").textContent="Examination: "+(examNames[exam]||exam);
+document.getElementById("subjectDetails").textContent="Subject: "+subject;
+document.getElementById("chapterDetails").textContent="Chapter: "+chapter;
+const base="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
+const full=base+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
+document.getElementById("chapterBack").href="chapters.html"+base;
+document.getElementById("backLearning").href="chapter-learning.html"+full;
+
+const questionBank=[
+{question:"Which of the following is the SI unit of length?",options:["Kilogram","Metre","Second","Kelvin"],answer:1,explanation:"The metre is the SI base unit of length."},
+{question:"Which physical quantity is a scalar?",options:["Velocity","Displacement","Speed","Acceleration"],answer:2,explanation:"Speed has magnitude only, so it is a scalar quantity."},
+{question:"What is the dimensional formula of velocity?",options:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[M⁰L⁰T]"],answer:0,explanation:"Velocity is displacement divided by time, so its dimensions are [LT⁻¹]."}
+];
+let selected=null,checked=false,index=0;
+const search=document.getElementById("questionSearch");
+function render(){
+const term=search.value.toLowerCase().trim();
+const matches=questionBank.map((q,i)=>({...q,originalIndex:i})).filter(q=>(q.question+" "+q.options.join(" ")).toLowerCase().includes(term));
+const empty=document.getElementById("emptyState");
+const card=document.getElementById("questionCard");
+if(!matches.length){card.style.display="none";empty.style.display="block";return;}
+card.style.display="block";empty.style.display="none";
+if(index>=matches.length)index=0;
+const item=matches[index];selected=null;checked=false;
+document.getElementById("questionNumber").textContent="Question "+(index+1)+" of "+matches.length;
+document.getElementById("questionYear").textContent="DEMO QUESTION";
+document.getElementById("questionText").textContent=item.question;
+document.getElementById("explanation").style.display="none";
+document.getElementById("resultText").textContent="";
+document.getElementById("checkAnswer").disabled=false;
+document.getElementById("nextQuestion").disabled=true;
+const box=document.getElementById("options");box.innerHTML="";
+item.options.forEach((value,i)=>{
+const btn=document.createElement("button");btn.type="button";btn.className="option";
+const letter=document.createElement("strong");letter.textContent=String.fromCharCode(65+i)+".";
+const label=document.createElement("span");label.textContent=value;
+btn.append(letter,label);
+btn.addEventListener("click",()=>{
+if(checked)return;
+selected=i;
+box.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+btn.classList.add("selected");
+});
+box.appendChild(btn);
+});
+window.currentPyq=item;
+}
+document.getElementById("checkAnswer").addEventListener("click",()=>{
+if(selected===null){alert("Please select an answer.");return;}
+if(checked)return;checked=true;
+const item=window.currentPyq;
+document.querySelectorAll(".option").forEach((btn,i)=>{
+btn.disabled=true;
+if(i===item.answer)btn.classList.add("correct");
+if(i===selected&&selected!==item.answer)btn.classList.add("wrong");
+});
+const correct=selected===item.answer;
+document.getElementById("explanation").textContent=(correct?"Correct! ":"Incorrect. ")+item.explanation;
+document.getElementById("explanation").style.display="block";
+document.getElementById("resultText").textContent=correct?"Well done!":"Review the explanation and try another question.";
+document.getElementById("checkAnswer").disabled=true;
+document.getElementById("nextQuestion").disabled=false;
+});
+document.getElementById("nextQuestion").addEventListener("click",()=>{index++;render();});
+search.addEventListener("input",()=>{index=0;render();});
+document.getElementById("themeToggle").addEventListener("click",()=>{
+const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
+});
+const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
+render();
+})();
+</script>
+</body>
+</html>
