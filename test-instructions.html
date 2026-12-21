@@ -19,167 +19,278 @@
     .instruction-stat strong{display:block;font-size:23px}
     .instruction-stat span{font-size:13px;opacity:.75}
     .instruction-list{padding-left:22px;line-height:1.9}
-    .marking-table{width:100%;border-collapse:collapse}
-    .marking-table th,.marking-table td{padding:12px;border-bottom:1px solid var(--line,#7774);text-align:left}
     .instruction-warning{padding:15px;border-radius:12px;background:rgba(245,158,11,.12);line-height:1.6;font-size:14px}
     .start-button{width:100%;border:0;border-radius:13px;padding:15px;background:#8b5cf6;color:white;font-size:16px;font-weight:750;cursor:pointer;margin-top:15px}
-    .start-button:hover{background:#7543dc}
+    .start-button:disabled{opacity:.5;cursor:not-allowed}
     .back-link{display:inline-block;margin-top:15px;color:inherit}
-    @media(max-width:600px){.instruction-page{padding:18px 13px 90px}.instruction-card{padding:17px}.instruction-stats{gap:6px}.instruction-stat{padding:10px}.instruction-stat strong{font-size:19px}.marking-table th,.marking-table td{padding:9px;font-size:13px}}
+    .status-message{margin-top:12px;font-size:14px;line-height:1.6}
+    @media(max-width:600px){
+      .instruction-page{padding:18px 13px 90px}
+      .instruction-card{padding:17px}
+      .instruction-stats{gap:6px}
+      .instruction-stat{padding:10px}
+      .instruction-stat strong{font-size:19px}
+    }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="test-series.html">Test Series</a>
-      <a href="mock-tests.html">Mock Tests</a>
-    </nav>
-    <a class="header-cta" href="dashboard.html">Dashboard</a>
-  </header>
 
-  <main class="instruction-page">
-    <section class="instruction-hero">
-      <h1 id="testTitle">Practice Test</h1>
-      <p id="testDescription">Read all instructions carefully before starting your test.</p>
-    </section>
+<header class="site-header">
+  <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="test-series.html">Test Series</a>
+    <a href="mock-tests.html">Mock Tests</a>
+  </nav>
+  <a class="header-cta" href="dashboard.html">Dashboard</a>
+</header>
 
-    <section class="instruction-card">
-      <h2>Test overview</h2>
-      <div class="instruction-stats">
-        <div class="instruction-stat">
-          <strong id="questionCount">10</strong>
-          <span>Total questions</span>
-        </div>
-        <div class="instruction-stat">
-          <strong id="duration">20 min</strong>
-          <span>Duration</span>
-        </div>
-        <div class="instruction-stat">
-          <strong id="totalMarks">40</strong>
-          <span>Maximum marks</span>
-        </div>
+<main class="instruction-page">
+
+  <section class="instruction-hero">
+    <h1 id="testTitle">Loading test...</h1>
+    <p id="testDescription">Loading test information from LEARNOVA.AI.</p>
+  </section>
+
+  <section class="instruction-card">
+    <h2>Test overview</h2>
+    <div class="instruction-stats">
+      <div class="instruction-stat">
+        <strong id="questionCount">—</strong>
+        <span>Total questions</span>
       </div>
-    </section>
-
-    <section class="instruction-card">
-      <h2>General instructions</h2>
-      <ol class="instruction-list">
-        <li>This is a demo practice test, not an official examination simulation.</li>
-        <li>The timer starts as soon as you click Start Test.</li>
-        <li>Select one option for each multiple-choice question.</li>
-        <li>Use Next and Previous to move between questions.</li>
-        <li>Use Mark for Review when you want to revisit a question.</li>
-        <li>Use Clear Response to remove your selected answer.</li>
-        <li>Your answers are saved in this browser while you attempt the test.</li>
-        <li>When the timer reaches zero, the test will be submitted automatically.</li>
-        <li>You can submit manually before the timer ends.</li>
-        <li>After submission, you can view your result and answer analysis.</li>
-      </ol>
-    </section>
-
-    <section class="instruction-card">
-      <h2>Demo marking scheme</h2>
-      <table class="marking-table">
-        <thead>
-          <tr><th>Response</th><th>Marks</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Correct answer</td><td>+4</td></tr>
-          <tr><td>Incorrect answer</td><td>-1</td></tr>
-          <tr><td>Unanswered question</td><td>0</td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:13px;opacity:.75">These are sample settings for this demonstration only. Actual examination marking schemes will be configured separately.</p>
-    </section>
-
-    <section class="instruction-card">
-      <h2>Before you begin</h2>
-      <div class="instruction-warning">
-        <strong>Important:</strong> Keep this browser tab open during the test. Do not clear browser storage or switch to a different browser. This demo saves your attempt locally; it is not yet connected to your LEARNOVA.AI account.
+      <div class="instruction-stat">
+        <strong id="duration">—</strong>
+        <span>Duration</span>
       </div>
-      <button class="start-button" id="startTest">I have read the instructions — Start Test</button>
-      <a class="back-link" href="mock-tests.html">← Back to mock tests</a>
-    </section>
-  </main>
+      <div class="instruction-stat">
+        <strong id="totalMarks">—</strong>
+        <span>Maximum marks</span>
+      </div>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const testId = params.get("test") || "jee-main-demo";
+  <section class="instruction-card">
+    <h2>General instructions</h2>
+    <ol class="instruction-list">
+      <li>Read every question carefully.</li>
+      <li>The test timer starts when your attempt is created.</li>
+      <li>Select the appropriate answer for each question.</li>
+      <li>Use Next and Previous to navigate.</li>
+      <li>Use Mark for Review to revisit a question.</li>
+      <li>Use Clear Response to remove your selected answer.</li>
+      <li>Your answers are saved to your LEARNOVA.AI account.</li>
+      <li>When the timer reaches zero, the test will be submitted automatically.</li>
+      <li>You can also submit manually.</li>
+      <li>After submission, your result and analysis will be available.</li>
+    </ol>
+  </section>
 
-      const configs = {
-        "jee-main-demo": {
-          title: "JEE Main Practice Test",
-          description: "A demonstration test with sample Physics, Chemistry and Mathematics questions.",
-          duration: 20,
-          count: 10
-        },
-        "jee-advanced-demo": {
-          title: "JEE Advanced Concept Test",
-          description: "A demonstration test with sample conceptual questions.",
-          duration: 20,
-          count: 10
-        },
-        "neet-ug-demo": {
-          title: "NEET UG Practice Test",
-          description: "A demonstration test with sample Biology, Physics and Chemistry questions.",
-          duration: 20,
-          count: 10
-        },
-        "mht-cet-demo": {
-          title: "MHT CET Practice Test",
-          description: "A demonstration test with sample questions for practice.",
-          duration: 20,
-          count: 10
-        }
-      };
+  <section class="instruction-card">
+    <h2>Marking scheme</h2>
+    <p id="markingInfo">
+      Marking information will be determined by the questions in this test.
+    </p>
+    <p style="font-size:13px;opacity:.75">
+      Individual questions may have different positive and negative marks.
+    </p>
+  </section>
 
-      const config = configs[testId] || configs["jee-main-demo"];
+  <section class="instruction-card">
+    <h2>Before you begin</h2>
+    <div class="instruction-warning">
+      <strong>Important:</strong>
+      Keep your browser open during the test. Your attempt and answers
+      are associated with your authenticated LEARNOVA.AI account.
+      Do not share your account with another person during an attempt.
+    </div>
 
-      document.getElementById("testTitle").textContent = config.title;
-      document.getElementById("testDescription").textContent = config.description;
-      document.getElementById("questionCount").textContent = config.count;
-      document.getElementById("duration").textContent = config.duration + " min";
-      document.getElementById("totalMarks").textContent = config.count * 4;
+    <button class="start-button" id="startTest" type="button" disabled>
+      Loading test...
+    </button>
 
-      document.getElementById("startTest").addEventListener("click", function () {
-        const existing = localStorage.getItem("learnova_active_attempt");
+    <p class="status-message" id="statusMessage" role="status"></p>
 
-        if (existing) {
-          try {
-            const oldAttempt = JSON.parse(existing);
-            if (oldAttempt.status === "active") {
-              const resume = confirm("You have an unfinished demo attempt. Resume it instead of starting a new attempt?");
-              if (resume) {
-                window.location.href = "test-interface.html?attempt=" + encodeURIComponent(oldAttempt.id);
-                return;
-              }
-            }
-          } catch (error) {
-            localStorage.removeItem("learnova_active_attempt");
-          }
-        }
+    <a class="back-link" href="mock-tests.html">← Back to mock tests</a>
+  </section>
 
-        const attempt = {
-          id: "attempt-" + Date.now(),
-          testId: testId,
-          title: config.title,
-          durationSeconds: config.duration * 60,
-          startedAt: Date.now(),
-          endsAt: Date.now() + config.duration * 60 * 1000,
-          status: "active",
-          answers: {},
-          marked: [],
-          visited: [0]
-        };
+</main>
 
-        localStorage.setItem("learnova_active_attempt", JSON.stringify(attempt));
-        window.location.href = "test-interface.html?attempt=" + encodeURIComponent(attempt.id);
-      });
-    })();
-  </script>
+<script src="script.js"></script>
+<script src="js/mock-test-engine.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  const supabase = window.learnovaSupabase;
+  const params = new URLSearchParams(window.location.search);
+  const testId = params.get("test");
+
+  const startButton = document.getElementById("startTest");
+  const statusMessage = document.getElementById("statusMessage");
+
+  let currentTest = null;
+  let starting = false;
+
+  function showStatus(message, isError) {
+    statusMessage.textContent = message;
+    statusMessage.style.color = isError ? "#ef4444" : "inherit";
+  }
+
+  function showUnavailable(message) {
+    document.getElementById("testTitle").textContent = "Test unavailable";
+    document.getElementById("testDescription").textContent = message;
+    startButton.disabled = true;
+    startButton.textContent = "Test unavailable";
+    showStatus(message, true);
+  }
+
+  async function loadTest() {
+    try {
+      if (!supabase) {
+        throw new Error(
+          "Supabase is not initialized. Check script.js and your project configuration."
+        );
+      }
+
+      if (!testId) {
+        throw new Error(
+          "A valid mock-test UUID is missing from the page URL."
+        );
+      }
+
+      const {
+        data,
+        error
+      } = await supabase
+        .from("mock_tests")
+        .select(`
+          id,
+          title,
+          description,
+          duration_minutes,
+          total_marks,
+          total_questions,
+          access_type,
+          is_published
+        `)
+        .eq("id", testId)
+        .eq("is_published", true)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        throw new Error(
+          "This test does not exist or has not been published."
+        );
+      }
+
+      currentTest = data;
+
+      document.getElementById("testTitle").textContent = data.title;
+      document.getElementById("testDescription").textContent =
+        data.description || "Read the instructions before starting.";
+
+      document.getElementById("questionCount").textContent =
+        data.total_questions;
+
+      document.getElementById("duration").textContent =
+        data.duration_minutes + " min";
+
+      document.getElementById("totalMarks").textContent =
+        data.total_marks;
+
+      if (data.access_type !== "free") {
+        startButton.textContent = "Paid access not yet available";
+        startButton.disabled = true;
+        showStatus(
+          "Payment verification must be connected before paid tests can start.",
+          true
+        );
+        return;
+      }
+
+      if (data.total_questions <= 0) {
+        startButton.textContent = "Questions not available";
+        startButton.disabled = true;
+        showStatus(
+          "This test does not have a configured question count yet.",
+          true
+        );
+        return;
+      }
+
+      startButton.disabled = false;
+      startButton.textContent =
+        "I have read the instructions — Start Test";
+
+      showStatus("Test information loaded successfully.", false);
+
+    } catch (error) {
+      console.error("Test loading error:", error);
+      showUnavailable(error.message || "Unable to load test.");
+    }
+  }
+
+  startButton.addEventListener("click", async function () {
+    if (starting || !currentTest) return;
+
+    starting = true;
+    startButton.disabled = true;
+    startButton.textContent = "Starting test...";
+
+    try {
+      const {
+        data: authData,
+        error: authError
+      } = await supabase.auth.getUser();
+
+      if (authError) throw authError;
+
+      if (!authData.user) {
+        window.location.href =
+          "login.html?redirect=" +
+          encodeURIComponent(
+            "test-instructions.html?test=" + testId
+          );
+        return;
+      }
+
+      if (!window.LearnovaMockTest) {
+        throw new Error("Mock test engine has not loaded.");
+      }
+
+      const response =
+        await window.LearnovaMockTest.start(currentTest.id);
+
+      if (!response.success || !response.attempt.attempt_id) {
+        throw new Error("Unable to create your test attempt.");
+      }
+
+      window.location.href =
+        "test-interface.html?test=" +
+        encodeURIComponent(currentTest.id) +
+        "&attempt=" +
+        encodeURIComponent(response.attempt.attempt_id);
+
+    } catch (error) {
+      console.error("Start test error:", error);
+      showStatus(error.message || "Could not start test.", true);
+
+      startButton.disabled = false;
+      startButton.textContent = "Try Again";
+
+    } finally {
+      starting = false;
+    }
+  });
+
+  loadTest();
+
+})();
+</script>
+
 </body>
 </html>
