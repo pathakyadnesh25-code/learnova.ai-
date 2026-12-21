@@ -14,362 +14,1189 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================
+       LEARNOVA.AI ANIMATED HERO EXPERIENCE
+    ====================================== */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-visual {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 430px;
+    }
+
+    .galaxy-scene {
+      position: absolute;
+      inset: -25px;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 30px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(112, 55, 210, .22), transparent 65%),
+        radial-gradient(ellipse at 80% 20%, rgba(37, 91, 180, .15), transparent 55%);
+    }
+
+    #learnovaGalaxy {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .galaxy-nebula {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: .28;
+      background: #853bff;
+      left: 35%;
+      top: 28%;
+      animation: nebulaFloat 12s ease-in-out infinite alternate;
+    }
+
+    .galaxy-nebula.nebula-two {
+      width: 190px;
+      height: 190px;
+      background: #286de8;
+      left: 65%;
+      top: 60%;
+      animation-delay: -5s;
+    }
+
+    .galaxy-core {
+      position: absolute;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle at 35% 30%, #f4eaff, #b78aff 18%, #7335d8 48%, #241047 75%);
+      box-shadow:
+        0 0 30px rgba(164, 102, 255, .75),
+        0 0 85px rgba(117, 60, 220, .55),
+        0 0 150px rgba(117, 60, 220, .2);
+      animation: corePulse 5s ease-in-out infinite;
+      transition: background 1s ease, box-shadow 1s ease;
+    }
+
+    .galaxy-core::before,
+    .galaxy-core::after {
+      content: "";
+      position: absolute;
+      inset: -25px;
+      border: 1px solid rgba(195, 157, 255, .35);
+      border-radius: 50%;
+      transform: rotateX(68deg);
+      animation: coreRing 12s linear infinite;
+    }
+
+    .galaxy-core::after {
+      inset: -43px;
+      border-color: rgba(131, 164, 255, .2);
+      animation-duration: 19s;
+      animation-direction: reverse;
+    }
+
+    .galaxy-orbit {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 290px;
+      height: 125px;
+      border: 1px solid rgba(181, 142, 255, .32);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      animation: galaxyOrbit 18s linear infinite;
+    }
+
+    .galaxy-orbit.orbit-b {
+      width: 350px;
+      height: 155px;
+      transform: translate(-50%, -50%) rotate(42deg);
+      animation-duration: 24s;
+      border-color: rgba(93, 156, 255, .25);
+    }
+
+    .galaxy-orbit.orbit-c {
+      width: 420px;
+      height: 190px;
+      transform: translate(-50%, -50%) rotate(80deg);
+      animation-duration: 32s;
+      border-color: rgba(205, 143, 255, .16);
+    }
+
+    .galaxy-orbit span {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      top: 50%;
+      right: -5px;
+      background: #d9baff;
+      box-shadow: 0 0 15px #a66cff, 0 0 30px #a66cff;
+    }
+
+    .galaxy-orbit.orbit-b span {
+      background: #8bc4ff;
+      box-shadow: 0 0 15px #4d9dff;
+    }
+
+    .galaxy-label {
+      position: absolute;
+      left: 50%;
+      top: calc(48% + 105px);
+      transform: translateX(-50%);
+      color: rgba(225, 207, 255, .8);
+      font-size: 10px;
+      letter-spacing: 3px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Examination selector */
+
+    .hero-exam-selector {
+      margin-top: 28px;
+      max-width: 530px;
+    }
+
+    .hero-exam-selector > p {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    .hero-exam-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .hero-exam-button {
+      padding: 9px 14px;
+      border: 1px solid rgba(167, 126, 255, .28);
+      border-radius: 30px;
+      background: rgba(112, 67, 175, .1);
+      color: inherit;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-exam-button:hover {
+      border-color: #a77aff;
+      transform: translateY(-2px);
+      background: rgba(135, 83, 220, .2);
+    }
+
+    .hero-exam-button.active {
+      background: linear-gradient(120deg, #7135c9, #a04be7);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 22px rgba(139, 72, 224, .35);
+    }
+
+    .hero-scene-description {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 12px;
+      opacity: .7;
+    }
+
+    /* Examination-specific colour changes */
+
+    .hero-visual[data-scene="neet"] .galaxy-core {
+      background:
+        radial-gradient(circle at 35% 30%, #eafff5, #74e8b2 20%, #168e9d 55%, #123e5d 80%);
+      box-shadow:
+        0 0 35px rgba(73, 236, 180, .7),
+        0 0 100px rgba(39, 174, 190, .35);
+    }
+
+    .hero-visual[data-scene="jee"] .galaxy-core,
+    .hero-visual[data-scene="mhtcet"] .galaxy-core {
+      background:
+        radial-gradient(circle at 35% 30%, #f4f4ff, #92aaff 20%, #5354d9 55%, #171b55 80%);
+      box-shadow:
+        0 0 35px rgba(112, 144, 255, .8),
+        0 0 100px rgba(76, 96, 222, .4);
+    }
+
+    .hero-visual[data-scene="boards"] .galaxy-core {
+      background:
+        radial-gradient(circle at 35% 30%, #fff8dc, #ffd57a 20%, #db8a39 55%, #64351e 80%);
+      box-shadow:
+        0 0 35px rgba(255, 190, 87, .75),
+        0 0 100px rgba(238, 143, 56, .35);
+    }
+
+    .hero-visual[data-scene="jee"] .galaxy-nebula,
+    .hero-visual[data-scene="mhtcet"] .galaxy-nebula {
+      background: #465be8;
+    }
+
+    .hero-visual[data-scene="neet"] .galaxy-nebula {
+      background: #25b99d;
+    }
+
+    .hero-visual[data-scene="boards"] .galaxy-nebula {
+      background: #d88a3a;
+    }
+
+    /* Existing preview cards above animation */
+
+    .hero-visual > .orbit,
+    .hero-visual > .hero-glow,
+    .hero-visual > .preview-card,
+    .hero-visual > .floating-chip {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-visual > .orbit {
+      position: absolute;
+    }
+
+    .hero-visual > .hero-glow {
+      position: absolute;
+    }
+
+    .hero-visual > .preview-card {
+      position: relative;
+    }
+
+    .hero-visual > .floating-chip {
+      position: absolute;
+    }
+
+    @keyframes nebulaFloat {
+      from { transform: translate(-12px, -8px) scale(.9); }
+      to { transform: translate(20px, 18px) scale(1.15); }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { scale: .96; }
+      50% { scale: 1.05; }
+    }
+
+    @keyframes coreRing {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    @keyframes galaxyOrbit {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    /* Small screens */
+
+    @media (max-width: 768px) {
+      .hero-visual {
+        min-height: 360px;
+        margin-top: 15px;
+      }
+
+      .galaxy-core {
+        width: 85px;
+        height: 85px;
+      }
+
+      .galaxy-orbit {
+        width: 230px;
+        height: 100px;
+      }
+
+      .galaxy-orbit.orbit-b {
+        width: 280px;
+        height: 120px;
+      }
+
+      .galaxy-orbit.orbit-c {
+        width: 320px;
+        height: 145px;
+      }
+
+      .galaxy-label {
+        top: calc(48% + 80px);
+      }
+
+      .hero-exam-buttons {
+        gap: 7px;
+      }
+
+      .hero-exam-button {
+        padding: 8px 11px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .floating-chip {
+        font-size: 10px;
+      }
+
+      .galaxy-orbit.orbit-c {
+        width: 285px;
+      }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      .galaxy-nebula,
+      .galaxy-core,
+      .galaxy-core::before,
+      .galaxy-core::after,
+      .galaxy-orbit {
+        animation: none !important;
+      }
+
+      .hero-exam-button {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <div class="app-shell">
+<div class="app-shell">
 
-    <!-- HEADER -->
-    <header class="site-header">
-      <a href="index.html" class="brand" aria-label="LEARNOVA.AI home">
-        <span class="brand-mark">L</span>
-        <span class="brand-name">LEARNOVA<span>.AI</span></span>
-      </a>
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="LEARNOVA.AI home">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">LEARNOVA<span>.AI</span></span>
+    </a>
 
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="examinations.html" class="nav-link">Examinations</a>
-        <a href="courses.html" class="nav-link">Courses</a>
-        <a href="features.html" class="nav-link">Features</a>
-        <a href="pricing.html" class="nav-link">Pricing</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button"
-          aria-label="Switch colour theme" title="Switch theme">
-          <span id="themeIcon">☀</span>
-        </button>
-
-        <a href="login.html" class="header-login">Log in</a>
-        <a href="signup.html" class="button button-primary header-signup">Get started</a>
-
-        <button class="icon-button menu-toggle" id="menuToggle"
-          type="button" aria-label="Open navigation" aria-expanded="false">
-          <span>☰</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- MOBILE MENU -->
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="index.html">Home</a>
-      <a href="examinations.html">Examinations</a>
-      <a href="courses.html">Courses</a>
-      <a href="features.html">Features</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="about.html">About us</a>
-      <a href="contact.html">Contact</a>
-      <a href="login.html">Log in</a>
-      <a href="signup.html">Create account</a>
-    </div>
-
-    <main>
-
-      <!-- HERO -->
-      <section class="hero section-container">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            THE FUTURE OF LEARNING STARTS HERE
-          </div>
-
-          <h1>
-            A new era of
-            <span class="gradient-text">learning.</span>
-          </h1>
-
-          <p class="hero-description">
-            One platform for your learning journey. Explore subjects,
-            understand concepts, practise questions and prepare for
-            your next big examination.
-          </p>
-
-          <div class="hero-actions">
-            <a href="examinations.html" class="button button-primary button-large">
-              Explore examinations <span>→</span>
-            </a>
-            <a href="features.html" class="button button-secondary button-large">
-              Discover features
-            </a>
-          </div>
-
-          <div class="hero-trust">
-            <span class="trust-icon">✦</span>
-            <span>Learn at your pace. Progress with purpose.</span>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-label="Learning platform preview">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-
-          <div class="hero-glow"></div>
-
-          <div class="preview-card preview-main">
-            <div class="preview-top">
-              <div>
-                <span class="preview-label">YOUR LEARNING SPACE</span>
-                <h3>Keep moving forward.</h3>
-              </div>
-              <span class="preview-symbol">✦</span>
-            </div>
-
-            <div class="preview-progress">
-              <div class="progress-heading">
-                <span>Learning progress</span>
-                <span class="preview-muted">Example preview</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill"></div>
-              </div>
-              <div class="preview-bottom">
-                <span>Build your learning journey</span>
-                <span>→</span>
-              </div>
-            </div>
-
-            <div class="preview-mini-grid">
-              <div class="preview-mini">
-                <span class="mini-icon">▤</span>
-                <strong>Learn</strong>
-                <small>Explore concepts</small>
-              </div>
-              <div class="preview-mini">
-                <span class="mini-icon">◎</span>
-                <strong>Practise</strong>
-                <small>Build confidence</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="floating-chip chip-top">
-            <span>✦</span> Smarter learning
-          </div>
-          <div class="floating-chip chip-bottom">
-            <span>◈</span> Your own pace
-          </div>
-        </div>
-      </section>
-
-      <!-- PLATFORM INTRO -->
-      <section class="intro-section section-container">
-        <div class="section-heading">
-          <span class="section-kicker">ONE LEARNING DESTINATION</span>
-          <h2>Everything begins with <span class="gradient-text">understanding.</span></h2>
-          <p>
-            A structured learning experience designed to help students
-            study, practise and understand their progress.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon purple">▤</div>
-            <h3>Structured learning</h3>
-            <p>Explore subjects, chapters, notes, formulas and learning resources.</p>
-            <a href="courses.html" class="text-link">Explore courses →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon blue">◎</div>
-            <h3>Practice and tests</h3>
-            <p>Build confidence with practice questions and test preparation.</p>
-            <a href="test-series.html" class="text-link">Explore tests →</a>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon pink">↗</div>
-            <h3>Track your progress</h3>
-            <p>Work towards your goals with a personal learning dashboard.</p>
-            <a href="dashboard.html" class="text-link">View dashboard →</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- EXAMINATIONS -->
-      <section class="exam-section section-container">
-        <div class="section-heading section-heading-row">
-          <div>
-            <span class="section-kicker">FIND YOUR PATH</span>
-            <h2>Choose your <span class="gradient-text">examination.</span></h2>
-            <p>Explore the examination categories planned for LEARNOVA.AI.</p>
-          </div>
-          <a href="examinations.html" class="text-link">View all examinations →</a>
-        </div>
-
-        <div class="exam-grid">
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">ENGINEERING</span>
-            <span class="exam-icon">⚛</span>
-            <h3>JEE Main</h3>
-            <p>Engineering entrance preparation</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">ENGINEERING</span>
-            <span class="exam-icon">⌘</span>
-            <h3>JEE Advanced</h3>
-            <p>Advanced engineering entrance preparation</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">MEDICAL</span>
-            <span class="exam-icon">✚</span>
-            <h3>NEET UG</h3>
-            <p>Medical entrance preparation</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">STATE ENTRANCE</span>
-            <span class="exam-icon">◈</span>
-            <h3>MHT-CET</h3>
-            <p>PCM and PCB preparation</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">SCHOOL EDUCATION</span>
-            <span class="exam-icon">▧</span>
-            <h3>Maharashtra Board</h3>
-            <p>Standards 8, 9 and 10</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">SCHOOL EDUCATION</span>
-            <span class="exam-icon">▦</span>
-            <h3>CBSE</h3>
-            <p>Standards 8, 9 and 10</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-
-          <a href="examinations.html" class="exam-card">
-            <span class="exam-tag">SCHOOL EDUCATION</span>
-            <span class="exam-icon">◇</span>
-            <h3>ICSE</h3>
-            <p>Standards 8, 9 and 10</p>
-            <span class="exam-arrow">↗</span>
-          </a>
-        </div>
-
-        <p class="section-note">
-          These are examination categories planned for the platform.
-          Learning content and tests will be connected in upcoming batches.
-        </p>
-      </section>
-
-      <!-- HOW IT WORKS -->
-      <section class="steps-section section-container">
-        <div class="section-heading">
-          <span class="section-kicker">YOUR LEARNING JOURNEY</span>
-          <h2>Simple steps. <span class="gradient-text">Meaningful progress.</span></h2>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-number">01</span>
-            <h3>Choose your goal</h3>
-            <p>Select an examination, board or learning path.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-number">02</span>
-            <h3>Learn concepts</h3>
-            <p>Study topics using organised learning resources.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-number">03</span>
-            <h3>Practise regularly</h3>
-            <p>Strengthen your understanding through questions and tests.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-number">04</span>
-            <h3>Track your growth</h3>
-            <p>Review your progress and plan what to learn next.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <section class="cta-section section-container">
-        <div class="cta-card">
-          <div class="cta-decoration"></div>
-          <span class="section-kicker">YOUR NEXT CHAPTER STARTS NOW</span>
-          <h2>Make every study session <span class="gradient-text">count.</span></h2>
-          <p>Start exploring a smarter and more organised way to learn.</p>
-          <a href="signup.html" class="button button-primary button-large">
-            Get started <span>→</span>
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer section-container">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a href="index.html" class="brand">
-            <span class="brand-mark">L</span>
-            <span class="brand-name">LEARNOVA<span>.AI</span></span>
-          </a>
-          <p>A new era of learning.</p>
-        </div>
-
-        <div class="footer-links">
-          <div>
-            <strong>Explore</strong>
-            <a href="examinations.html">Examinations</a>
-            <a href="courses.html">Courses</a>
-            <a href="features.html">Features</a>
-          </div>
-          <div>
-            <strong>Company</strong>
-            <a href="about.html">About us</a>
-            <a href="contact.html">Contact</a>
-            <a href="faq.html">FAQs</a>
-          </div>
-          <div>
-            <strong>Account</strong>
-            <a href="login.html">Log in</a>
-            <a href="signup.html">Sign up</a>
-            <a href="pricing.html">Pricing</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
-        <span>Learn smarter. Achieve more.</span>
-      </div>
-    </footer>
-
-    <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="mobile-bottom-nav" aria-label="Student navigation">
-      <a href="index.html" class="bottom-nav-item active" aria-current="page">
-        <span>⌂</span><small>Home</small>
-      </a>
-      <a href="examinations.html" class="bottom-nav-item">
-        <span>▤</span><small>Learn</small>
-      </a>
-      <a href="test-series.html" class="bottom-nav-item">
-        <span>◎</span><small>Tests</small>
-      </a>
-      <a href="my-progress.html" class="bottom-nav-item">
-        <span>↗</span><small>Progress</small>
-      </a>
-      <a href="profile.html" class="bottom-nav-item">
-        <span>◉</span><small>Profile</small>
-      </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="examinations.html" class="nav-link">Examinations</a>
+      <a href="courses.html" class="nav-link">Courses</a>
+      <a href="features.html" class="nav-link">Features</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
     </nav>
 
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" type="button"
+        aria-label="Switch colour theme" title="Switch theme">
+        <span id="themeIcon">☀</span>
+      </button>
+
+      <a href="login.html" class="header-login">Log in</a>
+      <a href="signup.html" class="button button-primary header-signup">Get started</a>
+
+      <button class="icon-button menu-toggle" id="menuToggle"
+        type="button" aria-label="Open navigation" aria-expanded="false">
+        <span>☰</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html">Home</a>
+    <a href="examinations.html">Examinations</a>
+    <a href="courses.html">Courses</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Log in</a>
+    <a href="signup.html">Create account</a>
   </div>
 
-  <script src="script.js"></script>
+  <main>
+
+    <!-- HERO -->
+    <section class="hero section-container">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          THE FUTURE OF LEARNING STARTS HERE
+        </div>
+
+        <h1>
+          A new era of
+          <span class="gradient-text">learning.</span>
+        </h1>
+
+        <p class="hero-description">
+          One platform for your learning journey. Explore subjects,
+          understand concepts, practise questions and prepare for
+          your next big examination.
+        </p>
+
+        <div class="hero-actions">
+          <a href="examinations.html" class="button button-primary button-large">
+            Explore examinations <span>→</span>
+          </a>
+          <a href="features.html" class="button button-secondary button-large">
+            Discover features
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span class="trust-icon">✦</span>
+          <span>Learn at your pace. Progress with purpose.</span>
+        </div>
+
+        <!-- LIVE EXAMINATION ANIMATION SELECTOR -->
+        <div class="hero-exam-selector">
+          <p>Explore your learning universe</p>
+
+          <div class="hero-exam-buttons">
+            <button class="hero-exam-button active"
+              type="button" data-scene="galaxy">
+              ✦ Galaxy
+            </button>
+
+            <button class="hero-exam-button"
+              type="button" data-scene="neet">
+              ✚ NEET
+            </button>
+
+            <button class="hero-exam-button"
+              type="button" data-scene="jee">
+              ⚛ JEE
+            </button>
+
+            <button class="hero-exam-button"
+              type="button" data-scene="mhtcet">
+              ◈ MHT-CET
+            </button>
+
+            <button class="hero-exam-button"
+              type="button" data-scene="boards">
+              ▤ Boards
+            </button>
+          </div>
+
+          <div class="hero-scene-description" id="heroSceneDescription"
+            aria-live="polite">
+            Explore the universe of learning.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ANIMATED GALAXY VISUAL -->
+      <div class="hero-visual" id="heroVisual"
+        data-scene="galaxy" aria-label="Animated examination learning universe">
+
+        <div class="galaxy-scene" aria-hidden="true">
+          <canvas id="learnovaGalaxy"></canvas>
+
+          <div class="galaxy-nebula"></div>
+          <div class="galaxy-nebula nebula-two"></div>
+
+          <div class="galaxy-orbit">
+            <span></span>
+          </div>
+
+          <div class="galaxy-orbit orbit-b">
+            <span></span>
+          </div>
+
+          <div class="galaxy-orbit orbit-c"></div>
+
+          <div class="galaxy-core"></div>
+
+          <div class="galaxy-label" id="galaxyLabel">
+            LEARNOVA UNIVERSE
+          </div>
+        </div>
+
+        <!-- EXISTING LEARNING PREVIEW -->
+        <div class="preview-card preview-main">
+          <div class="preview-top">
+            <div>
+              <span class="preview-label">YOUR LEARNING SPACE</span>
+              <h3>Keep moving forward.</h3>
+            </div>
+            <span class="preview-symbol">✦</span>
+          </div>
+
+          <div class="preview-progress">
+            <div class="progress-heading">
+              <span>Learning progress</span>
+              <span class="preview-muted">Example preview</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+
+            <div class="preview-bottom">
+              <span>Build your learning journey</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="preview-mini-grid">
+            <div class="preview-mini">
+              <span class="mini-icon">▤</span>
+              <strong>Learn</strong>
+              <small>Explore concepts</small>
+            </div>
+
+            <div class="preview-mini">
+              <span class="mini-icon">◎</span>
+              <strong>Practise</strong>
+              <small>Build confidence</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-chip chip-top">
+          <span>✦</span> Smarter learning
+        </div>
+
+        <div class="floating-chip chip-bottom">
+          <span>◈</span> Your own pace
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PLATFORM INTRO -->
+    <section class="intro-section section-container">
+      <div class="section-heading">
+        <span class="section-kicker">ONE LEARNING DESTINATION</span>
+        <h2>Everything begins with <span class="gradient-text">understanding.</span></h2>
+        <p>
+          A structured learning experience designed to help students
+          study, practise and understand their progress.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon purple">▤</div>
+          <h3>Structured learning</h3>
+          <p>Explore subjects, chapters, notes, formulas and learning resources.</p>
+          <a href="courses.html" class="text-link">Explore courses →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon blue">◎</div>
+          <h3>Practice and tests</h3>
+          <p>Build confidence with practice questions and test preparation.</p>
+          <a href="test-series.html" class="text-link">Explore tests →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon pink">↗</div>
+          <h3>Track your progress</h3>
+          <p>Work towards your goals with a personal learning dashboard.</p>
+          <a href="dashboard.html" class="text-link">View dashboard →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXAMINATIONS -->
+    <section class="exam-section section-container">
+      <div class="section-heading section-heading-row">
+        <div>
+          <span class="section-kicker">FIND YOUR PATH</span>
+          <h2>Choose your <span class="gradient-text">examination.</span></h2>
+          <p>Explore the examination categories planned for LEARNOVA.AI.</p>
+        </div>
+        <a href="examinations.html" class="text-link">View all examinations →</a>
+      </div>
+
+      <div class="exam-grid">
+
+        <a href="examinations.html" class="exam-card" data-exam="jee">
+          <span class="exam-tag">ENGINEERING</span>
+          <span class="exam-icon">⚛</span>
+          <h3>JEE Main</h3>
+          <p>Engineering entrance preparation</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="jee">
+          <span class="exam-tag">ENGINEERING</span>
+          <span class="exam-icon">⌘</span>
+          <h3>JEE Advanced</h3>
+          <p>Advanced engineering entrance preparation</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="neet">
+          <span class="exam-tag">MEDICAL</span>
+          <span class="exam-icon">✚</span>
+          <h3>NEET UG</h3>
+          <p>Medical entrance preparation</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="mhtcet">
+          <span class="exam-tag">STATE ENTRANCE</span>
+          <span class="exam-icon">◈</span>
+          <h3>MHT-CET</h3>
+          <p>PCM and PCB preparation</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="boards">
+          <span class="exam-tag">SCHOOL EDUCATION</span>
+          <span class="exam-icon">▧</span>
+          <h3>Maharashtra Board</h3>
+          <p>Standards 8, 9 and 10</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="boards">
+          <span class="exam-tag">SCHOOL EDUCATION</span>
+          <span class="exam-icon">▦</span>
+          <h3>CBSE</h3>
+          <p>Standards 8, 9 and 10</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+        <a href="examinations.html" class="exam-card" data-exam="boards">
+          <span class="exam-tag">SCHOOL EDUCATION</span>
+          <span class="exam-icon">◇</span>
+          <h3>ICSE</h3>
+          <p>Standards 8, 9 and 10</p>
+          <span class="exam-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <p class="section-note">
+        These are examination categories planned for the platform.
+        Learning content and tests will be connected in upcoming batches.
+      </p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section section-container">
+      <div class="section-heading">
+        <span class="section-kicker">YOUR LEARNING JOURNEY</span>
+        <h2>Simple steps. <span class="gradient-text">Meaningful progress.</span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <h3>Choose your goal</h3>
+          <p>Select an examination, board or learning path.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <h3>Learn concepts</h3>
+          <p>Study topics using organised learning resources.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <h3>Practise regularly</h3>
+          <p>Strengthen your understanding through questions and tests.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">04</span>
+          <h3>Track your growth</h3>
+          <p>Review your progress and plan what to learn next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section section-container">
+      <div class="cta-card">
+        <div class="cta-decoration"></div>
+        <span class="section-kicker">YOUR NEXT CHAPTER STARTS NOW</span>
+        <h2>Make every study session <span class="gradient-text">count.</span></h2>
+        <p>Start exploring a smarter and more organised way to learn.</p>
+        <a href="signup.html" class="button button-primary button-large">
+          Get started <span>→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer section-container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">L</span>
+          <span class="brand-name">LEARNOVA<span>.AI</span></span>
+        </a>
+        <p>A new era of learning.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <strong>Explore</strong>
+          <a href="examinations.html">Examinations</a>
+          <a href="courses.html">Courses</a>
+          <a href="features.html">Features</a>
+        </div>
+
+        <div>
+          <strong>Company</strong>
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+
+        <div>
+          <strong>Account</strong>
+          <a href="login.html">Log in</a>
+          <a href="signup.html">Sign up</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+      <span>Learn smarter. Achieve more.</span>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Student navigation">
+    <a href="index.html" class="bottom-nav-item active" aria-current="page">
+      <span>⌂</span><small>Home</small>
+    </a>
+
+    <a href="examinations.html" class="bottom-nav-item">
+      <span>▤</span><small>Learn</small>
+    </a>
+
+    <a href="test-series.html" class="bottom-nav-item">
+      <span>◎</span><small>Tests</small>
+    </a>
+
+    <a href="my-progress.html" class="bottom-nav-item">
+      <span>↗</span><small>Progress</small>
+    </a>
+
+    <a href="profile.html" class="bottom-nav-item">
+      <span>◉</span><small>Profile</small>
+    </a>
+  </nav>
+
+</div>
+
+<!-- EXISTING WEBSITE SCRIPT -->
+<script src="script.js"></script>
+
+<!-- GALAXY ANIMATION ENGINE -->
+<script>
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("learnovaGalaxy");
+  const visual = document.getElementById("heroVisual");
+
+  if (!canvas || !visual) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const description = document.getElementById("heroSceneDescription");
+  const label = document.getElementById("galaxyLabel");
+  const selectorButtons = document.querySelectorAll("[data-scene]");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const scenes = {
+    galaxy: {
+      label: "LEARNOVA UNIVERSE",
+      description: "Explore the universe of learning.",
+      particle: "#c7a4ff",
+      secondary: "#8b75ff",
+      type: "stars"
+    },
+
+    neet: {
+      label: "BIOLOGY UNIVERSE",
+      description: "Explore cells, DNA and the fascinating world of biology.",
+      particle: "#76f2c0",
+      secondary: "#43c9d8",
+      type: "biology"
+    },
+
+    jee: {
+      label: "PHYSICS UNIVERSE",
+      description: "Discover physics, motion, energy and engineering concepts.",
+      particle: "#9bb6ff",
+      secondary: "#7b83ff",
+      type: "physics"
+    },
+
+    mhtcet: {
+      label: "SCIENCE UNIVERSE",
+      description: "Explore mathematics, science and engineering concepts.",
+      particle: "#a6c2ff",
+      secondary: "#b18bff",
+      type: "science"
+    },
+
+    boards: {
+      label: "KNOWLEDGE UNIVERSE",
+      description: "Explore science, mathematics, geography and more.",
+      particle: "#ffd18b",
+      secondary: "#ff9e78",
+      type: "education"
+    }
+  };
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let animationId = null;
+  let particles = [];
+  let frame = 0;
+  let activeScene = "galaxy";
+
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const particleCount = isMobile ? 55 : 105;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    createParticles();
+    drawFrame();
+  }
+
+  function createParticles() {
+    particles = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.7 + 0.3,
+        speed: Math.random() * 0.25 + 0.08,
+        alpha: Math.random() * 0.65 + 0.2,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function drawBackground() {
+    ctx.clearRect(0, 0, width, height);
+
+    const gradient = ctx.createRadialGradient(
+      width * 0.5, height * 0.48, 5,
+      width * 0.5, height * 0.48,
+      Math.max(width, height) * 0.75
+    );
+
+    gradient.addColorStop(0, "rgba(92, 47, 165, 0.10)");
+    gradient.addColorStop(0.55, "rgba(38, 28, 84, 0.06)");
+    gradient.addColorStop(1, "rgba(8, 7, 24, 0)");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function drawStars() {
+    const scene = scenes[activeScene];
+
+    particles.forEach(function (p) {
+      const twinkle = 0.55 + Math.sin(frame * 0.025 + p.phase) * 0.35;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+      ctx.globalAlpha = p.alpha * twinkle;
+      ctx.fillStyle = scene.particle;
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
+
+      if (!reducedMotion.matches) {
+        p.y -= p.speed;
+
+        if (p.y < -5) {
+          p.y = height + 5;
+          p.x = Math.random() * width;
+        }
+      }
+    });
+  }
+
+  function drawMolecule() {
+    const centerX = width * 0.5;
+    const centerY = height * 0.48;
+
+    const points = [];
+
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI * 2 / 8) * i + frame * 0.002;
+      const radius = 65 + Math.sin(frame * 0.02 + i) * 8;
+
+      points.push({
+        x: centerX + Math.cos(angle) * radius,
+        y: centerY + Math.sin(angle) * radius
+      });
+    }
+
+    ctx.strokeStyle = "rgba(91, 238, 190, 0.48)";
+    ctx.lineWidth = 1.5;
+
+    points.forEach(function (point, index) {
+      const next = points[(index + 1) % points.length];
+
+      ctx.beginPath();
+      ctx.moveTo(point.x, point.y);
+      ctx.lineTo(next.x, next.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(point.x, point.y);
+      ctx.lineTo(centerX, centerY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#76f2c0";
+      ctx.fill();
+    });
+
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 13, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(83, 225, 191, 0.8)";
+    ctx.fill();
+  }
+
+  function drawPhysics() {
+    const centerX = width * 0.5;
+    const centerY = height * 0.48;
+
+    ctx.strokeStyle = "rgba(130, 165, 255, 0.4)";
+    ctx.lineWidth = 1.5;
+
+    for (let i = 0; i < 3; i++) {
+      const radius = 65 + i * 28;
+
+      ctx.beginPath();
+      ctx.ellipse(
+        centerX, centerY,
+        radius, radius * 0.42,
+        i * 0.75, 0, Math.PI * 2
+      );
+      ctx.stroke();
+
+      const angle = frame * 0.012 + i * 2;
+
+      const x = centerX + Math.cos(angle) * radius;
+      const y = centerY + Math.sin(angle) * radius * 0.42;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#a9c0ff";
+      ctx.fill();
+    }
+  }
+
+  function drawEducation() {
+    const centerX = width * 0.5;
+    const centerY = height * 0.48;
+
+    ctx.strokeStyle = "rgba(255, 201, 126, 0.5)";
+    ctx.lineWidth = 1.5;
+
+    const size = 78;
+
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    ctx.rotate(Math.sin(frame * 0.01) * 0.08);
+
+    ctx.strokeRect(-size / 2, -size / 2, size, size);
+
+    ctx.beginPath();
+    ctx.moveTo(-size / 2, 0);
+    ctx.lineTo(size / 2, 0);
+    ctx.moveTo(0, -size / 2);
+    ctx.lineTo(0, size / 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 19, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawFrame() {
+    drawBackground();
+    drawStars();
+
+    if (activeScene === "neet") {
+      drawMolecule();
+    } else if (
+      activeScene === "jee" ||
+      activeScene === "mhtcet"
+    ) {
+      drawPhysics();
+    } else if (activeScene === "boards") {
+      drawEducation();
+    }
+
+    frame++;
+  }
+
+  function animate() {
+    drawFrame();
+
+    if (!reducedMotion.matches) {
+      animationId = requestAnimationFrame(animate);
+    }
+  }
+
+  function startAnimation() {
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+
+    drawFrame();
+
+    if (!reducedMotion.matches) {
+      animationId = requestAnimationFrame(animate);
+    }
+  }
+
+  function changeScene(sceneName) {
+    if (!scenes[sceneName]) return;
+
+    activeScene = sceneName;
+    visual.dataset.scene = sceneName;
+
+    if (label) {
+      label.textContent = scenes[sceneName].label;
+    }
+
+    if (description) {
+      description.textContent = scenes[sceneName].description;
+    }
+
+    document.querySelectorAll(".hero-exam-button").forEach(function (button) {
+      const selected = button.dataset.scene === sceneName;
+
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+
+    startAnimation();
+  }
+
+  document.querySelectorAll(".hero-exam-button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      changeScene(button.dataset.scene);
+    });
+  });
+
+  /*
+    Examination cards also remember the selected
+    animation category before opening examinations.
+  */
+  document.querySelectorAll(".exam-card[data-exam]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      try {
+        localStorage.setItem(
+          "learnova_selected_exam_scene",
+          card.dataset.exam
+        );
+      } catch (error) {
+        // Continue navigation if local storage is unavailable.
+      }
+    });
+  });
+
+  /*
+    Restore the last selected animation when the
+    student returns to the home page.
+  */
+  try {
+    const savedScene = localStorage.getItem(
+      "learnova_selected_exam_scene"
+    );
+
+    if (savedScene && scenes[savedScene]) {
+      changeScene(savedScene);
+    }
+  } catch (error) {
+    // Default galaxy scene remains available.
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    } else {
+      startAnimation();
+    }
+  });
+
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener("change", startAnimation);
+  }
+
+  resizeCanvas();
+  startAnimation();
+
+})();
+</script>
+
 </body>
 </html>
