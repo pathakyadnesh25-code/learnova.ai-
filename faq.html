@@ -5,21 +5,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Frequently asked questions about LEARNOVA.AI.">
-  <title>FAQs | LEARNOVA.AI</title>
+  <meta name="description" content="Find answers about LEARNOVA.AI examinations, courses, learning resources, accounts, tests, subscriptions and privacy.">
+  <title>Help Centre & FAQs | LEARNOVA.AI</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .help-hero{text-align:center;padding:75px 20px 42px}
+    .help-hero h1{font-size:clamp(2.3rem,5vw,3.8rem);letter-spacing:-1.5px;margin:16px 0}
+    .help-hero p{max-width:680px;margin:auto;color:var(--text-secondary);line-height:1.8}
+    .help-wrap{max-width:950px;margin:auto;padding:15px 20px 75px}
+    .help-search{max-width:650px;margin:30px auto 0;position:relative}
+    .help-search input{width:100%;box-sizing:border-box;padding:17px 18px 17px 48px;border-radius:15px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-primary);font:inherit;outline:none}
+    .help-search input:focus{border-color:var(--accent-color);box-shadow:0 0 0 3px rgba(139,92,246,.13)}
+    .help-search .search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:1.15rem}
+    .help-categories{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0 38px}
+    .help-filter{border:1px solid var(--border-color);border-radius:30px;padding:9px 16px;background:var(--card-bg);color:var(--text-secondary);font:inherit;font-size:.86rem;cursor:pointer;transition:.2s}
+    .help-filter:hover,.help-filter.active{background:rgba(139,92,246,.18);border-color:var(--accent-color);color:var(--text-primary)}
+    .faq-section{margin:35px 0}
+    .faq-section-header{margin-bottom:16px}
+    .faq-section-header h2{font-size:1.35rem;margin:0 0 6px}
+    .faq-section-header p{color:var(--text-secondary);font-size:.9rem;margin:0}
+    .faq-list{display:grid;gap:11px}
+    .faq-item{border:1px solid var(--border-color);border-radius:15px;background:var(--card-bg);overflow:hidden}
+    .faq-item[hidden],.faq-section[hidden]{display:none}
+    .faq-item summary{cursor:pointer;list-style:none;padding:19px 48px 19px 19px;font-weight:650;line-height:1.55;position:relative}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary:after{content:"+";position:absolute;right:19px;top:50%;transform:translateY(-50%);font-size:1.4rem;font-weight:400;color:var(--accent-color)}
+    .faq-item[open] summary:after{content:"−"}
+    .faq-item summary:hover{color:var(--accent-color)}
+    .faq-answer{padding:0 19px 19px;color:var(--text-secondary);line-height:1.8;font-size:.93rem}
+    .faq-answer p{margin:0 0 10px}
+    .faq-answer a{color:var(--accent-color);text-decoration:underline}
+    .faq-empty{text-align:center;padding:35px 20px;border:1px dashed var(--border-color);border-radius:16px;color:var(--text-secondary);display:none}
+    .faq-empty.show{display:block}
+    .help-count{text-align:center;color:var(--text-secondary);font-size:.82rem;margin-top:14px}
+    .help-cta{text-align:center;padding:38px 22px;border:1px solid var(--border-color);border-radius:22px;background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(6,182,212,.07));margin-top:55px}
+    .help-cta h2{font-size:1.7rem;margin:0 0 10px}
+    .help-cta p{color:var(--text-secondary);line-height:1.7;margin:0 0 22px}
+    .help-cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    @media(max-width:600px){.help-hero{padding:55px 16px 30px}.help-wrap{padding-left:15px;padding-right:15px}.faq-item summary{padding:17px 42px 17px 15px}.faq-answer{padding:0 15px 17px}.help-categories{gap:8px}.help-filter{font-size:.8rem;padding:8px 12px}}
+    @media(prefers-reduced-motion:reduce){.help-wrap *{transition:none!important;animation:none!important}}
+  </style>
 </head>
+
 <body>
 <div class="app-shell">
+
 <header class="site-header">
-  <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
-  <nav class="desktop-nav">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-name">LEARNOVA<span>.AI</span></span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Main navigation">
     <a href="index.html" class="nav-link">Home</a>
     <a href="examinations.html" class="nav-link">Examinations</a>
     <a href="courses.html" class="nav-link">Courses</a>
     <a href="features.html" class="nav-link">Features</a>
     <a href="pricing.html" class="nav-link">Pricing</a>
   </nav>
+
   <div class="header-actions">
     <button class="icon-button" id="themeToggle" type="button" aria-label="Switch theme"><span id="themeIcon">☀</span></button>
     <a href="login.html" class="header-login">Log in</a>
@@ -27,111 +72,373 @@
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
   </div>
 </header>
+
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="index.html">Home</a><a href="examinations.html">Examinations</a>
-  <a href="courses.html">Courses</a><a href="features.html">Features</a>
-  <a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a>
+  <a href="examinations.html">Examinations</a>
+  <a href="courses.html">Courses</a>
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main>
-  <section class="page-hero">
-    <span class="section-kicker">HELP CENTRE</span>
-    <h1>Frequently asked <span class="gradient-text">questions.</span></h1>
-    <p>Find answers about the platform, learning resources, accounts, tests and subscriptions.</p>
-  </section>
 
-  <div class="page-content">
-    <section class="page-section">
-      <div class="page-section-title"><h2>About the platform</h2></div>
+<section class="help-hero">
+  <span class="section-kicker">LEARNOVA.AI HELP CENTRE</span>
+  <h1>How can we <span class="gradient-text">help you?</span></h1>
+  <p>Find answers to common questions about learning, examinations, accounts, tests and the LEARNOVA.AI platform.</p>
+
+  <div class="help-search">
+    <span class="search-icon">⌕</span>
+    <input type="search" id="faqSearch" placeholder="Search questions and answers..." aria-label="Search frequently asked questions">
+  </div>
+
+  <div class="help-count" id="faqCount" aria-live="polite">Loading questions...</div>
+</section>
+
+<div class="help-wrap">
+
+  <div class="help-categories" aria-label="FAQ categories">
+    <button class="help-filter active" type="button" data-filter="all" aria-pressed="true">All questions</button>
+    <button class="help-filter" type="button" data-filter="platform" aria-pressed="false">Platform</button>
+    <button class="help-filter" type="button" data-filter="examinations" aria-pressed="false">Examinations</button>
+    <button class="help-filter" type="button" data-filter="learning" aria-pressed="false">Learning</button>
+    <button class="help-filter" type="button" data-filter="account" aria-pressed="false">Accounts</button>
+    <button class="help-filter" type="button" data-filter="tests" aria-pressed="false">Tests</button>
+    <button class="help-filter" type="button" data-filter="payments" aria-pressed="false">Pricing</button>
+    <button class="help-filter" type="button" data-filter="privacy" aria-pressed="false">Privacy</button>
+  </div>
+
+  <div id="faqContainer">
+
+    <section class="faq-section" data-category="platform">
+      <div class="faq-section-header">
+        <h2>🌟 About LEARNOVA.AI</h2>
+        <p>Understanding the platform and its purpose.</p>
+      </div>
       <div class="faq-list">
+
         <details class="faq-item">
           <summary>What is LEARNOVA.AI?</summary>
-          <p>LEARNOVA.AI is an educational platform being developed to bring structured learning resources, practice questions, tests and progress tracking together.</p>
+          <div class="faq-answer">
+            <p>LEARNOVA.AI is an educational platform being developed to bring structured learning resources, practice questions, tests and progress tracking together in one place.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Which examinations will be supported?</summary>
-          <p>The planned examination paths include JEE Main, JEE Advanced, NEET UG, MHT-CET PCM, MHT-CET PCB, Maharashtra State Board, CBSE and ICSE for Standards 8, 9 and 10.</p>
+          <summary>What is the main purpose of LEARNOVA.AI?</summary>
+          <div class="faq-answer">
+            <p>Our goal is to make learning more organised and accessible. We want students to discover subjects, study chapters, practise questions, revise concepts and understand their academic progress through one connected experience.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Can I use LEARNOVA.AI on my mobile phone?</summary>
-          <p>Yes. The website is being designed to work on mobile phones, tablets and laptops. It is also being prepared as a progressive web app.</p>
+          <summary>Is LEARNOVA.AI fully launched?</summary>
+          <div class="faq-answer">
+            <p>The platform is under development. Some website pages and learning interfaces are available, while several features, content collections and backend integrations still need development and testing.</p>
+          </div>
         </details>
+
+        <details class="faq-item">
+          <summary>Can I use LEARNOVA.AI on my phone?</summary>
+          <div class="faq-answer">
+            <p>The website is designed to support mobile phones, tablets and desktop computers. Progressive Web App capabilities are also part of the development plan.</p>
+          </div>
+        </details>
+
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="page-section-title"><h2>Learning resources</h2></div>
+    <section class="faq-section" data-category="examinations">
+      <div class="faq-section-header">
+        <h2>🎓 Examinations and boards</h2>
+        <p>Information about supported examination pathways.</p>
+      </div>
       <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Which entrance examinations are planned?</summary>
+          <div class="faq-answer">
+            <p>Planned entrance examination pathways include:</p>
+            <ul>
+              <li>JEE Main</li>
+              <li>JEE Advanced</li>
+              <li>NEET UG</li>
+              <li>MHT-CET PCM</li>
+              <li>MHT-CET PCB</li>
+            </ul>
+            <p>Availability of complete content will depend on the resources published for each examination.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Will school board students be supported?</summary>
+          <div class="faq-answer">
+            <p>School education pathways are planned for Maharashtra State Board, CBSE and ICSE, with Standards 8, 9 and 10 included in the development scope.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Will each examination have a separate syllabus?</summary>
+          <div class="faq-answer">
+            <p>The platform is designed to organise examinations, subjects and chapters separately. Syllabus coverage must be checked and verified for each examination before it is presented as complete.</p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section class="faq-section" data-category="learning">
+      <div class="faq-section-header">
+        <h2>📚 Learning resources</h2>
+        <p>Notes, formulas, videos, questions and revision.</p>
+      </div>
+      <div class="faq-list">
+
         <details class="faq-item">
           <summary>What learning resources are planned?</summary>
-          <p>The planned resources include notes, formulas, solved examples, video lessons, practice questions, previous-year questions and revision material.</p>
+          <div class="faq-answer">
+            <p>Planned resources include chapter notes, formula sheets, solved examples, video lessons, practice questions, previous-year questions and revision tools.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Are practice questions the same as PYQs?</summary>
-          <p>No. Original practice questions and authentic previous-year questions will be identified separately. A question will only be labelled as a PYQ when its source and examination year can be verified.</p>
+          <summary>Are practice questions and PYQs different?</summary>
+          <div class="faq-answer">
+            <p>Yes. Original practice questions are separate from authentic previous-year examination questions. A question will only be labelled as a PYQ when its examination source and year can be verified.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Will answers include explanations?</summary>
-          <p>The platform is being designed to provide answers and explanations for supported questions. Availability will depend on the content uploaded for each topic.</p>
+          <summary>Will answers have detailed explanations?</summary>
+          <div class="faq-answer">
+            <p>The platform is being designed to provide explanations and solutions for supported questions. Availability and completeness will depend on the published content for each topic.</p>
+          </div>
         </details>
+
+        <details class="faq-item">
+          <summary>Will educational videos be available in Hindi?</summary>
+          <div class="faq-answer">
+            <p>Hindi and English learning support are part of the platform's educational direction. The languages available will depend on the videos and learning resources published for each chapter.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I revise a chapter multiple times?</summary>
+          <div class="faq-answer">
+            <p>Revision tools are being developed to help students revisit topics, track revision activity and identify areas that need more attention.</p>
+          </div>
+        </details>
+
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="page-section-title"><h2>Accounts and progress</h2></div>
+    <section class="faq-section" data-category="account">
+      <div class="faq-section-header">
+        <h2>👤 Accounts and student progress</h2>
+        <p>Registration, login and personal learning data.</p>
+      </div>
       <div class="faq-list">
+
         <details class="faq-item">
-          <summary>Will I need an account?</summary>
-          <p>Some public pages can be explored without an account. Personal dashboards, saved progress and account-based features will require authentication when implemented.</p>
+          <summary>Do I need an account to explore the website?</summary>
+          <div class="faq-answer">
+            <p>Public pages and available resources may be explored without signing in. Personal dashboards and account-based features will require authentication when implemented.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Will my progress be saved?</summary>
-          <p>The intended system will save supported learning activity to your account after the database and authentication features are integrated. The current website foundation does not yet provide this functionality.</p>
+          <summary>Will my study progress be saved?</summary>
+          <div class="faq-answer">
+            <p>Account-based progress tracking is planned. Some current page interactions may be stored locally on your device, but that does not mean they are automatically synchronised with your account.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Can I use my account on multiple devices?</summary>
-          <p>Cross-device access is planned through account-based data storage. It will become available after backend integration and testing.</p>
+          <summary>Can I access my account on different devices?</summary>
+          <div class="faq-answer">
+            <p>Cross-device access to supported student data is planned through secure account-based storage. It depends on backend integration and testing.</p>
+          </div>
         </details>
+
+        <details class="faq-item">
+          <summary>What should I do if I cannot log in?</summary>
+          <div class="faq-answer">
+            <p>Check your email address and password, verify your internet connection and follow any available account verification instructions. If the problem continues, contact us through the <a href="contact.html">Contact page</a>.</p>
+          </div>
+        </details>
+
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="page-section-title"><h2>Tests and subscriptions</h2></div>
+    <section class="faq-section" data-category="tests">
+      <div class="faq-section-header">
+        <h2>📝 Tests and assessments</h2>
+        <p>Practice tests, mock exams and performance.</p>
+      </div>
       <div class="faq-list">
+
         <details class="faq-item">
           <summary>Will full-length mock tests be available?</summary>
-          <p>Full-length mock tests are planned. Their question sets, examination rules, scoring and availability will be implemented and verified before launch.</p>
+          <div class="faq-answer">
+            <p>Full-length examination-style mock tests are planned. Question sets, timing, scoring rules and availability must be implemented and verified before launch.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Can I purchase a subscription now?</summary>
-          <p>No. The pricing page currently shows proposed plans for planning purposes only. Payments and subscriptions are not active.</p>
+          <summary>Will I get my test score immediately?</summary>
+          <div class="faq-answer">
+            <p>Immediate scoring and performance analysis are planned for supported assessments. The exact result features will depend on the test system implemented.</p>
+          </div>
         </details>
+
         <details class="faq-item">
-          <summary>Will there be a free plan?</summary>
-          <p>A free access option is part of the proposed pricing structure. Its final limits and features will be confirmed before launch.</p>
+          <summary>Will I be able to identify my weak subjects?</summary>
+          <div class="faq-answer">
+            <p>Performance analytics are planned to help students review their accuracy, question attempts, strengths and areas that need more practice.</p>
+          </div>
         </details>
+
+        <details class="faq-item">
+          <summary>Will test questions follow actual examination patterns?</summary>
+          <div class="faq-answer">
+            <p>The goal is to develop examination-specific assessments. Their patterns, difficulty levels and scoring will need to be checked against the relevant official examination requirements.</p>
+          </div>
+        </details>
+
       </div>
     </section>
 
-    <div class="page-cta">
-      <h2>Still have a question?</h2>
-      <p>Send us your query or suggestion through the contact page.</p>
-      <a href="contact.html" class="button button-primary">Contact us →</a>
-    </div>
+    <section class="faq-section" data-category="payments">
+      <div class="faq-section-header">
+        <h2>💳 Pricing and subscriptions</h2>
+        <p>Free access, proposed plans and payments.</p>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Can I purchase a subscription now?</summary>
+          <div class="faq-answer">
+            <p>No. The pricing page currently displays proposed subscription plans for planning purposes. Payment processing and active subscriptions are not yet available.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Will there be a free plan?</summary>
+          <div class="faq-answer">
+            <p>A free access option is included in the proposed pricing structure. Its final limits, features and availability will be confirmed before launch.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I see the proposed subscription prices?</summary>
+          <div class="faq-answer">
+            <p>Visit the <a href="pricing.html">Pricing page</a> to review the proposed plans. Please remember that these are not active purchase options.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Will subscriptions renew automatically?</summary>
+          <div class="faq-answer">
+            <p>Payment methods, renewal rules, cancellation procedures and billing terms will be clearly communicated before any subscription service is launched.</p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section class="faq-section" data-category="privacy">
+      <div class="faq-section-header">
+        <h2>🔒 Privacy and security</h2>
+        <p>Personal information and responsible technology.</p>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Does LEARNOVA.AI ask for sensitive information?</summary>
+          <div class="faq-answer">
+            <p>Only information necessary for a supported feature should be requested. Never share passwords, OTPs, payment card details or confidential information through general contact forms.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Will my personal information be protected?</summary>
+          <div class="faq-answer">
+            <p>Privacy and security are important development priorities. Account data and backend services must use appropriate access controls and security policies before the platform is fully launched.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does LEARNOVA.AI use AI to generate educational answers?</summary>
+          <div class="faq-answer">
+            <p>AI-assisted learning is part of the platform's planned direction. Any AI-supported educational feature should communicate its limitations, and important academic information should be checked against reliable educational sources.</p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
   </div>
+
+  <div class="faq-empty" id="faqEmpty">
+    <h3>No matching questions found.</h3>
+    <p>Try a different search term or select another category.</p>
+    <button type="button" class="button button-primary" id="clearFaqSearch">Clear search</button>
+  </div>
+
+  <section class="help-cta">
+    <span class="section-kicker">NEED MORE HELP?</span>
+    <h2>We are listening.</h2>
+    <p>Couldn't find the answer? Send your question, feedback or suggestion to the LEARNOVA.AI team.</p>
+    <div class="help-cta-actions">
+      <a href="contact.html" class="button button-primary">Contact support →</a>
+      <a href="about.html" class="button button-secondary">About LEARNOVA.AI</a>
+    </div>
+  </section>
+
+</div>
 </main>
 
 <footer class="site-footer section-container">
   <div class="footer-main">
-    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">LEARNOVA<span>.AI</span></span>
+      </a>
+      <p>A new era of learning.</p>
+    </div>
+
     <div class="footer-links">
-      <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
-      <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
-      <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+      <div>
+        <strong>Explore</strong>
+        <a href="examinations.html">Examinations</a>
+        <a href="courses.html">Courses</a>
+        <a href="features.html">Features</a>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+      </div>
+      <div>
+        <strong>Account</strong>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+    <span>Learn smarter. Achieve more.</span>
+  </div>
 </footer>
+
 <nav class="mobile-bottom-nav" aria-label="Student navigation">
   <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
   <a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a>
@@ -139,7 +446,102 @@
   <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
   <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
 </nav>
+
 </div>
+
 <script src="script.js"></script>
+
+<script>
+"use strict";
+
+(function () {
+  const searchInput = document.getElementById("faqSearch");
+  const filterButtons = document.querySelectorAll(".help-filter");
+  const sections = document.querySelectorAll(".faq-section");
+  const faqItems = document.querySelectorAll(".faq-item");
+  const emptyState = document.getElementById("faqEmpty");
+  const countLabel = document.getElementById("faqCount");
+  const clearButton = document.getElementById("clearFaqSearch");
+
+  let activeCategory = "all";
+
+  function filterFAQs() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    sections.forEach(section => {
+      const category = section.dataset.category;
+      const categoryMatches =
+        activeCategory === "all" || activeCategory === category;
+
+      let sectionVisible = 0;
+
+      section.querySelectorAll(".faq-item").forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const searchMatches = !query || text.includes(query);
+        const visible = categoryMatches && searchMatches;
+
+        item.hidden = !visible;
+
+        if (visible) {
+          sectionVisible++;
+          visibleCount++;
+        }
+      });
+
+      section.hidden = sectionVisible === 0;
+    });
+
+    emptyState.classList.toggle("show", visibleCount === 0);
+
+    countLabel.textContent =
+      visibleCount + (visibleCount === 1 ? " question found" : " questions found");
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", function () {
+      activeCategory = this.dataset.filter;
+
+      filterButtons.forEach(item => {
+        const active = item === this;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      filterFAQs();
+    });
+  });
+
+  searchInput.addEventListener("input", filterFAQs);
+
+  clearButton.addEventListener("click", function () {
+    searchInput.value = "";
+    activeCategory = "all";
+
+    filterButtons.forEach(button => {
+      const active = button.dataset.filter === "all";
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    filterFAQs();
+    searchInput.focus();
+  });
+
+  /* Keep only one FAQ answer expanded at a time. */
+  faqItems.forEach(item => {
+    item.addEventListener("toggle", function () {
+      if (!this.open) return;
+
+      faqItems.forEach(other => {
+        if (other !== this) other.open = false;
+      });
+    });
+  });
+
+  filterFAQs();
+})();
+</script>
+
 </body>
 </html>
