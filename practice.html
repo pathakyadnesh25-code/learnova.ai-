@@ -1,201 +1,699 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080512">
-<meta name="description" content="Practise questions and improve your concepts on LEARNOVA.AI.">
-<title>Practice | LEARNOVA.AI</title>
+<meta name="description" content="Practise chapter-wise questions, understand concepts and improve your accuracy on LEARNOVA.AI.">
+<title>Chapter Practice | LEARNOVA.AI</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.practice-page{padding:30px 0 110px}
-.practice-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
-.practice-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
-.practice-hero p{opacity:.75}
-.breadcrumb{font-size:13px;opacity:.7}
-.practice-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.info-box{padding:14px;border:1px solid rgba(168,85,247,.2);border-radius:14px;background:rgba(255,255,255,.035);text-align:center}
-.info-box strong{display:block;font-size:22px}
+.practice-page{padding:28px 0 110px}
+.practice-hero{padding:26px;border-radius:22px;background:linear-gradient(135deg,rgba(113,56,216,.24),rgba(98,229,255,.07));border:1px solid rgba(168,85,247,.25)}
+.breadcrumb{font-size:13px;opacity:.72;margin-bottom:18px}
+.practice-hero h1{font-size:clamp(25px,5vw,38px);margin:9px 0}
+.practice-hero p{opacity:.78;line-height:1.7}
+.practice-label{color:#C4A7FF;font-weight:800;font-size:12px;letter-spacing:1.5px}
+.practice-info{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.info-box{padding:15px 10px;border:1px solid rgba(168,85,247,.2);border-radius:15px;background:rgba(255,255,255,.035);text-align:center}
+.info-box strong{display:block;font-size:23px}
 .info-box span{font-size:11px;opacity:.7}
-.quiz-card{max-width:800px;margin:20px auto;padding:23px;border:1px solid rgba(168,85,247,.25);border-radius:18px;background:rgba(255,255,255,.035)}
-.question-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.75}
-.quiz-card h2{font-size:20px;line-height:1.5;margin:23px 0}
-.options{display:grid;gap:10px}
-.option{display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;padding:14px;border-radius:12px;border:1px solid rgba(168,85,247,.25);background:rgba(255,255,255,.025);color:inherit;cursor:pointer}
+.quiz-card{max-width:850px;margin:20px auto;padding:24px;border:1px solid rgba(168,85,247,.25);border-radius:20px;background:rgba(255,255,255,.035)}
+.question-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;opacity:.75}
+.quiz-progress{height:8px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:17px 0}
+.quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,#7138D8,#62E5FF);transition:width .25s}
+.question-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.7;margin-top:20px}
+.quiz-card h2{font-size:20px;line-height:1.65;margin:15px 0 22px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:15px;border-radius:13px;border:1px solid rgba(168,85,247,.25);background:rgba(255,255,255,.025);color:inherit;cursor:pointer;transition:.2s;font:inherit}
+.option:hover:not(:disabled){border-color:#A855F7;background:rgba(113,56,216,.1)}
 .option.selected{border-color:#A855F7;background:rgba(113,56,216,.18)}
 .option.correct{border-color:#36C98F;background:rgba(54,201,143,.12)}
 .option.wrong{border-color:#F87171;background:rgba(248,113,113,.10)}
 .option:disabled{cursor:default}
-.option-letter{font-weight:700;color:#C4A7FF}
-.explanation{display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(98,229,255,.07);font-size:13px;line-height:1.7}
-.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.quiz-actions button{cursor:pointer}
-.result-panel{display:none;text-align:center;padding:25px}
-.result-panel h2{font-size:28px}
-.quiz-progress{height:8px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:15px 0}
-.quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,#7138D8,#62E5FF)}
-.practice-note{font-size:12px;opacity:.65;margin-top:18px}
+.option-letter{font-weight:800;color:#C4A7FF;min-width:24px}
+.explanation{display:none;margin-top:17px;padding:16px;border-radius:13px;background:rgba(98,229,255,.07);border:1px solid rgba(98,229,255,.15);font-size:14px;line-height:1.8}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.quiz-actions button:disabled{opacity:.4;cursor:not-allowed}
+.question-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:17px;border-top:1px solid rgba(168,85,247,.15)}
+.result-panel{display:none;text-align:center;padding:30px}
+.result-panel h2{font-size:28px;margin:12px 0}
+.result-score{font-size:42px;font-weight:900;color:#C4A7FF;margin:15px}
+.result-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.result-details div{padding:14px;border:1px solid rgba(168,85,247,.2);border-radius:13px}
+.result-details strong{display:block;font-size:22px}
+.result-details span{font-size:11px;opacity:.7}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.practice-note{font-size:12px;opacity:.65;line-height:1.7;margin-top:20px;padding:14px;border-radius:12px;background:rgba(255,255,255,.025)}
 .mobile-nav{display:none}
-@media(max-width:700px){.practice-page{padding-top:18px}.practice-info{gap:7px}.info-box{padding:10px 5px}.info-box strong{font-size:19px}.quiz-card{padding:16px}.quiz-card h2{font-size:18px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
+@media(max-width:700px){
+.practice-page{padding-top:18px}
+.practice-info{grid-template-columns:repeat(2,1fr);gap:8px}
+.info-box{padding:12px 5px}
+.info-box strong{font-size:20px}
+.quiz-card{padding:17px}
+.quiz-card h2{font-size:18px}
+.question-navigation{flex-wrap:wrap}
+.question-navigation button{flex:1}
+.result-details{gap:6px}
+.result-details div{padding:10px 5px}
+.result-details strong{font-size:19px}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}
+.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}
+.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.option,.quiz-progress div{transition:none}}
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
 <div class="container navbar">
-<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
-<nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a></nav>
-<div class="nav-actions"><a class="btn btn-outline" href="subjects.html">Subjects</a><button class="btn btn-secondary" id="themeToggle" type="button">☼</button><button class="menu-toggle" type="button" aria-label="Open menu">☰</button></div>
+<a class="brand" href="index.html">
+<span class="brand-mark">L</span>
+<span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
+</a>
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="examinations.html">Examinations</a>
+<a href="courses.html">Courses</a>
+<a href="features.html">Features</a>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+<div class="nav-actions">
+<a class="btn btn-outline" href="subjects.html">Subjects</a>
+<button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Change theme">☼</button>
+<button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+</div>
 </div>
 </header>
 
 <main class="container practice-page">
+
 <section class="practice-hero">
-<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / Practice</div>
-<p style="color:#C4A7FF;font-weight:700">TEST YOUR UNDERSTANDING</p>
+<div class="breadcrumb">
+<a href="subjects.html">Subjects</a> /
+<a id="chapterBack" href="chapters.html">Chapters</a> /
+Practice
+</div>
+
+<div class="practice-label">TEST YOUR UNDERSTANDING</div>
 <h1 id="practiceTitle">Chapter Practice</h1>
-<p id="practiceSubtitle">Solve questions, check explanations and improve your accuracy.</p>
+<p id="practiceSubtitle">Solve questions, understand concepts and improve your accuracy.</p>
 <a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
 </section>
 
-<div class="practice-info">
-<div class="info-box"><strong id="totalCount">0</strong><span>Questions</span></div>
-<div class="info-box"><strong id="scoreCount">0</strong><span>Correct answers</span></div>
+<section class="practice-info" aria-label="Practice statistics">
+<div class="info-box"><strong id="totalCount">0</strong><span>Total Questions</span></div>
+<div class="info-box"><strong id="attemptedCount">0</strong><span>Attempted</span></div>
+<div class="info-box"><strong id="scoreCount">0</strong><span>Correct Answers</span></div>
 <div class="info-box"><strong id="accuracyCount">0%</strong><span>Accuracy</span></div>
-</div>
+</section>
 
 <section class="quiz-card" id="quizPanel">
-<div class="question-top"><span id="questionNumber">Question 1</span><span id="questionType">Practice · MCQ</span></div>
-<div class="quiz-progress"><div id="quizProgress"></div></div>
+
+<div class="question-top">
+<span id="questionNumber">Question 1</span>
+<span id="questionType">Practice · MCQ</span>
+</div>
+
+<div class="quiz-progress">
+<div id="quizProgress"></div>
+</div>
+
+<div class="question-meta">
+<span id="subjectLabel">Subject</span>
+<span id="chapterLabel">Chapter</span>
+</div>
+
 <h2 id="questionText">Loading question...</h2>
+
 <div class="options" id="options"></div>
-<div class="explanation" id="explanation"></div>
+
+<div class="explanation" id="explanation" aria-live="polite"></div>
+
 <div class="quiz-actions">
 <button class="btn btn-primary" id="checkAnswer" type="button">Check Answer</button>
 <button class="btn btn-outline" id="nextQuestion" type="button" disabled>Next Question →</button>
 </div>
+
+<div class="question-navigation">
+<button class="btn btn-outline" id="previousQuestion" type="button">← Previous</button>
+<button class="btn btn-outline" id="skipQuestion" type="button">Skip Question</button>
+</div>
+
 </section>
 
 <section class="quiz-card result-panel" id="resultPanel">
-<div style="font-size:42px">🎯</div>
+
+<div style="font-size:45px">🎯</div>
 <h2>Practice Completed!</h2>
+
+<div class="result-score" id="resultPercentage">0%</div>
+
 <p id="finalScore"></p>
 <p id="finalAccuracy"></p>
+
+<div class="result-details">
+<div><strong id="resultCorrect">0</strong><span>Correct</span></div>
+<div><strong id="resultWrong">0</strong><span>Incorrect</span></div>
+<div><strong id="resultSkipped">0</strong><span>Skipped</span></div>
+</div>
+
+<div class="result-actions">
 <button class="btn btn-primary" id="retryButton" type="button">Try Again</button>
 <a class="btn btn-outline" id="resultBack" href="chapter-learning.html">Back to Chapter</a>
+</div>
+
 </section>
 
-<p class="practice-note">Content status: Demonstration questions only. These questions are not represented as authentic previous-year questions or official exam questions. Verified question banks will be added separately.</p>
+<p class="practice-note">
+<strong>Content transparency:</strong> The questions currently displayed are demonstration practice questions. They are not authentic Previous Year Questions (PYQs), official exam questions or a complete chapter question bank. Verified PYQs will be maintained in a separate section.
+</p>
+
 </main>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
-<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="subjects.html"><span>▦</span>Learn</a>
+<a href="test-series.html"><span>✎</span>Tests</a>
+<a href="my-progress.html"><span>▥</span>Progress</a>
+<a href="profile.html"><span>♙</span>Profile</a>
 </nav>
-<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<footer class="footer">
+<div class="container">
+<p>© 2026 LEARNOVA.AI — A new era of learning.</p>
+</div>
+</footer>
 
 <script src="script.js" defer></script>
+
 <script>
 (function(){
-const p=new URLSearchParams(location.search);
-const exam=p.get("exam")||"jee-main";
-const subject=p.get("subject")||"Physics";
-const chapter=p.get("chapter")||"Chapter Practice";
-const number=p.get("number")||"1";
-document.title=chapter+" Practice | LEARNOVA.AI";
-document.getElementById("practiceTitle").textContent=chapter+" — Practice";
-document.getElementById("practiceSubtitle").textContent=exam.toUpperCase().replaceAll("-"," ")+" · "+subject+" · Chapter "+number;
-const q="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
-const full=q+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
-document.getElementById("chapterBack").href="chapters.html"+q;
-document.getElementById("backLearning").href="chapter-learning.html"+full;
-document.getElementById("resultBack").href="chapter-learning.html"+full;
 
-const questionBank=[
-{question:"Which of the following is the SI unit of length?",options:["Kilogram","Metre","Second","Kelvin"],answer:1,explanation:"The metre (m) is the SI base unit of length."},
-{question:"Which of the following is a scalar quantity?",options:["Velocity","Displacement","Speed","Acceleration"],answer:2,explanation:"Speed has magnitude only, so it is a scalar quantity."},
-{question:"What is the value of 2 + 3 × 4?",options:["20","14","24","10"],answer:1,explanation:"Multiplication is performed before addition: 2 + 12 = 14."},
-{question:"Which particle has a negative electric charge?",options:["Proton","Neutron","Electron","Alpha particle"],answer:2,explanation:"An electron carries a negative elementary electric charge."},
-{question:"Which molecule carries genetic information in most living organisms?",options:["DNA","Glucose","Water","Starch"],answer:0,explanation:"DNA stores hereditary information in most living organisms."}
+"use strict";
+
+const params = new URLSearchParams(location.search);
+
+const exam = params.get("exam") || "jee-main";
+const subject = params.get("subject") || "Physics";
+const chapter = params.get("chapter") || "Chapter Practice";
+const number = params.get("number") || "1";
+
+const examName = exam.toUpperCase().replaceAll("-"," ");
+
+document.title = chapter + " Practice | LEARNOVA.AI";
+
+document.getElementById("practiceTitle").textContent = chapter + " — Practice";
+document.getElementById("practiceSubtitle").textContent =
+examName + " · " + subject + " · Chapter " + number;
+
+document.getElementById("subjectLabel").textContent = subject;
+document.getElementById("chapterLabel").textContent = chapter;
+
+const query =
+"?exam=" + encodeURIComponent(exam) +
+"&subject=" + encodeURIComponent(subject);
+
+const fullQuery =
+query +
+"&chapter=" + encodeURIComponent(chapter) +
+"&number=" + encodeURIComponent(number);
+
+document.getElementById("chapterBack").href = "chapters.html" + query;
+document.getElementById("backLearning").href = "chapter-learning.html" + fullQuery;
+document.getElementById("resultBack").href = "chapter-learning.html" + fullQuery;
+
+
+/* DEMONSTRATION QUESTION BANK */
+
+const questionSets = {
+
+Physics: [
+{
+question:"Which of the following is the SI base unit of length?",
+options:["Kilogram","Metre","Second","Kelvin"],
+answer:1,
+explanation:"The metre (m) is the SI base unit of length."
+},
+{
+question:"Which of the following is a scalar quantity?",
+options:["Velocity","Displacement","Speed","Acceleration"],
+answer:2,
+explanation:"Speed has magnitude only and no direction. Therefore, it is a scalar quantity."
+},
+{
+question:"What is the dimensional formula of velocity?",
+options:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[L²T⁻¹]"],
+answer:0,
+explanation:"Velocity = displacement / time. Its dimensional formula is [LT⁻¹]."
+},
+{
+question:"Which physical quantity is measured in newtons?",
+options:["Energy","Power","Force","Pressure"],
+answer:2,
+explanation:"The SI unit of force is the newton (N)."
+},
+{
+question:"The slope of a displacement-time graph represents:",
+options:["Acceleration","Velocity","Force","Momentum"],
+answer:1,
+explanation:"The slope of a displacement-time graph gives velocity."
+}
+],
+
+Chemistry: [
+{
+question:"What is the atomic number of an element?",
+options:["Number of neutrons","Number of protons","Mass number","Number of shells"],
+answer:1,
+explanation:"Atomic number is equal to the number of protons in the nucleus."
+},
+{
+question:"Which of the following is a noble gas?",
+options:["Oxygen","Nitrogen","Neon","Hydrogen"],
+answer:2,
+explanation:"Neon is a noble gas belonging to Group 18 of the periodic table."
+},
+{
+question:"What is the chemical formula of water?",
+options:["CO₂","H₂O","O₂","H₂O₂"],
+answer:1,
+explanation:"A water molecule contains two hydrogen atoms and one oxygen atom."
+},
+{
+question:"The pH of a neutral solution at 25°C is:",
+options:["0","5","7","14"],
+answer:2,
+explanation:"At 25°C, a neutral aqueous solution has a pH of 7."
+},
+{
+question:"Which bond involves the sharing of electron pairs?",
+options:["Ionic bond","Covalent bond","Metallic bond","Hydrogen bond"],
+answer:1,
+explanation:"A covalent bond is formed when atoms share electron pairs."
+}
+],
+
+Mathematics: [
+{
+question:"What is the value of 2 + 3 × 4?",
+options:["20","14","24","10"],
+answer:1,
+explanation:"Multiplication is performed before addition: 2 + 12 = 14."
+},
+{
+question:"What is the derivative of x² with respect to x?",
+options:["x","2x","2","x³"],
+answer:1,
+explanation:"Using the power rule, d(xⁿ)/dx = nxⁿ⁻¹. Therefore, d(x²)/dx = 2x."
+},
+{
+question:"What is the value of sin 90°?",
+options:["0","1","-1","1/2"],
+answer:1,
+explanation:"The standard trigonometric value of sin 90° is 1."
+},
+{
+question:"The sum of the interior angles of a triangle is:",
+options:["90°","180°","270°","360°"],
+answer:1,
+explanation:"The sum of the interior angles of every Euclidean triangle is 180°."
+},
+{
+question:"What is the value of log₁₀ 100?",
+options:["1","2","10","100"],
+answer:1,
+explanation:"Since 10² = 100, log₁₀ 100 = 2."
+}
+],
+
+Biology: [
+{
+question:"Which molecule carries genetic information in most living organisms?",
+options:["DNA","Glucose","Water","Starch"],
+answer:0,
+explanation:"DNA stores hereditary information in most living organisms."
+},
+{
+question:"Which organelle is commonly called the powerhouse of the cell?",
+options:["Nucleus","Ribosome","Mitochondrion","Golgi apparatus"],
+answer:2,
+explanation:"Mitochondria produce most of the ATP used by eukaryotic cells."
+},
+{
+question:"Which pigment is primarily responsible for photosynthesis?",
+options:["Haemoglobin","Chlorophyll","Melanin","Keratin"],
+answer:1,
+explanation:"Chlorophyll absorbs light energy used during photosynthesis."
+},
+{
+question:"Which blood cells help defend the body against infections?",
+options:["Red blood cells","White blood cells","Platelets","None of these"],
+answer:1,
+explanation:"White blood cells, also called leukocytes, play an important role in immunity."
+},
+{
+question:"Which organ pumps blood throughout the human body?",
+options:["Lungs","Kidneys","Heart","Liver"],
+answer:2,
+explanation:"The heart pumps blood through the pulmonary and systemic circulatory systems."
+}
+]
+
+};
+
+function getQuestionSet(){
+
+const normalized = subject.toLowerCase();
+
+if(normalized.includes("physics")) return questionSets.Physics;
+if(normalized.includes("chemistry")) return questionSets.Chemistry;
+if(normalized.includes("math")) return questionSets.Mathematics;
+if(normalized.includes("biology")) return questionSets.Biology;
+
+return [
+{
+question:"Which of the following is the SI unit of length?",
+options:["Kilogram","Metre","Second","Kelvin"],
+answer:1,
+explanation:"The metre is the SI base unit of length."
+},
+{
+question:"Which of the following is a scalar quantity?",
+options:["Velocity","Displacement","Speed","Acceleration"],
+answer:2,
+explanation:"Speed has magnitude only and is a scalar quantity."
+},
+{
+question:"What is the value of 2 + 3 × 4?",
+options:["20","14","24","10"],
+answer:1,
+explanation:"Multiplication is performed before addition: 2 + 12 = 14."
+}
 ];
-let questions=questionBank.slice();
-let current=0,score=0,selected=null,checked=false;
-const optionsBox=document.getElementById("options");
-const checkButton=document.getElementById("checkAnswer");
-const nextButton=document.getElementById("nextQuestion");
+
+}
+
+let questions = getQuestionSet();
+
+let current = 0;
+let score = 0;
+let selected = null;
+let checked = false;
+let answers = {};
+
+const optionsBox = document.getElementById("options");
+const checkButton = document.getElementById("checkAnswer");
+const nextButton = document.getElementById("nextQuestion");
+const previousButton = document.getElementById("previousQuestion");
+const skipButton = document.getElementById("skipQuestion");
+
+function attemptedCount(){
+return Object.keys(answers).length;
+}
+
+function correctCount(){
+return Object.values(answers).filter(a => a.correct).length;
+}
+
+function skippedCount(){
+return questions.length - attemptedCount();
+}
+
 function updateStats(){
-document.getElementById("totalCount").textContent=questions.length;
-document.getElementById("scoreCount").textContent=score;
-const attempted=checked?current+1:current;
-document.getElementById("accuracyCount").textContent=attempted?Math.round(score/attempted*100)+"%":"0%";
+
+const attempted = attemptedCount();
+const correct = correctCount();
+
+document.getElementById("totalCount").textContent = questions.length;
+document.getElementById("attemptedCount").textContent = attempted;
+document.getElementById("scoreCount").textContent = correct;
+
+const accuracy = attempted
+? Math.round(correct / attempted * 100)
+: 0;
+
+document.getElementById("accuracyCount").textContent = accuracy + "%";
+
 }
+
 function render(){
-if(current>=questions.length){finish();return;}
-selected=null;checked=false;
-const item=questions[current];
-document.getElementById("questionNumber").textContent="Question "+(current+1)+" of "+questions.length;
-document.getElementById("questionText").textContent=item.question;
-document.getElementById("quizProgress").style.width=(current/questions.length*100)+"%";
-document.getElementById("explanation").style.display="none";
-document.getElementById("explanation").textContent="";
-checkButton.disabled=false;nextButton.disabled=true;
-optionsBox.innerHTML="";
+
+if(current >= questions.length){
+finish();
+return;
+}
+
+const item = questions[current];
+
+selected = null;
+checked = false;
+
+document.getElementById("questionNumber").textContent =
+"Question " + (current + 1) + " of " + questions.length;
+
+document.getElementById("questionText").textContent = item.question;
+
+document.getElementById("quizProgress").style.width =
+((current + 1) / questions.length * 100) + "%";
+
+const explanation = document.getElementById("explanation");
+
+explanation.style.display = "none";
+explanation.textContent = "";
+
+optionsBox.innerHTML = "";
+
+checkButton.disabled = false;
+nextButton.disabled = true;
+
+previousButton.disabled = current === 0;
+
+const existingAnswer = answers[current];
+
 item.options.forEach((option,index)=>{
-const button=document.createElement("button");
-button.type="button";button.className="option";
-const letter=document.createElement("span");letter.className="option-letter";letter.textContent=String.fromCharCode(65+index)+".";
-const value=document.createElement("span");value.textContent=option;
+
+const button = document.createElement("button");
+
+button.type = "button";
+button.className = "option";
+
+const letter = document.createElement("span");
+letter.className = "option-letter";
+letter.textContent = String.fromCharCode(65 + index) + ".";
+
+const value = document.createElement("span");
+value.textContent = option;
+
 button.append(letter,value);
-button.addEventListener("click",()=>{
-if(checked)return;
-selected=index;
-document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+
+if(existingAnswer){
+
+button.disabled = true;
+
+if(index === existingAnswer.selected){
 button.classList.add("selected");
+}
+
+if(index === item.answer){
+button.classList.add("correct");
+}
+
+if(index === existingAnswer.selected && !existingAnswer.correct){
+button.classList.add("wrong");
+}
+
+}else{
+
+button.addEventListener("click",()=>{
+
+if(checked) return;
+
+selected = index;
+
+document.querySelectorAll(".option").forEach(optionButton=>{
+optionButton.classList.remove("selected");
 });
+
+button.classList.add("selected");
+
+});
+
+}
+
 optionsBox.appendChild(button);
+
 });
-updateStats();
+
+if(existingAnswer){
+
+checked = true;
+
+explanation.textContent =
+(existingAnswer.correct ? "Correct! " : "Incorrect. ") +
+item.explanation;
+
+explanation.style.display = "block";
+
+checkButton.disabled = true;
+nextButton.disabled = false;
+
 }
+
+nextButton.textContent =
+current === questions.length - 1
+? "Finish Practice"
+: "Next Question →";
+
+updateStats();
+
+}
+
 checkButton.addEventListener("click",()=>{
-if(checked||selected===null){if(selected===null)alert("Please select an answer first.");return;}
-checked=true;
-const item=questions[current];
-const buttons=[...document.querySelectorAll(".option")];
-buttons.forEach((button,index)=>{
-button.disabled=true;
-if(index===item.answer)button.classList.add("correct");
-else if(index===selected)button.classList.add("wrong");
-});
-if(selected===item.answer)score++;
-const explanation=document.getElementById("explanation");
-explanation.textContent=(selected===item.answer?"Correct! ":"Not quite. ")+item.explanation;
-explanation.style.display="block";
-checkButton.disabled=true;nextButton.disabled=false;
-updateStats();
-});
-nextButton.addEventListener("click",()=>{current++;render();});
-function finish(){
-document.getElementById("quizPanel").style.display="none";
-document.getElementById("resultPanel").style.display="block";
-const accuracy=Math.round(score/questions.length*100);
-document.getElementById("finalScore").textContent="You answered "+score+" out of "+questions.length+" questions correctly.";
-document.getElementById("finalAccuracy").textContent="Accuracy: "+accuracy+"%";
-document.getElementById("accuracyCount").textContent=accuracy+"%";
-document.getElementById("scoreCount").textContent=score;
-document.getElementById("quizProgress").style.width="100%";
+
+if(checked) return;
+
+if(selected === null){
+alert("Please select an answer first.");
+return;
 }
+
+const item = questions[current];
+
+checked = true;
+
+const isCorrect = selected === item.answer;
+
+answers[current] = {
+selected:selected,
+correct:isCorrect
+};
+
+document.querySelectorAll(".option").forEach((button,index)=>{
+
+button.disabled = true;
+
+if(index === item.answer){
+button.classList.add("correct");
+}
+
+if(index === selected && !isCorrect){
+button.classList.add("wrong");
+}
+
+});
+
+const explanation = document.getElementById("explanation");
+
+explanation.textContent =
+(isCorrect ? "Correct! " : "Not quite. ") +
+item.explanation;
+
+explanation.style.display = "block";
+
+checkButton.disabled = true;
+nextButton.disabled = false;
+
+updateStats();
+
+});
+
+nextButton.addEventListener("click",()=>{
+
+if(current === questions.length - 1){
+finish();
+return;
+}
+
+current++;
+render();
+
+});
+
+previousButton.addEventListener("click",()=>{
+
+if(current > 0){
+current--;
+render();
+}
+
+});
+
+skipButton.addEventListener("click",()=>{
+
+if(current === questions.length - 1){
+finish();
+return;
+}
+
+current++;
+render();
+
+});
+
+function finish(){
+
+document.getElementById("quizPanel").style.display = "none";
+document.getElementById("resultPanel").style.display = "block";
+
+const correct = correctCount();
+const attempted = attemptedCount();
+const skipped = skippedCount();
+
+const accuracy = attempted
+? Math.round(correct / attempted * 100)
+: 0;
+
+document.getElementById("resultPercentage").textContent =
+accuracy + "%";
+
+document.getElementById("finalScore").textContent =
+"You answered " + correct + " out of " + questions.length +
+" questions correctly.";
+
+document.getElementById("finalAccuracy").textContent =
+"Accuracy among attempted questions: " + accuracy + "%";
+
+document.getElementById("resultCorrect").textContent = correct;
+
+document.getElementById("resultWrong").textContent =
+attempted - correct;
+
+document.getElementById("resultSkipped").textContent = skipped;
+
+document.getElementById("totalCount").textContent = questions.length;
+document.getElementById("attemptedCount").textContent = attempted;
+document.getElementById("scoreCount").textContent = correct;
+document.getElementById("accuracyCount").textContent = accuracy + "%";
+
+document.getElementById("quizProgress").style.width = "100%";
+
+}
+
 document.getElementById("retryButton").addEventListener("click",()=>{
-current=0;score=0;selected=null;checked=false;
-document.getElementById("quizPanel").style.display="block";
-document.getElementById("resultPanel").style.display="none";
+
+current = 0;
+score = 0;
+selected = null;
+checked = false;
+answers = {};
+
+document.getElementById("quizPanel").style.display = "block";
+document.getElementById("resultPanel").style.display = "none";
+
 render();
+
 });
-document.getElementById("themeToggle").addEventListener("click",()=>{
-const next=document.documentElement.dataset.theme==="light"?"dark":"light";
-document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
-});
-const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
+
 render();
+
 })();
 </script>
+
 </body>
 </html>
