@@ -5,15 +5,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b24">
-  <meta name="description" content="Learn about the vision and mission of LEARNOVA.AI.">
-  <title>About Us | LEARNOVA.AI</title>
+  <meta name="description" content="Discover the vision, mission, values and educational ambitions behind LEARNOVA.AI. A new era of learning.">
+  <title>About LEARNOVA.AI | Our Vision, Mission & Story</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .about-wrap{max-width:1120px;margin:auto;padding:0 20px 70px}
+    .about-hero{text-align:center;padding:85px 20px 65px;position:relative;overflow:hidden}
+    .about-hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(139,92,246,.13);filter:blur(85px);top:-120px;left:calc(50% - 160px);pointer-events:none}
+    .about-hero>*{position:relative}
+    .about-hero h1{max-width:850px;margin:18px auto;font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.12;letter-spacing:-2px}
+    .about-hero p{max-width:740px;margin:18px auto;color:var(--text-secondary);font-size:1.08rem;line-height:1.8}
+    .about-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--border-color);border-radius:30px;color:var(--accent-color);font-size:.78rem;font-weight:800;letter-spacing:1.5px}
+    .about-section{margin-top:65px}
+    .about-heading{text-align:center;max-width:760px;margin:0 auto 30px}
+    .about-heading h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:12px 0}
+    .about-heading p{color:var(--text-secondary);line-height:1.8}
+    .about-story{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+    .about-panel,.about-card,.about-value,.about-step{border:1px solid var(--border-color);border-radius:20px;background:var(--card-bg);padding:27px}
+    .about-panel h2{font-size:1.8rem;margin:12px 0}
+    .about-panel p,.about-card p,.about-value p,.about-step p{color:var(--text-secondary);line-height:1.8}
+    .about-highlight{background:linear-gradient(145deg,rgba(124,58,237,.2),rgba(6,182,212,.09));display:flex;flex-direction:column;justify-content:center;min-height:230px}
+    .about-highlight .big-mark{font-size:3rem;margin-bottom:12px}
+    .about-highlight h3{font-size:1.45rem;margin:0 0 10px}
+    .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .about-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(139,92,246,.15);font-size:1.45rem;margin-bottom:18px}
+    .about-card h3,.about-value h3{font-size:1.15rem;margin:0 0 10px}
+    .about-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .about-value{padding:22px}
+    .about-value .value-number{font-size:.78rem;color:var(--accent-color);font-weight:800;letter-spacing:1px;margin-bottom:15px}
+    .about-roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .about-step{position:relative}
+    .about-step .step-number{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(139,92,246,.18);color:var(--accent-color);font-weight:800;margin-bottom:16px}
+    .about-step h3{font-size:1rem;margin:0 0 9px}
+    .about-note{border:1px solid var(--border-color);border-radius:18px;padding:22px;background:var(--card-bg);color:var(--text-secondary);line-height:1.8}
+    .about-cta{text-align:center;margin-top:65px;padding:45px 22px;border:1px solid var(--border-color);border-radius:24px;background:linear-gradient(135deg,rgba(124,58,237,.17),rgba(6,182,212,.08))}
+    .about-cta h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 12px}
+    .about-cta p{color:var(--text-secondary);margin:0 auto 23px;line-height:1.7}
+    .about-cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    @media(max-width:850px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-values,.about-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.about-hero{padding:60px 18px 40px}.about-hero h1{letter-spacing:-1px}.about-story{grid-template-columns:1fr}.about-grid,.about-values,.about-roadmap{grid-template-columns:1fr}.about-section{margin-top:48px}.about-panel,.about-card,.about-value,.about-step{padding:22px}.about-wrap{padding-left:16px;padding-right:16px}}
+    @media(prefers-reduced-motion:reduce){.about-wrap *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
 <div class="app-shell">
+
 <header class="site-header">
-  <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
-  <nav class="desktop-nav">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">L</span>
+    <span class="brand-name">LEARNOVA<span>.AI</span></span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
     <a href="index.html" class="nav-link">Home</a>
     <a href="examinations.html" class="nav-link">Examinations</a>
     <a href="courses.html" class="nav-link">Courses</a>
@@ -27,86 +69,210 @@
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Open navigation"><span>☰</span></button>
   </div>
 </header>
+
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="index.html">Home</a><a href="examinations.html">Examinations</a>
-  <a href="courses.html">Courses</a><a href="features.html">Features</a>
-  <a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a>
+  <a href="examinations.html">Examinations</a>
+  <a href="courses.html">Courses</a>
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main>
-  <section class="page-hero">
-    <span class="section-kicker">OUR STORY</span>
-    <h1>Learning deserves a <span class="gradient-text">better experience.</span></h1>
-    <p>LEARNOVA.AI is being developed with one clear ambition: make structured, accessible and technology-enabled learning easier for students.</p>
+  <section class="about-hero">
+    <span class="about-kicker">✦ OUR STORY & PURPOSE</span>
+    <h1>Education is evolving.<br><span class="gradient-text">Learning should evolve too.</span></h1>
+    <p>We are building LEARNOVA.AI with a simple ambition: bring structured learning, meaningful practice and useful technology together in one student-focused educational platform.</p>
+    <a href="examinations.html" class="button button-primary">Explore the platform →</a>
   </section>
 
-  <div class="page-content">
-    <section class="page-section">
-      <div class="info-panel">
-        <span class="section-kicker">OUR VISION</span>
-        <h2 style="margin-top:12px;">A new era of learning.</h2>
-        <p>We envision a learning platform where students can discover educational resources, understand concepts, practise questions and track their academic growth in one organised place.</p>
+  <div class="about-wrap">
+
+    <section class="about-section">
+      <div class="about-story">
+        <article class="about-panel">
+          <span class="section-kicker">WHO WE ARE</span>
+          <h2>A learning platform built around students.</h2>
+          <p>LEARNOVA.AI is an educational platform in development, designed to help learners navigate their academic journey in a more organised way.</p>
+          <p>From discovering subjects and chapters to studying concepts, practising questions and reviewing progress, our goal is to bring essential learning activities into a connected experience.</p>
+          <p>We believe technology should support understanding and consistent effort—not replace curiosity, independent thinking or the role of educators.</p>
+        </article>
+        <article class="about-panel about-highlight">
+          <div class="big-mark">✦</div>
+          <h3>A new era of learning.</h3>
+          <p>Learn smarter. Practise better. Understand your progress. Keep moving forward.</p>
+        </article>
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="content-grid">
-        <article class="content-card">
-          <div class="card-icon">◎</div>
+    <section class="about-section">
+      <div class="about-heading">
+        <span class="section-kicker">OUR DIRECTION</span>
+        <h2>Vision, mission and approach</h2>
+        <p>Three principles guide the way we are developing LEARNOVA.AI.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <div class="about-icon">◎</div>
+          <h3>Our vision</h3>
+          <p>A future where quality learning resources and helpful educational tools are easier for students to discover and use.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">✦</div>
           <h3>Our mission</h3>
-          <p>Make learning more organised, understandable and accessible through thoughtful educational technology.</p>
+          <p>Make learning more structured and accessible through organised educational content, practice and thoughtful technology.</p>
         </article>
-        <article class="content-card">
-          <div class="card-icon">✦</div>
+        <article class="about-card">
+          <div class="about-icon">◇</div>
           <h3>Our approach</h3>
-          <p>Combine structured educational content, practice tools, progress tracking and responsible AI assistance.</p>
-        </article>
-        <article class="content-card">
-          <div class="card-icon">◇</div>
-          <h3>Our commitment</h3>
-          <p>Build a student-focused experience with accuracy, transparency, privacy and continuous improvement.</p>
+          <p>Build a connected experience that supports concept learning, regular practice, revision and measurable academic progress.</p>
         </article>
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="page-section-title">
-        <h2>What we want to build</h2>
-        <p>The long-term direction of the platform.</p>
+    <section class="about-section">
+      <div class="about-heading">
+        <span class="section-kicker">WHAT WE ARE BUILDING</span>
+        <h2>One connected learning environment</h2>
+        <p>Our long-term direction is to make it easier to move from choosing an examination to understanding your learning progress.</p>
       </div>
-      <div class="info-panel">
-        <h3>One connected learning environment</h3>
-        <p>Students should be able to choose an examination or board, explore subjects and chapters, access learning material, practise questions, attempt tests and understand their progress.</p>
-        <div class="pill-list">
-          <span class="pill">Entrance examinations</span>
-          <span class="pill">School education</span>
-          <span class="pill">Study resources</span>
-          <span class="pill">Practice and tests</span>
-          <span class="pill">Progress analytics</span>
-          <span class="pill">AI learning support</span>
-        </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <div class="about-icon">📚</div>
+          <h3>Structured learning</h3>
+          <p>Examination-wise subjects, chapters, notes, formulas and revision resources.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">✍️</div>
+          <h3>Practice and assessment</h3>
+          <p>Practice questions, previous-year question archives and examination-style tests.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">📈</div>
+          <h3>Progress insights</h3>
+          <p>Tools to help learners review their study activity, performance and areas for improvement.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">🎬</div>
+          <h3>Visual learning</h3>
+          <p>Educational videos and subject-focused visual explanations to support understanding.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">🤖</div>
+          <h3>Responsible AI support</h3>
+          <p>Explore ways AI can assist learning while keeping accuracy, transparency and student understanding important.</p>
+        </article>
+        <article class="about-card">
+          <div class="about-icon">🌍</div>
+          <h3>Broader accessibility</h3>
+          <p>Work towards a useful learning experience across devices and different educational needs.</p>
+        </article>
       </div>
     </section>
 
-    <div class="page-cta">
-      <h2>Be part of the learning journey.</h2>
-      <p>Explore the platform and follow its development.</p>
-      <a href="examinations.html" class="button button-primary">Explore LEARNOVA.AI →</a>
-    </div>
+    <section class="about-section">
+      <div class="about-heading">
+        <span class="section-kicker">OUR VALUES</span>
+        <h2>Principles that matter</h2>
+        <p>The quality of an educational platform depends on more than its features.</p>
+      </div>
+      <div class="about-values">
+        <article class="about-value">
+          <div class="value-number">01 / ACCURACY</div>
+          <h3>Quality first</h3>
+          <p>Educational information should be checked, organised and improved continuously.</p>
+        </article>
+        <article class="about-value">
+          <div class="value-number">02 / ACCESS</div>
+          <h3>Student focused</h3>
+          <p>Keep the experience understandable, useful and accessible across devices.</p>
+        </article>
+        <article class="about-value">
+          <div class="value-number">03 / TRUST</div>
+          <h3>Transparency</h3>
+          <p>Be clear about available features, content sources, limitations and development status.</p>
+        </article>
+        <article class="about-value">
+          <div class="value-number">04 / RESPONSIBILITY</div>
+          <h3>Responsible technology</h3>
+          <p>Respect privacy and use technology to support learning rather than mislead learners.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-heading">
+        <span class="section-kicker">OUR DEVELOPMENT JOURNEY</span>
+        <h2>Building step by step</h2>
+        <p>We aim to develop the platform through a continuous process of improvement.</p>
+      </div>
+      <div class="about-roadmap">
+        <article class="about-step">
+          <div class="step-number">1</div>
+          <h3>Build the foundation</h3>
+          <p>Create the website structure, examination navigation and student-friendly interface.</p>
+        </article>
+        <article class="about-step">
+          <div class="step-number">2</div>
+          <h3>Develop learning resources</h3>
+          <p>Organise notes, formulas, practice material and verified educational resources.</p>
+        </article>
+        <article class="about-step">
+          <div class="step-number">3</div>
+          <h3>Connect student tools</h3>
+          <p>Develop assessments, accounts, progress tracking and learning analytics.</p>
+        </article>
+        <article class="about-step">
+          <div class="step-number">4</div>
+          <h3>Improve continuously</h3>
+          <p>Use feedback, testing and quality checks to improve the learning experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-heading">
+        <span class="section-kicker">OUR PROMISE</span>
+        <h2>Honest progress. Meaningful learning.</h2>
+      </div>
+      <div class="about-note">
+        LEARNOVA.AI is under development. Features, learning materials, examination coverage and subscription plans may change as the platform evolves. We aim to distinguish verified educational resources from original practice material and to communicate clearly when a feature is still being developed. We do not promise examination results, ranks or placements.
+      </div>
+    </section>
+
+    <section class="about-cta">
+      <span class="section-kicker">YOUR JOURNEY STARTS HERE</span>
+      <h2>Make every learning session count.</h2>
+      <p>Explore the examinations and learning resources being developed on LEARNOVA.AI.</p>
+      <div class="about-cta-actions">
+        <a href="examinations.html" class="button button-primary">Explore examinations →</a>
+        <a href="contact.html" class="button button-secondary">Contact us</a>
+      </div>
+    </section>
+
   </div>
 </main>
 
 <footer class="site-footer section-container">
   <div class="footer-main">
-    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a><p>A new era of learning.</p></div>
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><span class="brand-mark">L</span><span class="brand-name">LEARNOVA<span>.AI</span></span></a>
+      <p>A new era of learning.</p>
+    </div>
     <div class="footer-links">
       <div><strong>Explore</strong><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
       <div><strong>Company</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
       <div><strong>Account</strong><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span><span>Learn smarter. Achieve more.</span></div>
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> LEARNOVA.AI. All rights reserved.</span>
+    <span>Learn smarter. Achieve more.</span>
+  </div>
 </footer>
+
 <nav class="mobile-bottom-nav" aria-label="Student navigation">
   <a href="index.html" class="bottom-nav-item"><span>⌂</span><small>Home</small></a>
   <a href="examinations.html" class="bottom-nav-item"><span>▤</span><small>Learn</small></a>
@@ -114,6 +280,7 @@
   <a href="my-progress.html" class="bottom-nav-item"><span>↗</span><small>Progress</small></a>
   <a href="profile.html" class="bottom-nav-item"><span>◉</span><small>Profile</small></a>
 </nav>
+
 </div>
 <script src="script.js"></script>
 </body>
