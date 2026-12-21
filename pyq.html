@@ -1,199 +1,744 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080512">
-<meta name="description" content="Practise previous-year examination questions on LEARNOVA.AI.">
+<meta name="description" content="Explore verified previous-year examination questions on LEARNOVA.AI.">
 <title>Previous Year Questions | LEARNOVA.AI</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.pyq-page{padding:30px 0 110px}
-.pyq-hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,rgba(113,56,216,.22),rgba(98,229,255,.06));border:1px solid rgba(168,85,247,.25)}
-.pyq-hero h1{font-size:clamp(26px,5vw,38px);margin:9px 0}
-.pyq-hero p{opacity:.75}
-.breadcrumb{font-size:13px;opacity:.7}
-.pyq-warning{padding:13px 15px;margin:18px 0;border:1px solid rgba(245,180,80,.3);background:rgba(245,180,80,.08);border-radius:12px;font-size:13px;line-height:1.6}
-.pyq-toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:18px 0}
-.pyq-toolbar input,.pyq-toolbar select{width:100%;box-sizing:border-box;padding:13px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit}
-.pyq-layout{display:grid;grid-template-columns:220px 1fr;gap:16px}
-.pyq-sidebar,.question-card{border:1px solid rgba(168,85,247,.2);border-radius:16px;background:rgba(255,255,255,.035);padding:18px}
-.pyq-sidebar h3{margin-top:0}
-.pyq-sidebar p{font-size:13px;opacity:.7;line-height:1.7}
-.question-card{padding:22px}
-.question-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;opacity:.7;flex-wrap:wrap}
-.question-card h2{font-size:19px;line-height:1.6;margin:22px 0}
-.options{display:grid;gap:10px}
-.option{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:13px;border:1px solid rgba(168,85,247,.25);border-radius:11px;background:rgba(255,255,255,.025);color:inherit;cursor:pointer}
+.pyq-page{padding:28px 0 110px}
+.pyq-hero{padding:26px;border-radius:22px;background:linear-gradient(135deg,rgba(113,56,216,.24),rgba(98,229,255,.07));border:1px solid rgba(168,85,247,.25)}
+.pyq-hero h1{font-size:clamp(25px,5vw,38px);margin:9px 0}
+.pyq-hero p{opacity:.78;line-height:1.7}
+.breadcrumb{font-size:13px;opacity:.72;margin-bottom:18px}
+.pyq-label{font-size:12px;letter-spacing:1.5px;color:#C4A7FF;font-weight:800}
+.pyq-warning{padding:15px;margin:18px 0;border:1px solid rgba(245,180,80,.3);background:rgba(245,180,80,.08);border-radius:13px;font-size:13px;line-height:1.7}
+.pyq-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat-box{padding:14px 9px;text-align:center;border:1px solid rgba(168,85,247,.2);border-radius:14px;background:rgba(255,255,255,.035)}
+.stat-box strong{display:block;font-size:22px}
+.stat-box span{font-size:11px;opacity:.7}
+.pyq-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0}
+.pyq-filters input,.pyq-filters select{width:100%;min-width:0;box-sizing:border-box;padding:13px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(255,255,255,.05);color:inherit;font:inherit}
+.pyq-filters select option{background:#171126;color:white}
+.pyq-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:17px}
+.pyq-sidebar,.question-card{border:1px solid rgba(168,85,247,.2);border-radius:17px;background:rgba(255,255,255,.035);padding:19px}
+.pyq-sidebar h3{margin:0 0 15px}
+.pyq-sidebar p{font-size:13px;opacity:.75;line-height:1.8;overflow-wrap:anywhere}
+.pyq-sidebar hr{border:0;border-top:1px solid rgba(168,85,247,.2);margin:17px 0}
+.question-card{padding:23px}
+.question-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;opacity:.75;flex-wrap:wrap}
+.question-progress{height:7px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:17px 0}
+.question-progress div{height:100%;width:0;background:linear-gradient(90deg,#7138D8,#62E5FF);transition:width .2s}
+.question-card h2{font-size:19px;line-height:1.7;margin:21px 0}
+.options{display:grid;gap:11px}
+.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px;border:1px solid rgba(168,85,247,.25);border-radius:12px;background:rgba(255,255,255,.025);color:inherit;cursor:pointer;font:inherit;line-height:1.6}
 .option.selected{background:rgba(113,56,216,.18);border-color:#A855F7}
 .option.correct{border-color:#36C98F;background:rgba(54,201,143,.12)}
 .option.wrong{border-color:#F87171;background:rgba(248,113,113,.1)}
 .option:disabled{cursor:default}
-.option strong{color:#C4A7FF}
-.explanation{display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(98,229,255,.07);font-size:13px;line-height:1.7}
-.pyq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.pyq-actions button{cursor:pointer}
-.pyq-result{font-size:13px;opacity:.75;margin-top:12px}
-.empty-state{display:none;text-align:center;padding:25px;opacity:.7}
+.option strong{color:#C4A7FF;min-width:22px}
+.explanation{display:none;margin-top:17px;padding:15px;border-radius:12px;background:rgba(98,229,255,.07);border:1px solid rgba(98,229,255,.15);font-size:13px;line-height:1.8}
+.pyq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.pyq-actions button:disabled{opacity:.4;cursor:not-allowed}
+.question-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:17px;border-top:1px solid rgba(168,85,247,.15)}
+.question-navigation button{cursor:pointer}
+.pyq-result{font-size:13px;opacity:.75;margin-top:13px;line-height:1.6}
+.empty-state{display:none;text-align:center;padding:35px 20px;border:1px dashed rgba(168,85,247,.3);border-radius:16px;background:rgba(255,255,255,.025)}
+.empty-state .empty-icon{font-size:35px;margin-bottom:12px}
+.empty-state h3{margin:8px 0}
+.empty-state p{font-size:13px;line-height:1.7;opacity:.7}
+.question-source{font-size:11px;opacity:.65;margin-top:17px;line-height:1.7}
 .mobile-nav{display:none}
-@media(max-width:750px){.pyq-page{padding-top:18px}.pyq-layout{grid-template-columns:1fr}.pyq-sidebar{display:none}.pyq-toolbar{grid-template-columns:1fr}.question-card{padding:16px}.question-card h2{font-size:17px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}}
+@media(max-width:850px){
+.pyq-layout{grid-template-columns:1fr}
+.pyq-sidebar{display:none}
+.pyq-filters{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+.pyq-page{padding-top:18px}
+.pyq-stats{grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-box{padding:12px 5px}
+.stat-box strong{font-size:20px}
+.pyq-filters{grid-template-columns:1fr}
+.question-card{padding:16px}
+.question-card h2{font-size:17px}
+.question-navigation{flex-wrap:wrap}
+.question-navigation button{flex:1}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(12,7,25,.96);border-top:1px solid rgba(168,85,247,.25)}
+.mobile-nav a{font-size:11px;color:inherit;text-decoration:none;text-align:center}
+.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.question-progress div{transition:none}}
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
 <div class="container navbar">
-<a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEARNOVA<span style="color:#A855F7">.AI</span></span></a>
+
+<a class="brand" href="index.html">
+<span class="brand-mark">L</span>
+<span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
+</a>
+
 <nav class="nav-links">
-<a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="dashboard.html">Dashboard</a>
+<a href="index.html">Home</a>
+<a href="examinations.html">Examinations</a>
+<a href="courses.html">Courses</a>
+<a href="features.html">Features</a>
+<a href="dashboard.html">Dashboard</a>
 </nav>
+
 <div class="nav-actions">
 <a class="btn btn-outline" href="subjects.html">Subjects</a>
-<button class="btn btn-secondary" id="themeToggle" type="button">☼</button>
+<button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Change theme">☼</button>
 <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
 </div>
+
 </div>
 </header>
 
 <main class="container pyq-page">
+
 <section class="pyq-hero">
-<div class="breadcrumb"><a href="subjects.html">Subjects</a> / <a id="chapterBack" href="chapters.html">Chapters</a> / PYQs</div>
-<p style="color:#C4A7FF;font-weight:700">EXAM PRACTICE LIBRARY</p>
-<h1 id="pyqTitle">Previous-Year Questions</h1>
-<p id="pyqSubtitle">Prepare using examination questions and detailed solutions.</p>
+
+<div class="breadcrumb">
+<a href="subjects.html">Subjects</a> /
+<a id="chapterBack" href="chapters.html">Chapters</a> /
+Previous Year Questions
+</div>
+
+<div class="pyq-label">EXAMINATION QUESTION ARCHIVE</div>
+
+<h1 id="pyqTitle">Previous Year Questions</h1>
+
+<p id="pyqSubtitle">Practise verified examination questions with solutions.</p>
+
 <a class="btn btn-outline" id="backLearning" href="chapter-learning.html">← Back to Chapter</a>
+
 </section>
 
 <div class="pyq-warning">
-<strong>Question authenticity:</strong> The questions currently shown on this page are illustrative demo questions. They are not claimed to be authentic previous-year questions. Verified PYQs will be published with their exam, year and source details after verification.
+<strong>Authenticity and verification policy:</strong>
+Only questions with verified examination details, year, available shift/session information, source and answer verification will be published as authentic PYQs. Demonstration questions and original practice questions will never be labelled as PYQs.
 </div>
 
-<div class="pyq-toolbar">
-<input id="questionSearch" type="search" placeholder="Search questions...">
+<section class="pyq-stats">
+<div class="stat-box"><strong id="totalCount">0</strong><span>Available PYQs</span></div>
+<div class="stat-box"><strong id="attemptedCount">0</strong><span>Attempted</span></div>
+<div class="stat-box"><strong id="correctCount">0</strong><span>Correct</span></div>
+<div class="stat-box"><strong id="accuracyCount">0%</strong><span>Accuracy</span></div>
+</section>
+
+<section class="pyq-filters" aria-label="Question filters">
+
+<input id="questionSearch" type="search" placeholder="Search questions..." aria-label="Search questions">
+
 <select id="yearFilter" aria-label="Filter by year">
 <option value="all">All years</option>
-<option value="demo">Demo questions</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
 </select>
-</div>
+
+<select id="shiftFilter" aria-label="Filter by shift">
+<option value="all">All shifts</option>
+</select>
+
+<select id="typeFilter" aria-label="Filter by question type">
+<option value="all">All question types</option>
+<option value="mcq">MCQ</option>
+<option value="numerical">Numerical</option>
+</select>
+
+</section>
 
 <div class="pyq-layout">
+
 <aside class="pyq-sidebar">
-<h3>Question details</h3>
+
+<h3>Archive details</h3>
+
 <p id="examDetails">Examination: JEE Main</p>
 <p id="subjectDetails">Subject: Physics</p>
 <p id="chapterDetails">Chapter: Selected chapter</p>
-<hr style="border-color:rgba(168,85,247,.2)">
-<p>Attempt the question first. Then check your answer and read the explanation.</p>
+
+<hr>
+
+<h3>How to practise</h3>
+
+<p>1. Read the question carefully.</p>
+<p>2. Select your answer.</p>
+<p>3. Check the correct answer.</p>
+<p>4. Understand the solution.</p>
+
+<hr>
+
+<p>Authentic PYQs are maintained separately from original practice questions.</p>
+
 </aside>
 
 <section>
-<article class="question-card" id="questionCard">
+
+<article class="question-card" id="questionCard" style="display:none">
+
 <div class="question-meta">
 <span id="questionNumber">Question 1</span>
-<span id="questionYear">DEMO QUESTION</span>
+<span id="questionYear">Verified PYQ</span>
 </div>
-<h2 id="questionText">Loading question...</h2>
+
+<div class="question-progress">
+<div id="questionProgress"></div>
+</div>
+
+<div class="question-meta">
+<span id="questionExam"></span>
+<span id="questionShift"></span>
+</div>
+
+<h2 id="questionText"></h2>
+
 <div class="options" id="options"></div>
-<div class="explanation" id="explanation"></div>
+
+<div class="explanation" id="explanation" aria-live="polite"></div>
+
 <div class="pyq-actions">
 <button class="btn btn-primary" id="checkAnswer" type="button">Check Answer</button>
 <button class="btn btn-outline" id="nextQuestion" type="button" disabled>Next Question →</button>
 </div>
-<div class="pyq-result" id="resultText"></div>
+
+<div class="question-navigation">
+<button class="btn btn-outline" id="previousQuestion" type="button">← Previous</button>
+<button class="btn btn-outline" id="skipQuestion" type="button">Skip Question</button>
+</div>
+
+<p class="pyq-result" id="resultText" aria-live="polite"></p>
+
+<p class="question-source" id="questionSource"></p>
+
 </article>
-<div class="empty-state" id="emptyState">No matching questions found.</div>
+
+<div class="empty-state" id="emptyState">
+
+<div class="empty-icon">📚</div>
+
+<h3 id="emptyTitle">Verified PYQs are not available yet</h3>
+
+<p id="emptyMessage">
+There are currently no verified previous-year questions available for this chapter. Please check again when verified question records are published.
+</p>
+
+<p><strong>Note:</strong> We will not display invented questions as authentic PYQs.</p>
+
+</div>
+
 </section>
 </div>
+
 </main>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
-<a href="index.html"><span>⌂</span>Home</a><a href="subjects.html"><span>▦</span>Learn</a><a href="test-series.html"><span>✎</span>Tests</a><a href="my-progress.html"><span>▥</span>Progress</a><a href="profile.html"><span>♙</span>Profile</a>
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="subjects.html"><span>▦</span>Learn</a>
+<a href="test-series.html"><span>✎</span>Tests</a>
+<a href="my-progress.html"><span>▥</span>Progress</a>
+<a href="profile.html"><span>♙</span>Profile</a>
 </nav>
-<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI — A new era of learning.</p></div></footer>
+
+<footer class="footer">
+<div class="container">
+<p>© 2026 LEARNOVA.AI — A new era of learning.</p>
+</div>
+</footer>
 
 <script src="script.js" defer></script>
+
 <script>
 (function(){
-const params=new URLSearchParams(location.search);
-const exam=params.get("exam")||"jee-main";
-const subject=params.get("subject")||"Physics";
-const chapter=params.get("chapter")||"Selected Chapter";
-const number=params.get("number")||"1";
-const examNames={"jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG","mht-cet-pcm":"MHT-CET PCM","mht-cet-pcb":"MHT-CET PCB"};
-document.getElementById("pyqTitle").textContent=chapter+" — PYQs";
-document.getElementById("pyqSubtitle").textContent=(examNames[exam]||exam)+" · "+subject+" · Chapter "+number;
-document.getElementById("examDetails").textContent="Examination: "+(examNames[exam]||exam);
-document.getElementById("subjectDetails").textContent="Subject: "+subject;
-document.getElementById("chapterDetails").textContent="Chapter: "+chapter;
-const base="?exam="+encodeURIComponent(exam)+"&subject="+encodeURIComponent(subject);
-const full=base+"&chapter="+encodeURIComponent(chapter)+"&number="+encodeURIComponent(number);
-document.getElementById("chapterBack").href="chapters.html"+base;
-document.getElementById("backLearning").href="chapter-learning.html"+full;
 
-const questionBank=[
-{question:"Which of the following is the SI unit of length?",options:["Kilogram","Metre","Second","Kelvin"],answer:1,explanation:"The metre is the SI base unit of length."},
-{question:"Which physical quantity is a scalar?",options:["Velocity","Displacement","Speed","Acceleration"],answer:2,explanation:"Speed has magnitude only, so it is a scalar quantity."},
-{question:"What is the dimensional formula of velocity?",options:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[M⁰L⁰T]"],answer:0,explanation:"Velocity is displacement divided by time, so its dimensions are [LT⁻¹]."}
-];
-let selected=null,checked=false,index=0;
-const search=document.getElementById("questionSearch");
-function render(){
-const term=search.value.toLowerCase().trim();
-const matches=questionBank.map((q,i)=>({...q,originalIndex:i})).filter(q=>(q.question+" "+q.options.join(" ")).toLowerCase().includes(term));
-const empty=document.getElementById("emptyState");
-const card=document.getElementById("questionCard");
-if(!matches.length){card.style.display="none";empty.style.display="block";return;}
-card.style.display="block";empty.style.display="none";
-if(index>=matches.length)index=0;
-const item=matches[index];selected=null;checked=false;
-document.getElementById("questionNumber").textContent="Question "+(index+1)+" of "+matches.length;
-document.getElementById("questionYear").textContent="DEMO QUESTION";
-document.getElementById("questionText").textContent=item.question;
-document.getElementById("explanation").style.display="none";
-document.getElementById("resultText").textContent="";
-document.getElementById("checkAnswer").disabled=false;
-document.getElementById("nextQuestion").disabled=true;
-const box=document.getElementById("options");box.innerHTML="";
-item.options.forEach((value,i)=>{
-const btn=document.createElement("button");btn.type="button";btn.className="option";
-const letter=document.createElement("strong");letter.textContent=String.fromCharCode(65+i)+".";
-const label=document.createElement("span");label.textContent=value;
-btn.append(letter,label);
-btn.addEventListener("click",()=>{
-if(checked)return;
-selected=i;
-box.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
-btn.classList.add("selected");
-});
-box.appendChild(btn);
-});
-window.currentPyq=item;
+"use strict";
+
+/*
+  IMPORTANT:
+  This page intentionally starts with an empty verified PYQ archive.
+  Connect the verified Supabase question records only after the actual
+  questions table schema and verification fields have been confirmed.
+*/
+
+const params = new URLSearchParams(location.search);
+
+const exam = params.get("exam") || "jee-main";
+const subject = params.get("subject") || "Physics";
+const chapter = params.get("chapter") || "Selected Chapter";
+const number = params.get("number") || "1";
+
+const examNames = {
+"jee-main":"JEE Main",
+"jee-advanced":"JEE Advanced",
+"neet-ug":"NEET UG",
+"mht-cet-pcm":"MHT-CET PCM",
+"mht-cet-pcb":"MHT-CET PCB"
+};
+
+const examName = examNames[exam] || exam.toUpperCase().replaceAll("-"," ");
+
+document.title = chapter + " PYQs | LEARNOVA.AI";
+
+document.getElementById("pyqTitle").textContent = chapter + " — PYQs";
+
+document.getElementById("pyqSubtitle").textContent =
+examName + " · " + subject + " · Chapter " + number;
+
+document.getElementById("examDetails").textContent =
+"Examination: " + examName;
+
+document.getElementById("subjectDetails").textContent =
+"Subject: " + subject;
+
+document.getElementById("chapterDetails").textContent =
+"Chapter: " + chapter;
+
+const base =
+"?exam=" + encodeURIComponent(exam) +
+"&subject=" + encodeURIComponent(subject);
+
+const full =
+base +
+"&chapter=" + encodeURIComponent(chapter) +
+"&number=" + encodeURIComponent(number);
+
+document.getElementById("chapterBack").href = "chapters.html" + base;
+
+document.getElementById("backLearning").href = "chapter-learning.html" + full;
+
+
+/* VERIFIED PYQ DATA */
+
+const verifiedQuestions = [];
+
+
+/* FILTERS */
+
+const searchInput = document.getElementById("questionSearch");
+const yearFilter = document.getElementById("yearFilter");
+const shiftFilter = document.getElementById("shiftFilter");
+const typeFilter = document.getElementById("typeFilter");
+
+let filteredQuestions = [];
+let currentIndex = 0;
+let selected = null;
+let checked = false;
+
+const answers = {};
+
+
+/* ELEMENTS */
+
+const questionCard = document.getElementById("questionCard");
+const emptyState = document.getElementById("emptyState");
+const optionsBox = document.getElementById("options");
+
+const checkButton = document.getElementById("checkAnswer");
+const nextButton = document.getElementById("nextQuestion");
+const previousButton = document.getElementById("previousQuestion");
+const skipButton = document.getElementById("skipQuestion");
+
+
+/* STATISTICS */
+
+function getAttempted(){
+return Object.keys(answers).length;
 }
-document.getElementById("checkAnswer").addEventListener("click",()=>{
-if(selected===null){alert("Please select an answer.");return;}
-if(checked)return;checked=true;
-const item=window.currentPyq;
-document.querySelectorAll(".option").forEach((btn,i)=>{
-btn.disabled=true;
-if(i===item.answer)btn.classList.add("correct");
-if(i===selected&&selected!==item.answer)btn.classList.add("wrong");
+
+function getCorrect(){
+return Object.values(answers).filter(answer => answer.correct).length;
+}
+
+function updateStatistics(){
+
+const attempted = getAttempted();
+const correct = getCorrect();
+
+document.getElementById("totalCount").textContent =
+filteredQuestions.length;
+
+document.getElementById("attemptedCount").textContent =
+attempted;
+
+document.getElementById("correctCount").textContent =
+correct;
+
+document.getElementById("accuracyCount").textContent =
+attempted
+? Math.round(correct / attempted * 100) + "%"
+: "0%";
+
+}
+
+
+/* SHIFT FILTER OPTIONS */
+
+function updateShiftOptions(){
+
+const shifts = [
+...new Set(
+filteredQuestions
+.map(question => question.shift)
+.filter(Boolean)
+)
+];
+
+shiftFilter.innerHTML = '<option value="all">All shifts</option>';
+
+shifts.forEach(shift => {
+
+const option = document.createElement("option");
+
+option.value = shift;
+option.textContent = shift;
+
+shiftFilter.appendChild(option);
+
 });
-const correct=selected===item.answer;
-document.getElementById("explanation").textContent=(correct?"Correct! ":"Incorrect. ")+item.explanation;
-document.getElementById("explanation").style.display="block";
-document.getElementById("resultText").textContent=correct?"Well done!":"Review the explanation and try another question.";
-document.getElementById("checkAnswer").disabled=true;
-document.getElementById("nextQuestion").disabled=false;
+
+}
+
+
+/* APPLY FILTERS */
+
+function applyFilters(){
+
+const term = searchInput.value.toLowerCase().trim();
+const year = yearFilter.value;
+const shift = shiftFilter.value;
+const type = typeFilter.value;
+
+filteredQuestions = verifiedQuestions.filter(question => {
+
+const matchesSearch =
+(question.question || "").toLowerCase().includes(term);
+
+const matchesYear =
+year === "all" || String(question.year) === year;
+
+const matchesShift =
+shift === "all" || question.shift === shift;
+
+const matchesType =
+type === "all" || question.type === type;
+
+return matchesSearch && matchesYear && matchesShift && matchesType;
+
 });
-document.getElementById("nextQuestion").addEventListener("click",()=>{index++;render();});
-search.addEventListener("input",()=>{index=0;render();});
-document.getElementById("themeToggle").addEventListener("click",()=>{
-const next=document.documentElement.dataset.theme==="light"?"dark":"light";
-document.documentElement.dataset.theme=next;localStorage.setItem("learnova_theme",next);
+
+currentIndex = 0;
+
+updateShiftOptions();
+
+shiftFilter.value = shift;
+
+if(!filteredQuestions.some(question => question.shift === shift)){
+shiftFilter.value = "all";
+}
+
+updateStatistics();
+
+renderQuestion();
+
+}
+
+
+/* RENDER QUESTION */
+
+function renderQuestion(){
+
+if(!filteredQuestions.length){
+
+questionCard.style.display = "none";
+emptyState.style.display = "block";
+
+document.getElementById("emptyTitle").textContent =
+"Verified PYQs are not available yet";
+
+document.getElementById("emptyMessage").textContent =
+"Verified PYQ records for " + chapter + " in " + examName +
+" are not currently available. We will publish questions only after verifying their original source, year, shift and correct answer.";
+
+return;
+
+}
+
+questionCard.style.display = "block";
+emptyState.style.display = "none";
+
+const item = filteredQuestions[currentIndex];
+
+selected = null;
+checked = false;
+
+document.getElementById("questionNumber").textContent =
+"Question " + (currentIndex + 1) + " of " + filteredQuestions.length;
+
+document.getElementById("questionYear").textContent =
+"VERIFIED PYQ · " + item.year;
+
+document.getElementById("questionExam").textContent =
+examName + " · " + subject;
+
+document.getElementById("questionShift").textContent =
+item.shift || "Shift not applicable";
+
+document.getElementById("questionText").textContent =
+item.question;
+
+document.getElementById("questionProgress").style.width =
+((currentIndex + 1) / filteredQuestions.length * 100) + "%";
+
+const explanation = document.getElementById("explanation");
+
+explanation.style.display = "none";
+explanation.textContent = "";
+
+document.getElementById("resultText").textContent = "";
+
+document.getElementById("questionSource").textContent =
+item.source ? "Source: " + item.source : "Source verification record unavailable.";
+
+optionsBox.innerHTML = "";
+
+const existingAnswer = answers[item.id];
+
+item.options.forEach((value,index)=>{
+
+const button = document.createElement("button");
+
+button.type = "button";
+button.className = "option";
+
+const letter = document.createElement("strong");
+letter.textContent = String.fromCharCode(65 + index) + ".";
+
+const label = document.createElement("span");
+label.textContent = value;
+
+button.append(letter,label);
+
+if(existingAnswer){
+
+button.disabled = true;
+
+if(index === existingAnswer.selected){
+button.classList.add("selected");
+}
+
+if(index === item.answer){
+button.classList.add("correct");
+}
+
+if(index === existingAnswer.selected && !existingAnswer.correct){
+button.classList.add("wrong");
+}
+
+}else{
+
+button.addEventListener("click",()=>{
+
+if(checked) return;
+
+selected = index;
+
+optionsBox.querySelectorAll(".option").forEach(option=>{
+option.classList.remove("selected");
 });
-const saved=localStorage.getItem("learnova_theme");if(saved)document.documentElement.dataset.theme=saved;
-render();
+
+button.classList.add("selected");
+
+});
+
+}
+
+optionsBox.appendChild(button);
+
+});
+
+if(existingAnswer){
+
+checked = true;
+
+explanation.textContent =
+(existingAnswer.correct ? "Correct! " : "Incorrect. ") +
+(item.explanation || "Review the verified answer.");
+
+explanation.style.display = "block";
+
+document.getElementById("resultText").textContent =
+existingAnswer.correct
+? "Well done! Your answer is correct."
+: "Review the solution before moving to the next question.";
+
+checkButton.disabled = true;
+nextButton.disabled = false;
+
+}else{
+
+checkButton.disabled = false;
+nextButton.disabled = true;
+
+}
+
+previousButton.disabled = currentIndex === 0;
+
+nextButton.textContent =
+currentIndex === filteredQuestions.length - 1
+? "Finish"
+: "Next Question →";
+
+updateStatistics();
+
+}
+
+
+/* CHECK ANSWER */
+
+checkButton.addEventListener("click",()=>{
+
+if(checked) return;
+
+if(selected === null){
+
+alert("Please select an answer first.");
+return;
+
+}
+
+const item = filteredQuestions[currentIndex];
+
+checked = true;
+
+const isCorrect = selected === item.answer;
+
+answers[item.id] = {
+selected:selected,
+correct:isCorrect
+};
+
+optionsBox.querySelectorAll(".option").forEach((button,index)=>{
+
+button.disabled = true;
+
+if(index === item.answer){
+button.classList.add("correct");
+}
+
+if(index === selected && !isCorrect){
+button.classList.add("wrong");
+}
+
+});
+
+const explanation = document.getElementById("explanation");
+
+explanation.textContent =
+(isCorrect ? "Correct! " : "Incorrect. ") +
+(item.explanation || "Review the verified answer.");
+
+explanation.style.display = "block";
+
+document.getElementById("resultText").textContent =
+isCorrect
+? "Well done! Your answer is correct."
+: "Review the explanation and try the next question.";
+
+checkButton.disabled = true;
+nextButton.disabled = false;
+
+updateStatistics();
+
+});
+
+
+/* NAVIGATION */
+
+nextButton.addEventListener("click",()=>{
+
+if(currentIndex < filteredQuestions.length - 1){
+
+currentIndex++;
+renderQuestion();
+
+}else{
+
+questionCard.style.display = "none";
+emptyState.style.display = "block";
+
+document.getElementById("emptyTitle").textContent =
+"Question session completed";
+
+document.getElementById("emptyMessage").textContent =
+"You have reached the end of the currently filtered question set. Your attempted answers and accuracy are displayed above.";
+
+}
+
+});
+
+previousButton.addEventListener("click",()=>{
+
+if(currentIndex > 0){
+
+currentIndex--;
+renderQuestion();
+
+}
+
+});
+
+skipButton.addEventListener("click",()=>{
+
+if(currentIndex < filteredQuestions.length - 1){
+
+currentIndex++;
+renderQuestion();
+
+}else{
+
+questionCard.style.display = "none";
+emptyState.style.display = "block";
+
+document.getElementById("emptyTitle").textContent =
+"Question session completed";
+
+document.getElementById("emptyMessage").textContent =
+"You have reached the end of the currently filtered question set.";
+
+}
+
+});
+
+
+/* FILTER EVENTS */
+
+searchInput.addEventListener("input",applyFilters);
+yearFilter.addEventListener("change",applyFilters);
+shiftFilter.addEventListener("change",applyFilters);
+typeFilter.addEventListener("change",applyFilters);
+
+
+/* INITIALISE */
+
+applyFilters();
+
 })();
 </script>
+
 </body>
 </html>
