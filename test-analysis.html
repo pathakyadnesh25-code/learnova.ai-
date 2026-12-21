@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Test Analysis | LEARNOVA.AI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .analysis-page{max-width:1100px;margin:auto;padding:28px 18px 100px}
+    .analysis-hero{padding:27px;border-radius:20px;background:linear-gradient(125deg,#28104d,#5423a0);color:white}
+    .analysis-hero h1{font-size:clamp(27px,5vw,38px);margin:0 0 8px}
+    .analysis-hero p{margin:0;color:#e5dafa;line-height:1.6}
+    .analysis-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .analysis-stat{padding:17px;border:1px solid var(--line,#7774);border-radius:14px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .analysis-stat strong{display:block;font-size:24px}
+    .analysis-stat span{font-size:13px;opacity:.7}
+    .analysis-section{margin-top:23px;padding:21px;border:1px solid var(--line,#7774);border-radius:17px;background:var(--card-bg,rgba(120,90,170,.08))}
+    .analysis-section h2{margin:0 0 17px;font-size:21px}
+    .subject-row{display:grid;grid-template-columns:130px 1fr 55px;gap:12px;align-items:center;margin:15px 0}
+    .subject-name{font-weight:700}
+    .subject-track{height:12px;border-radius:20px;background:rgba(139,92,246,.14);overflow:hidden}
+    .subject-fill{height:100%;background:#8b5cf6;border-radius:20px}
+    .subject-percent{text-align:right;font-weight:750}
+    .question-review{padding:17px 0;border-bottom:1px solid var(--line,#7774)}
+    .question-review:last-child{border-bottom:0}
+    .review-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+    .review-badge{font-size:12px;padding:6px 10px;border-radius:20px;background:rgba(139,92,246,.14)}
+    .review-badge.correct{background:rgba(22,163,106,.16);color:#16a36a}
+    .review-badge.incorrect{background:rgba(239,68,68,.15);color:#ef4444}
+    .review-badge.unanswered{background:rgba(234,179,8,.15);color:#ca8a04}
+    .review-question{font-weight:700;line-height:1.6;margin-bottom:12px}
+    .review-answer{font-size:14px;line-height:1.7;margin:5px 0}
+    .review-explanation{margin-top:10px;padding:12px;border-radius:11px;background:rgba(139,92,246,.09);font-size:14px;line-height:1.6}
+    .analysis-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .analysis-btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:12px 16px;border-radius:11px;background:#8b5cf6;color:white;font-weight:750}
+    .analysis-btn.secondary{background:rgba(139,92,246,.15);color:inherit}
+    .analysis-error{text-align:center;padding:35px;border:1px solid var(--line,#7774);border-radius:17px;margin-top:25px}
+    .analysis-note{font-size:13px;opacity:.7;line-height:1.6;margin-top:18px}
+    @media(max-width:650px){.analysis-page{padding:18px 13px 90px}.analysis-overview{grid-template-columns:repeat(2,1fr)}.analysis-section{padding:15px}.subject-row{grid-template-columns:90px 1fr 45px;gap:8px;font-size:13px}.review-top{align-items:flex-start}.analysis-actions .analysis-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">LEARNOVA<span>.AI</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="test-series.html">Test Series</a>
+      <a href="mock-tests.html">Mock Tests</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a class="header-cta" href="profile.html">Profile</a>
+  </header>
+
+  <main class="analysis-page">
+    <section class="analysis-hero">
+      <h1>Detailed Test Analysis</h1>
+      <p id="analysisTitle">Understand your answers, identify weak topics and improve your preparation.</p>
+    </section>
+
+    <div id="analysisContent">
+      <section class="analysis-overview">
+        <div class="analysis-stat"><strong id="analysisScore">0</strong><span>Score</span></div>
+        <div class="analysis-stat"><strong id="analysisAccuracy">0%</strong><span>Accuracy</span></div>
+        <div class="analysis-stat"><strong id="analysisCorrect">0</strong><span>Correct</span></div>
+        <div class="analysis-stat"><strong id="analysisIncorrect">0</strong><span>Incorrect</span></div>
+      </section>
+
+      <section class="analysis-section">
+        <h2>Subject-wise accuracy</h2>
+        <div id="subjectAnalysis"></div>
+      </section>
+
+      <section class="analysis-section">
+        <h2>Question-wise review</h2>
+        <p style="opacity:.7;font-size:13px">Compare your selected response with the correct answer and read the explanation.</p>
+        <div id="questionAnalysis"></div>
+      </section>
+
+      <div class="analysis-actions">
+        <a class="analysis-btn" href="mock-tests.html">Attempt another test</a>
+        <a class="analysis-btn secondary" id="resultBackLink" href="test-result.html">Back to result</a>
+        <a class="analysis-btn secondary" href="dashboard.html">Dashboard</a>
+      </div>
+
+      <p class="analysis-note">This analysis is calculated from the sample question set and your locally stored demo attempt. Subject accuracy is based on attempted questions in each subject. It is not an official exam report or rank prediction.</p>
+    </div>
+
+    <div class="analysis-error" id="analysisError" hidden>
+      <h2>Analysis not available</h2>
+      <p>No completed test result was found in this browser.</p>
+      <a class="analysis-btn" href="test-series.html">Go to test series</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      let result = null;
+
+      try {
+        result = JSON.parse(localStorage.getItem("learnova_last_result") || "null");
+      } catch (error) {
+        result = null;
+      }
+
+      const requestedId = new URLSearchParams(location.search).get("attempt");
+
+      if (!result || (requestedId && result.id !== requestedId) || !Array.isArray(result.questions)) {
+        document.getElementById("analysisContent").hidden = true;
+        document.getElementById("analysisError").hidden = false;
+        return;
+      }
+
+      const questions = result.questions;
+      const answers = result.answers || {};
+      const subjects = {};
+
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+
+      questions.forEach((question, index) => {
+        const subject = question.subject || "Other";
+
+        if (!subjects[subject]) {
+          subjects[subject] = {correct:0,incorrect:0,unanswered:0};
+        }
+
+        if (answers[index] === undefined) {
+          unanswered++;
+          subjects[subject].unanswered++;
+        } else if (answers[index] === question.answer) {
+          correct++;
+          subjects[subject].correct++;
+        } else {
+          incorrect++;
+          subjects[subject].incorrect++;
+        }
+      });
+
+      const attempted = correct + incorrect;
+      const accuracy = attempted ? Math.round(correct / attempted * 100) : 0;
+
+      document.getElementById("analysisTitle").textContent =
+        (result.title || "Practice Test") + " — performance and answer review";
+
+      document.getElementById("analysisScore").textContent = result.score;
+      document.getElementById("analysisAccuracy").textContent = accuracy + "%";
+      document.getElementById("analysisCorrect").textContent = correct;
+      document.getElementById("analysisIncorrect").textContent = incorrect;
+
+      document.getElementById("resultBackLink").href =
+        "test-result.html?attempt=" + encodeURIComponent(result.id);
+
+      const subjectContainer = document.getElementById("subjectAnalysis");
+
+      Object.keys(subjects).forEach(subject => {
+        const data = subjects[subject];
+        const subjectAttempted = data.correct + data.incorrect;
+        const percent = subjectAttempted ? Math.round(data.correct / subjectAttempted * 100) : 0;
+
+        const row = document.createElement("div");
+        row.className = "subject-row";
+
+        const name = document.createElement("div");
+        name.className = "subject-name";
+        name.textContent = subject;
+
+        const track = document.createElement("div");
+        track.className = "subject-track";
+
+        const fill = document.createElement("div");
+        fill.className = "subject-fill";
+        fill.style.width = percent + "%";
+        track.appendChild(fill);
+
+        const percentage = document.createElement("div");
+        percentage.className = "subject-percent";
+        percentage.textContent = percent + "%";
+
+        row.append(name, track, percentage);
+        subjectContainer.appendChild(row);
+
+        const details = document.createElement("p");
+        details.style.cssText = "font-size:12px;opacity:.7;margin:0 0 12px";
+        details.textContent =
+          data.correct + " correct · " + data.incorrect + " incorrect · " +
+          data.unanswered + " unanswered";
+        subjectContainer.appendChild(details);
+      });
+
+      const questionContainer = document.getElementById("questionAnalysis");
+
+      questions.forEach((question, index) => {
+        const selected = answers[index];
+        const isUnanswered = selected === undefined;
+        const isCorrect = !isUnanswered && selected === question.answer;
+
+        const review = document.createElement("article");
+        review.className = "question-review";
+
+        const top = document.createElement("div");
+        top.className = "review-top";
+
+        const number = document.createElement("strong");
+        number.textContent = "Question " + (index + 1) + " · " + question.subject;
+
+        const badge = document.createElement("span");
+        badge.className = "review-badge " +
+          (isUnanswered ? "unanswered" : isCorrect ? "correct" : "incorrect");
+        badge.textContent = isUnanswered ? "Not answered" : isCorrect ? "Correct" : "Incorrect";
+
+        top.append(number, badge);
+
+        const questionText = document.createElement("div");
+        questionText.className = "review-question";
+        questionText.textContent = question.text;
+
+        const yourAnswer = document.createElement("p");
+        yourAnswer.className = "review-answer";
+        yourAnswer.textContent = "Your answer: " +
+          (isUnanswered ? "Not answered" : question.options[selected]);
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.className = "review-answer";
+        correctAnswer.textContent =
+          "Correct answer: " + question.options[question.answer];
+
+        const explanation = document.createElement("div");
+        explanation.className = "review-explanation";
+        explanation.textContent = "Explanation: " + question.explanation;
+
+        review.append(top, questionText, yourAnswer, correctAnswer, explanation);
+        questionContainer.appendChild(review);
+      });
+    })();
+  </script>
+</body>
+</html>
