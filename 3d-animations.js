@@ -1,4 +1,3 @@
-```javascript
 /* ============================================================
    LEARNOVA.AI — ADVANCED 3D ANIMATION ENGINE
    Version: 4.0
@@ -2171,4 +2170,3 @@ function initialiseLearnova3D() {
     "LEARNOVA.AI 3D Animation Engine v4.0 loaded successfully."
   );
 }
-```
