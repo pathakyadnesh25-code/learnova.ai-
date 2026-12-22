@@ -8,868 +8,41 @@
   <meta name="description" content="LEARNOVA.AI — A new era of learning. Learn smarter, practise better and track your academic progress.">
   <meta name="application-name" content="LEARNOVA.AI">
   <meta name="color-scheme" content="dark light">
+
   <title>LEARNOVA.AI | A New Era of Learning</title>
 
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 
-  <style>
-    :root {
-      --hero-purple: #a855f7;
-      --hero-cyan: #62e5ff;
-      --hero-pink: #ff63c3;
-      --hero-bg: #080512;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      overflow-x: hidden;
-    }
-
-    /* =====================================================
-       HERO SECTION
-    ===================================================== */
-
-    .hero {
-      position: relative;
-      min-height: 710px;
-      padding: 85px 0 70px;
-      display: flex;
-      align-items: center;
-      isolation: isolate;
-      overflow: hidden;
-
-      background:
-        radial-gradient(
-          ellipse at 72% 42%,
-          rgba(110,48,190,.20),
-          transparent 48%
-        ),
-        radial-gradient(
-          ellipse at 10% 80%,
-          rgba(0,190,255,.10),
-          transparent 45%
-        ),
-        linear-gradient(
-          135deg,
-          #080512 0%,
-          #10091f 48%,
-          #080512 100%
-        );
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .hero::before {
-      width: 400px;
-      height: 400px;
-      background: rgba(139,50,255,.17);
-      top: -130px;
-      right: 4%;
-      animation: heroGlow 9s ease-in-out infinite alternate;
-    }
-
-    .hero::after {
-      width: 350px;
-      height: 350px;
-      background: rgba(0,195,255,.12);
-      bottom: -140px;
-      left: 12%;
-      animation: heroGlow 11s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes heroGlow {
-      from {
-        transform: translate(0,0) scale(.85);
-      }
-
-      to {
-        transform: translate(35px,-25px) scale(1.2);
-      }
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 3;
-      width: min(1240px, calc(100% - 40px));
-      margin: auto;
-
-      display: grid;
-      grid-template-columns: .92fr 1.08fr;
-      align-items: center;
-      gap: 35px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 4;
-    }
-
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      border: 1px solid rgba(168,85,247,.35);
-      background: rgba(168,85,247,.10);
-      border-radius: 50px;
-      color: #d9bdff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .hero-label-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #62e5ff;
-      box-shadow: 0 0 12px #62e5ff;
-    }
-
-    .hero-content h1 {
-      margin: 24px 0 18px;
-      font-size: clamp(40px, 6vw, 68px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      font-weight: 850;
-    }
-
-    .hero-gradient-text {
-      background: linear-gradient(
-        100deg,
-        #b47aff,
-        #62e5ff,
-        #ff78c9
-      );
-
-      background-size: 200% auto;
-      color: transparent;
-      background-clip: text;
-      -webkit-background-clip: text;
-      animation: gradientFlow 6s linear infinite;
-    }
-
-    @keyframes gradientFlow {
-      to {
-        background-position: 200% center;
-      }
-    }
-
-    .hero-description {
-      max-width: 560px;
-      color: var(--text-muted, #aaa2bb);
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 28px;
-    }
-
-    .hero-buttons .btn {
-      padding: 14px 22px;
-      border-radius: 12px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      margin-top: 35px;
-    }
-
-    .hero-stat strong {
-      display: block;
-      font-size: 22px;
-      color: var(--text-primary, #fff);
-    }
-
-    .hero-stat span {
-      font-size: 12px;
-      opacity: .65;
-    }
-
-    /* =====================================================
-       3D ANIMATION STAGE
-       TRANSPARENT BACKGROUND — IMPORTANT FIX
-    ===================================================== */
-
-    .hero-visual {
-      position: relative;
-      isolation: isolate;
-      min-height: 550px;
-      width: 100%;
-
-      overflow: hidden;
-
-      border: 1px solid rgba(168,85,247,.32);
-      border-radius: 28px;
-
-      /*
-        IMPORTANT:
-        No opaque black background.
-        The 3D canvas and atmospheric lighting
-        remain visible without a dark sheet.
-      */
-
-      background:
-        radial-gradient(
-          circle at 50% 48%,
-          rgba(112,55,205,.16),
-          transparent 48%
-        ),
-        radial-gradient(
-          circle at 20% 20%,
-          rgba(98,229,255,.07),
-          transparent 40%
-        ),
-        radial-gradient(
-          circle at 85% 80%,
-          rgba(255,99,195,.07),
-          transparent 42% 
-        );
-
-      box-shadow:
-        0 25px 100px rgba(0,0,0,.20),
-        inset 0 0 65px rgba(168,85,247,.045);
-    }
-
-    /*
-      Transparent animation container.
-      The canvas sits above the glow but below
-      all the controls and labels.
-    */
-
-    #learnova3D {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    #learnova3D canvas {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: transparent !important;
-    }
-
-    /* =====================================================
-       ATMOSPHERIC LIGHTING
-    ===================================================== */
-
-    .scene-glow {
-      position: absolute;
-      width: 270px;
-      height: 270px;
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%,-50%);
-
-      background: radial-gradient(
-        circle,
-        rgba(168,85,247,.13),
-        rgba(98,229,255,.045) 45%,
-        transparent 72%
-      );
-
-      filter: blur(16px);
-      animation: scenePulse 5s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes scenePulse {
-      0%,100% {
-        scale: .85;
-        opacity: .55;
-      }
-
-      50% {
-        scale: 1.3;
-        opacity: 1;
-      }
-    }
-
-    /* =====================================================
-       SCENE DESCRIPTION
-    ===================================================== */
-
-    .scene-description {
-      position: absolute;
-      top: 17px;
-      left: 18px;
-      right: 18px;
-      z-index: 5;
-
-      text-align: center;
-      color: #f0e6ff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .5px;
-
-      pointer-events: none;
-
-      text-shadow:
-        0 2px 8px #080512,
-        0 0 18px rgba(168,85,247,.4);
-    }
-
-    /* =====================================================
-       FLOATING EDUCATIONAL LABELS
-       LIGHT GLASS EFFECT INSTEAD OF DARK PANELS
-    ===================================================== */
-
-    .scene-label {
-      position: absolute;
-      z-index: 4;
-
-      padding: 9px 13px;
-
-      border: 1px solid rgba(190,145,255,.35);
-      border-radius: 12px;
-
-      /*
-        Reduced opacity:
-        Animation remains visible behind labels.
-      */
-
-      background: rgba(22,12,42,.25);
-
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-
-      color: #f1eaff;
-      font-size: 12px;
-      font-weight: 600;
-
-      box-shadow:
-        0 5px 20px rgba(0,0,0,.10),
-        inset 0 0 15px rgba(168,85,247,.05);
-
-      animation: labelFloat 5s ease-in-out infinite;
-
-      pointer-events: none;
-    }
-
-    @keyframes labelFloat {
-      0%,100% {
-        translate: 0 0;
-      }
-
-      50% {
-        translate: 0 -8px;
-      }
-    }
-
-    .label-one {
-      top: 20%;
-      left: 6%;
-    }
-
-    .label-two {
-      top: 24%;
-      right: 6%;
-      animation-delay: 1s;
-    }
-
-    .label-three {
-      bottom: 25%;
-      left: 6%;
-      animation-delay: 2s;
-    }
-
-    .label-four {
-      bottom: 17%;
-      right: 6%;
-      animation-delay: 1.5s;
-    }
-
-    /* =====================================================
-       SCENE SELECTOR
-       TRANSLUCENT CONTROLS
-    ===================================================== */
-
-    .scene-selector {
-      position: absolute;
-      bottom: 16px;
-      left: 12px;
-      right: 12px;
-      z-index: 6;
-
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 7px;
-
-      pointer-events: auto;
-    }
-
-    .scene-button {
-      border: 1px solid rgba(190,145,255,.38);
-
-      color: #e8ddff;
-
-      /*
-        Reduced opacity:
-        No opaque button background.
-      */
-
-      background: rgba(18,10,36,.30);
-
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-
-      padding: 9px 13px;
-      border-radius: 30px;
-      font-size: 11px;
-      font-weight: 650;
-
-      cursor: pointer;
-
-      transition:
-        background .25s,
-        border-color .25s,
-        box-shadow .25s,
-        transform .25s;
-    }
-
-    .scene-button:hover {
-      color: #fff;
-      border-color: #a855f7;
-      background: rgba(132,69,211,.32);
-      transform: translateY(-2px);
-
-      box-shadow:
-        0 0 18px rgba(168,85,247,.2);
-    }
-
-    .scene-button.active {
-      color: #fff;
-      border-color: rgba(190,145,255,.9);
-
-      background: linear-gradient(
-        120deg,
-        rgba(132,69,211,.55),
-        rgba(67,151,220,.28)
-      );
-
-      box-shadow:
-        0 0 20px rgba(168,85,247,.25),
-        inset 0 0 12px rgba(255,255,255,.06);
-    }
-
-    .scene-button:focus-visible {
-      outline: 2px solid #62e5ff;
-      outline-offset: 3px;
-    }
-
-    /* =====================================================
-       SCENE COLOUR THEMES
-    ===================================================== */
-
-    .hero-visual[data-scene="neet"] {
-      --hero-purple: #48d6a5;
-      --hero-cyan: #7fffd4;
-      --hero-pink: #7baaff;
-    }
-
-    .hero-visual[data-scene="jee"] {
-      --hero-purple: #ff9c48;
-      --hero-cyan: #70dfff;
-      --hero-pink: #d58aff;
-    }
-
-    .hero-visual[data-scene="mhtcet-pcm"] {
-      --hero-purple: #5d9cff;
-      --hero-cyan: #75e8ff;
-      --hero-pink: #a78bfa;
-    }
-
-    .hero-visual[data-scene="mhtcet-pcb"] {
-      --hero-purple: #3ed5ad;
-      --hero-cyan: #8df5cb;
-      --hero-pink: #79baff;
-    }
-
-    .hero-visual[data-scene="boards"] {
-      --hero-purple: #e8b35d;
-      --hero-cyan: #83d9ff;
-      --hero-pink: #d99aff;
-    }
-
-    /* =====================================================
-       EDUCATIONAL SECTIONS
-    ===================================================== */
-
-    .section-heading {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 35px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(27px,4vw,39px);
-      margin-bottom: 10px;
-    }
-
-    .section-heading p {
-      opacity: .7;
-      line-height: 1.7;
-    }
-
-    .exam-section {
-      padding: 75px 0;
-    }
-
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 18px;
-    }
-
-    .exam-card {
-      position: relative;
-      overflow: hidden;
-
-      display: flex;
-      flex-direction: column;
-
-      min-height: 230px;
-      padding: 24px;
-
-      border: 1px solid rgba(168,85,247,.2);
-      border-radius: 19px;
-
-      background: rgba(255,255,255,.035);
-
-      transition:
-        transform .3s,
-        border-color .3s,
-        box-shadow .3s;
-
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .exam-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(168,85,247,.65);
-      box-shadow: 0 15px 40px rgba(91,40,160,.16);
-    }
-
-    .exam-icon {
-      display: grid;
-      place-items: center;
-
-      width: 53px;
-      height: 53px;
-      margin-bottom: 18px;
-
-      border-radius: 15px;
-      background: rgba(168,85,247,.13);
-
-      font-size: 26px;
-    }
-
-    .exam-card h3 {
-      margin: 0 0 9px;
-      font-size: 19px;
-    }
-
-    .exam-card p {
-      margin: 0;
-      opacity: .7;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .exam-card .exam-link {
-      margin-top: auto;
-      padding-top: 18px;
-      color: #c5a3ff;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 17px;
-    }
-
-    .feature-card {
-      padding: 23px;
-      border: 1px solid rgba(168,85,247,.17);
-      border-radius: 17px;
-      background: rgba(255,255,255,.025);
-
-      transition:
-        transform .25s,
-        border-color .25s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(168,85,247,.5);
-    }
-
-    .feature-card .feature-icon {
-      font-size: 27px;
-      margin-bottom: 13px;
-    }
-
-    .feature-card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-    }
-
-    .feature-card p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.7;
-      opacity: .7;
-    }
-
-    /* =====================================================
-       FINAL CTA
-    ===================================================== */
-
-    .final-cta {
-      margin: 30px 0 75px;
-      padding: 50px 25px;
-      text-align: center;
-
-      border-radius: 25px;
-      border: 1px solid rgba(168,85,247,.25);
-
-      background:
-        radial-gradient(
-          circle at 50% 0%,
-          rgba(139,80,255,.2),
-          transparent 65%
-        ),
-        rgba(255,255,255,.025);
-    }
-
-    .final-cta h2 {
-      font-size: clamp(26px,4vw,37px);
-      margin: 0 0 12px;
-    }
-
-    .final-cta p {
-      opacity: .7;
-      line-height: 1.7;
-    }
-
-    /* =====================================================
-       TABLET
-    ===================================================== */
-
-    @media(max-width:900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 65px 0 50px;
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons,
-      .hero-stats {
-        justify-content: center;
-      }
-
-      .hero-visual {
-        min-height: 510px;
-        max-width: 700px;
-        margin: auto;
-      }
-
-      .exam-grid,
-      .feature-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-      }
-    }
-
-    /* =====================================================
-       MOBILE
-    ===================================================== */
-
-    @media(max-width:560px) {
-      .hero {
-        padding: 45px 0 35px;
-        min-height: auto;
-      }
-
-      .hero-inner {
-        width: calc(100% - 28px);
-        gap: 30px;
-      }
-
-      .hero-content h1 {
-        font-size: 42px;
-        letter-spacing: -1.5px;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .hero-stats {
-        gap: 18px;
-      }
-
-      .hero-stat strong {
-        font-size: 18px;
-      }
-
-      .hero-visual {
-        min-height: 420px;
-        border-radius: 19px;
-      }
-
-      .scene-description {
-        top: 13px;
-        font-size: 10px;
-      }
-
-      .scene-label {
-        font-size: 9px;
-        padding: 6px 8px;
-        border-radius: 9px;
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-      }
-
-      .label-one {
-        top: 20%;
-        left: 3%;
-      }
-
-      .label-two {
-        top: 23%;
-        right: 3%;
-      }
-
-      .label-three {
-        bottom: 29%;
-        left: 3%;
-      }
-
-      .label-four {
-        bottom: 22%;
-        right: 3%;
-      }
-
-      .scene-selector {
-        bottom: 10px;
-        left: 7px;
-        right: 7px;
-        gap: 5px;
-      }
-
-      .scene-button {
-        padding: 7px 9px;
-        font-size: 10px;
-      }
-
-      .scene-glow {
-        width: 190px;
-        height: 190px;
-      }
-
-      .exam-grid,
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .exam-section {
-        padding: 48px 0;
-      }
-
-      .final-cta {
-        padding: 35px 18px;
-      }
-    }
-
-    /* =====================================================
-       SMALL MOBILE SCREENS
-    ===================================================== */
-
-    @media(max-width:380px) {
-      .hero-content h1 {
-        font-size: 36px;
-      }
-
-      .hero-visual {
-        min-height: 390px;
-      }
-
-      .scene-label {
-        font-size: 8px;
-        padding: 5px 7px;
-      }
-
-      .scene-button {
-        padding: 6px 7px;
-        font-size: 9px;
-      }
-    }
-
-    /* =====================================================
-       REDUCED MOTION ACCESSIBILITY
-    ===================================================== */
-
-    @media(prefers-reduced-motion:reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
+<!-- =====================================================
+     FULL-PAGE TRANSPARENT 3D BACKGROUND
+====================================================== -->
+
+<div
+  id="learnova3D"
+  aria-hidden="true"
+></div>
+
+<noscript>
+  <div class="noscript-message">
+    Enable JavaScript to experience the interactive LEARNOVA.AI homepage.
+  </div>
+</noscript>
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
 <header class="topbar">
   <div class="container navbar">
+
     <a class="brand" href="index.html">
       <span class="brand-mark">L</span>
       <span>LEARNOVA<span style="color:#A855F7">.AI</span></span>
@@ -884,20 +57,77 @@
     </nav>
 
     <div class="nav-actions">
-      <a class="btn btn-outline" href="examinations.html">Start Learning</a>
-      <button class="btn btn-secondary" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
-      <button class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+
+      <a class="btn btn-outline" href="examinations.html">
+        Start Learning
+      </a>
+
+      <button
+        class="btn btn-secondary"
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle theme"
+      >
+        ☼
+      </button>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
     </div>
   </div>
 </header>
 
-<main>
+<!-- =====================================================
+     MAIN HOMEPAGE
+====================================================== -->
+
+<main id="learnova-home">
 
   <!-- ===================================================
-       HERO
+       HERO SECTION
   ==================================================== -->
 
-  <section class="hero">
+  <section
+    class="hero"
+    id="learnovaScene"
+    data-scene="galaxy"
+  >
+
+    <!-- Floating educational labels -->
+
+    <div class="hero-scene-overlay" aria-hidden="true">
+
+      <div class="scene-description" id="sceneDescription">
+        Explore the universe of knowledge
+      </div>
+
+      <div class="scene-label label-one" id="sceneLabelOne">
+        Knowledge
+      </div>
+
+      <div class="scene-label label-two" id="sceneLabelTwo">
+        Discovery
+      </div>
+
+      <div class="scene-label label-three" id="sceneLabelThree">
+        Learning
+      </div>
+
+      <div class="scene-label label-four" id="sceneLabelFour">
+        Innovation
+      </div>
+
+    </div>
+
+    <!-- Hero content -->
+
     <div class="hero-inner">
 
       <div class="hero-content">
@@ -919,6 +149,7 @@
         </p>
 
         <div class="hero-buttons">
+
           <a href="examinations.html" class="btn btn-primary">
             Explore Examinations →
           </a>
@@ -926,6 +157,7 @@
           <a href="courses.html" class="btn btn-outline">
             Explore Courses
           </a>
+
         </div>
 
         <div class="hero-stats">
@@ -946,125 +178,6 @@
           </div>
 
         </div>
-      </div>
-
-      <!-- =================================================
-           INTERACTIVE 3D ANIMATION STAGE
-      ================================================== -->
-
-      <div
-        class="hero-visual"
-        id="learnovaScene"
-        data-scene="galaxy"
-      >
-
-        <div
-          id="learnova3D"
-          aria-label="Interactive three-dimensional educational animation"
-        >
-          <noscript>
-            Enable JavaScript to view the interactive 3D animation.
-          </noscript>
-        </div>
-
-        <div class="scene-glow" aria-hidden="true"></div>
-
-        <div
-          class="scene-description"
-          id="sceneDescription"
-          aria-live="polite"
-        >
-          Explore the universe of knowledge
-        </div>
-
-        <div
-          class="scene-label label-one"
-          id="sceneLabelOne"
-        >
-          Knowledge
-        </div>
-
-        <div
-          class="scene-label label-two"
-          id="sceneLabelTwo"
-        >
-          Discovery
-        </div>
-
-        <div
-          class="scene-label label-three"
-          id="sceneLabelThree"
-        >
-          Learning
-        </div>
-
-        <div
-          class="scene-label label-four"
-          id="sceneLabelFour"
-        >
-          Innovation
-        </div>
-
-        <div
-          class="scene-selector"
-          aria-label="Choose a 3D educational environment"
-        >
-
-          <button
-            class="scene-button active"
-            type="button"
-            data-scene-select="galaxy"
-            aria-pressed="true"
-          >
-            Galaxy
-          </button>
-
-          <button
-            class="scene-button"
-            type="button"
-            data-scene-select="neet"
-            aria-pressed="false"
-          >
-            NEET
-          </button>
-
-          <button
-            class="scene-button"
-            type="button"
-            data-scene-select="jee"
-            aria-pressed="false"
-          >
-            JEE
-          </button>
-
-          <button
-            class="scene-button"
-            type="button"
-            data-scene-select="mhtcet-pcm"
-            aria-pressed="false"
-          >
-            PCM
-          </button>
-
-          <button
-            class="scene-button"
-            type="button"
-            data-scene-select="mhtcet-pcb"
-            aria-pressed="false"
-          >
-            PCB
-          </button>
-
-          <button
-            class="scene-button"
-            type="button"
-            data-scene-select="boards"
-            aria-pressed="false"
-          >
-            Boards
-          </button>
-
-        </div>
 
       </div>
     </div>
@@ -1075,9 +188,11 @@
   ==================================================== -->
 
   <section class="exam-section" id="examinations">
+
     <div class="container">
 
       <div class="section-heading">
+
         <h2>
           Choose Your
           <span class="hero-gradient-text">Examination</span>
@@ -1087,6 +202,7 @@
           Prepare with organised learning resources, practice material
           and progress tracking for your examination.
         </p>
+
       </div>
 
       <div class="exam-grid">
@@ -1188,9 +304,11 @@
   ==================================================== -->
 
   <section class="exam-section">
+
     <div class="container">
 
       <div class="section-heading">
+
         <h2>
           Everything You Need to
           <span class="hero-gradient-text">Learn Better</span>
@@ -1199,6 +317,7 @@
         <p>
           A learning platform designed to support your preparation at every stage.
         </p>
+
       </div>
 
       <div class="feature-grid">
@@ -1248,6 +367,7 @@
   ==================================================== -->
 
   <section class="container">
+
     <div class="final-cta">
 
       <h2>Your Learning Journey Starts Here</h2>
@@ -1264,6 +384,96 @@
     </div>
   </section>
 
+  <!-- ===================================================
+       SIX INTERACTIVE 3D ENVIRONMENTS
+  ==================================================== -->
+
+  <section class="scene-dock-section" id="3d-environments">
+
+    <div class="container">
+
+      <div class="scene-dock-heading">
+        <span class="scene-dock-eyebrow">INTERACTIVE 3D EXPERIENCE</span>
+
+        <h2>
+          Explore Your
+          <span class="hero-gradient-text">Learning Universe</span>
+        </h2>
+
+        <p>
+          Choose an environment and explore a different world of knowledge.
+        </p>
+      </div>
+
+      <div
+        class="scene-selector"
+        data-scene-controls
+        aria-label="Choose a 3D educational environment"
+      >
+
+        <button
+          class="scene-button active"
+          type="button"
+          data-scene-select="galaxy"
+          aria-pressed="true"
+        >
+          ✦ Galaxy
+        </button>
+
+        <button
+          class="scene-button"
+          type="button"
+          data-scene-select="neet"
+          aria-pressed="false"
+        >
+          🧬 NEET
+        </button>
+
+        <button
+          class="scene-button"
+          type="button"
+          data-scene-select="jee"
+          aria-pressed="false"
+        >
+          ⚛ JEE
+        </button>
+
+        <button
+          class="scene-button"
+          type="button"
+          data-scene-select="mhtcet-pcm"
+          aria-pressed="false"
+        >
+          📐 MHT-CET PCM
+        </button>
+
+        <button
+          class="scene-button"
+          type="button"
+          data-scene-select="mhtcet-pcb"
+          aria-pressed="false"
+        >
+          🧫 MHT-CET PCB
+        </button>
+
+        <button
+          class="scene-button"
+          type="button"
+          data-scene-select="boards"
+          aria-pressed="false"
+        >
+          📚 Boards
+        </button>
+
+      </div>
+
+      <p class="scene-dock-status" id="sceneDockStatus" aria-live="polite">
+        Currently exploring: Galaxy
+      </p>
+
+    </div>
+  </section>
+
 </main>
 
 <!-- =====================================================
@@ -1271,16 +481,20 @@
 ====================================================== -->
 
 <footer class="footer">
+
   <div class="container">
+
     <p>
       © <span id="footerYear">2026</span>
       LEARNOVA.AI — A new era of learning.
     </p>
+
   </div>
+
 </footer>
 
 <!-- =====================================================
-     JAVASCRIPT
+     WEBSITE JAVASCRIPT
 ====================================================== -->
 
 <script src="script.js" defer></script>
