@@ -1,7 +1,7 @@
-
+```css
 /* =========================================================
    LEARNOVA.AI — GLOBAL DESIGN SYSTEM
-   Version 2.1 — 3D Homepage Animation Support
+   Version 3.0 — FULL-SCREEN 3D HOMEPAGE
    ========================================================= */
 
 /* ---------- 1. DESIGN TOKENS ---------- */
@@ -11,8 +11,8 @@
 
   --bg: #080512;
   --bg-secondary: #100a20;
-  --surface: #171027;
-  --surface-hover: #211538;
+  --surface: rgba(23,16,39,.88);
+  --surface-hover: rgba(33,21,56,.94);
 
   --text-primary: #f8f5ff;
   --text-secondary: #c5bad8;
@@ -45,15 +45,13 @@
   --hero-glow-cyan: rgba(98,229,255,.15);
 }
 
-/* ---------- 2. LIGHT THEME ---------- */
-
 html[data-theme="light"] {
   color-scheme: light;
 
   --bg: #f8f7fc;
   --bg-secondary: #efebf8;
-  --surface: #ffffff;
-  --surface-hover: #f1ebfb;
+  --surface: rgba(255,255,255,.88);
+  --surface-hover: rgba(241,235,251,.94);
 
   --text-primary: #20152f;
   --text-secondary: #504360;
@@ -74,7 +72,7 @@ html[data-theme="light"] {
   --hero-glow-cyan: rgba(0,140,174,.10);
 }
 
-/* ---------- 3. RESET ---------- */
+/* ---------- 2. RESET ---------- */
 
 * {
   box-sizing: border-box;
@@ -86,6 +84,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-width: 320px;
   background: var(--bg);
@@ -136,6 +136,57 @@ textarea:focus-visible {
   color: white;
 }
 
+/* ---------- 3. FULL-SCREEN 3D BACKGROUND ---------- */
+
+/*
+   The renderer is fixed to the viewport.
+   It is transparent and stays behind page content.
+*/
+
+#learnova3D {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  isolation: isolate;
+}
+
+#learnova3D canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  pointer-events: none;
+  outline: none;
+}
+
+/* Keep page content above the 3D background */
+
+body > *:not(#learnova3D) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transparent homepage sections */
+
+body:has(#learnova3D) {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(108,48,170,.10),
+      transparent 55%
+    ),
+    var(--bg);
+}
+
 /* ---------- 4. COMMON LAYOUT ---------- */
 
 .container {
@@ -176,14 +227,14 @@ section {
   top: 0;
   z-index: 100;
   width: 100%;
-  background: rgba(10,6,20,.91);
+  background: rgba(10,6,20,.72);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 html[data-theme="light"] .topbar {
-  background: rgba(255,255,255,.92);
+  background: rgba(255,255,255,.78);
 }
 
 .navbar {
@@ -411,149 +462,66 @@ html[data-theme="light"] .topbar {
 }
 
 /* =========================================================
-   9. LEARNOVA.AI — 3D HOMEPAGE ANIMATION SYSTEM
-   Used by index.html and 3d-animations.js
+   9. HOMEPAGE — TRANSPARENT 3D LAYERS
    ========================================================= */
 
-/* Main homepage hero wrapper */
+/* Homepage sections must not paint opaque backgrounds */
 
 #learnova-home,
 .learnova-home,
 .home-hero,
-.hero-section {
-  position: relative;
-  isolation: isolate;
-}
-
-/* 3D hero visual container */
-
+.hero-section,
 #learnovaScene {
   position: relative;
   isolation: isolate;
+}
+
+#learnovaScene {
   width: 100%;
   min-width: 0;
-  min-height: 420px;
-  overflow: hidden;
-  border: 1px solid rgba(168,85,247,.28);
-  border-radius: 28px;
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(112,49,190,.23),
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse at 80% 20%,
-      rgba(44,181,221,.12),
-      transparent 45%
-    ),
-    linear-gradient(145deg,#10091f,#080512 75%);
-  box-shadow:
-    0 25px 80px rgba(0,0,0,.32),
-    inset 0 0 50px rgba(168,85,247,.06);
-  transform: translateZ(0);
-}
-
-/* Canvas */
-
-#learnova3D {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  pointer-events: auto;
-  outline: none;
-}
-
-/* Prevent Three.js canvas from overflowing */
-
-#learnova3D canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  outline: none;
-}
-
-/* Decorative glow behind 3D scene */
-
-#learnovaScene::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   pointer-events: none;
-  background:
-    radial-gradient(
-      circle at 30% 40%,
-      rgba(168,85,247,.16),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 75% 65%,
-      rgba(98,229,255,.12),
-      transparent 35%
-    );
-  animation: learnovaSceneGlow 9s ease-in-out infinite alternate;
 }
 
-/* Subtle frame highlight */
+/* Hero content stays above the animation */
 
-#learnovaScene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.hero-inner,
+.hero-content,
+.hero-copy,
+.hero-scene-overlay {
+  position: relative;
   z-index: 2;
-  border: 1px solid rgba(255,255,255,.035);
-  border-radius: inherit;
+}
+
+/* Scene information overlay */
+
+.hero-scene-overlay {
   pointer-events: none;
-  box-shadow: inset 0 0 45px rgba(168,85,247,.07);
 }
-
-@keyframes learnovaSceneGlow {
-  0% {
-    opacity: .55;
-    transform: scale(.96);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-/* Scene information */
 
 #sceneDescription {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 20px;
-  z-index: 4;
+  position: relative;
   max-width: 430px;
-  margin: 0;
+  margin: 16px 0 0;
   padding: 12px 15px;
   border: 1px solid rgba(168,85,247,.2);
   border-radius: 13px;
-  background: rgba(8,5,18,.72);
+  background: rgba(8,5,18,.65);
   color: #e8def7;
   font-size: 12px;
   line-height: 1.65;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  pointer-events: none;
 }
-
-/* Floating scene labels */
 
 #sceneLabelOne,
 #sceneLabelTwo,
 #sceneLabelThree,
 #sceneLabelFour {
-  position: absolute;
-  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -572,39 +540,32 @@ html[data-theme="light"] .topbar {
   animation: learnovaFloat 5s ease-in-out infinite;
 }
 
-#sceneLabelOne {
-  top: 12%;
-  left: 7%;
-}
-
-#sceneLabelTwo {
-  top: 23%;
-  right: 7%;
-  animation-delay: -1.2s;
-}
-
-#sceneLabelThree {
-  bottom: 28%;
-  left: 8%;
-  animation-delay: -2.4s;
-}
-
-#sceneLabelFour {
-  bottom: 32%;
-  right: 8%;
-  animation-delay: -3.6s;
-}
+#sceneLabelOne { animation-delay: 0s; }
+#sceneLabelTwo { animation-delay: -1.2s; }
+#sceneLabelThree { animation-delay: -2.4s; }
+#sceneLabelFour { animation-delay: -3.6s; }
 
 @keyframes learnovaFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
-/* Scene selector */
+/* ---------- SCENE SELECTOR SECTION ---------- */
+
+#3d-environments {
+  position: relative;
+  z-index: 2;
+}
+
+.scene-selector,
+.scene-controls,
+[data-scene-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+}
 
 [data-scene-select] {
   position: relative;
@@ -641,12 +602,7 @@ html[data-theme="light"] .topbar {
 [data-scene-select][aria-pressed="true"] {
   color: white;
   border-color: rgba(168,85,247,.8);
-  background: linear-gradient(
-    110deg,
-    #7835c9,
-    #a855f7 65%,
-    #536be0
-  );
+  background: linear-gradient(110deg,#7835c9,#a855f7 65%,#536be0);
   box-shadow: 0 6px 22px rgba(168,85,247,.25);
 }
 
@@ -655,47 +611,29 @@ html[data-theme="light"] .topbar {
   outline-offset: 3px;
 }
 
-/* Scene selector layout */
-
-.scene-selector,
-.scene-controls,
-[data-scene-controls] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  margin-top: 18px;
+#sceneDockStatus {
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
-/* 3D loading state */
+/* Loading and fallback */
 
-#learnovaScene.is-loading {
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(168,85,247,.18),
-      transparent 55%
-    ),
-    #080512;
+#learnova3D.is-loading {
+  background: transparent;
 }
-
-#learnovaScene.is-loading::before {
-  animation: learnovaSceneGlow 3s ease-in-out infinite alternate;
-}
-
-/* Fallback message if WebGL is unavailable */
 
 .learnova-3d-fallback,
 #learnova3DFallback {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 0;
   display: grid;
   place-items: center;
   padding: 25px;
-  background: rgba(8,5,18,.94);
-  color: #e8def7;
+  background: transparent;
+  color: var(--text-secondary);
   text-align: center;
+  pointer-events: none;
 }
 
 .learnova-3d-fallback[hidden],
@@ -703,55 +641,10 @@ html[data-theme="light"] .topbar {
   display: none;
 }
 
-/* Optional hero background particles */
-
-.hero-particle,
-.learnova-particle {
-  position: absolute;
-  z-index: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--secondary);
-  box-shadow: 0 0 15px var(--secondary);
-  pointer-events: none;
-  animation: learnovaParticle 7s ease-in-out infinite;
-}
-
-@keyframes learnovaParticle {
-  0%, 100% {
-    opacity: .25;
-    transform: translateY(0) scale(.8);
-  }
-  50% {
-    opacity: .9;
-    transform: translateY(-22px) scale(1.25);
-  }
-}
-
-/* Light theme 3D adjustments */
-
-html[data-theme="light"] #learnovaScene {
-  border-color: rgba(117,53,190,.24);
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(168,85,247,.16),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse at 80% 20%,
-      rgba(0,140,174,.10),
-      transparent 45%
-    ),
-    linear-gradient(145deg,#f1eaff,#e9e8f8);
-  box-shadow:
-    0 20px 60px rgba(75,40,110,.12),
-    inset 0 0 40px rgba(117,53,190,.05);
-}
+/* Light theme overlays */
 
 html[data-theme="light"] #sceneDescription {
-  background: rgba(255,255,255,.82);
+  background: rgba(255,255,255,.75);
   color: #342448;
   border-color: rgba(117,53,190,.2);
 }
@@ -1087,7 +980,13 @@ td {
 .footer {
   padding: 30px 0;
   border-top: 1px solid var(--border);
-  background: var(--bg-secondary);
+  background: rgba(16,10,32,.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .footer {
+  background: rgba(239,235,248,.78);
 }
 
 .footer .container {
@@ -1193,18 +1092,6 @@ td {
   .dashboard-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-
-  #learnovaScene {
-    min-height: 370px;
-  }
-
-  #sceneLabelOne,
-  #sceneLabelTwo,
-  #sceneLabelThree,
-  #sceneLabelFour {
-    font-size: 10px;
-    padding: 7px 10px;
-  }
 }
 
 /* ---------- 24. RESPONSIVE MOBILE ---------- */
@@ -1295,40 +1182,10 @@ td {
     padding: 18px;
   }
 
-  /* 3D hero mobile optimisation */
-
-  #learnovaScene {
-    min-height: 330px;
-    border-radius: 19px;
-  }
-
   #sceneDescription {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    max-width: none;
+    max-width: 100%;
     padding: 9px 11px;
     font-size: 10px;
-  }
-
-  #sceneLabelOne {
-    top: 8%;
-    left: 4%;
-  }
-
-  #sceneLabelTwo {
-    top: 19%;
-    right: 4%;
-  }
-
-  #sceneLabelThree {
-    bottom: 26%;
-    left: 4%;
-  }
-
-  #sceneLabelFour {
-    bottom: 30%;
-    right: 4%;
   }
 
   #sceneLabelOne,
@@ -1362,13 +1219,13 @@ td {
     align-items: center;
     gap: 4px;
     padding: 9px 4px calc(9px + env(safe-area-inset-bottom));
-    background: rgba(12,7,25,.96);
+    background: rgba(12,7,25,.88);
     border-top: 1px solid var(--border);
     backdrop-filter: blur(15px);
   }
 
   html[data-theme="light"] .mobile-learning-nav {
-    background: rgba(255,255,255,.96);
+    background: rgba(255,255,255,.90);
   }
 
   .mobile-learning-nav a {
@@ -1425,19 +1282,6 @@ td {
     padding: 9px 12px;
   }
 
-  #learnovaScene {
-    min-height: 290px;
-  }
-
-  #sceneLabelThree,
-  #sceneLabelFour {
-    display: none;
-  }
-
-  #sceneDescription {
-    font-size: 9px;
-  }
-
   [data-scene-select] {
     flex: 1 1 calc(50% - 7px);
   }
@@ -1446,10 +1290,6 @@ td {
 /* ---------- 26. LANDSCAPE MOBILE ---------- */
 
 @media(max-width:760px) and (orientation:landscape) {
-  #learnovaScene {
-    min-height: 300px;
-  }
-
   #sceneLabelThree,
   #sceneLabelFour {
     display: inline-flex;
@@ -1468,10 +1308,6 @@ td {
     transition-duration: .01ms !important;
   }
 
-  #learnovaScene::before {
-    animation: none;
-  }
-
   #sceneLabelOne,
   #sceneLabelTwo,
   #sceneLabelThree,
@@ -1479,8 +1315,6 @@ td {
     animation: none;
   }
 }
-
-/* Avoid unnecessary hover movement on touch devices */
 
 @media(hover:none) {
   .card:hover,
@@ -1495,3 +1329,4 @@ td {
     transform: none;
   }
 }
+```
