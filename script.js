@@ -1,15 +1,36 @@
-
+```javascript
 "use strict";
 
 /* =========================================================
    LEARNOVA.AI — MAIN WEBSITE SCRIPT
-   Version: 2.1
+   Version: 3.0
+   File: script.js
+
+   Handles:
+   1. Theme management
+   2. Mobile navigation
+   3. Footer year
+   4. Keyboard accessibility
+   5. Three.js animation engine integration
+   6. Six-scene switching API
+   7. Service worker / PWA
    ========================================================= */
 
 const LEARNOVA = {
   themeStorageKey: "learnova-theme",
+  sceneStorageKey: "learnova-3d-scene",
   defaultTheme: "dark",
-  serviceWorkerPath: "./service-worker.js"
+  defaultScene: "galaxy",
+  serviceWorkerPath: "./service-worker.js",
+
+  allowedScenes: [
+    "galaxy",
+    "neet",
+    "jee",
+    "mhtcet-pcm",
+    "mhtcet-pcb",
+    "boards"
+  ]
 };
 
 /* =========================================================
@@ -26,7 +47,10 @@ function getSavedTheme() {
       return savedTheme;
     }
   } catch (error) {
-    console.warn("Theme preference could not be read:", error);
+    console.warn(
+      "LEARNOVA: Theme preference could not be read:",
+      error
+    );
   }
 
   return LEARNOVA.defaultTheme;
@@ -36,31 +60,29 @@ function updateThemeButtons(theme) {
   document.querySelectorAll(
     "#themeToggle, #theme-toggle, .theme-toggle, [data-theme-toggle]"
   ).forEach((button) => {
+    const isDark = theme === "dark";
+
     button.setAttribute(
       "aria-label",
-      theme === "dark"
-        ? "Switch to light theme"
-        : "Switch to dark theme"
+      isDark ? "Switch to light theme" : "Switch to dark theme"
     );
 
     button.setAttribute(
       "title",
-      theme === "dark"
-        ? "Switch to light theme"
-        : "Switch to dark theme"
+      isDark ? "Switch to light theme" : "Switch to dark theme"
     );
 
     button.setAttribute(
       "aria-pressed",
-      String(theme === "dark")
+      String(isDark)
     );
 
     const icon = button.querySelector("[data-theme-icon]");
 
     if (icon) {
-      icon.textContent = theme === "dark" ? "☼" : "☾";
+      icon.textContent = isDark ? "☼" : "☾";
     } else if (button.children.length === 0) {
-      button.textContent = theme === "dark" ? "☼" : "☾";
+      button.textContent = isDark ? "☼" : "☾";
     }
   });
 }
@@ -80,36 +102,51 @@ function applyTheme(theme) {
       selectedTheme
     );
   } catch (error) {
-    console.warn("Theme preference could not be saved:", error);
+    console.warn(
+      "LEARNOVA: Theme preference could not be saved:",
+      error
+    );
   }
 
   updateThemeButtons(selectedTheme);
+
+  document.dispatchEvent(
+    new CustomEvent("learnova:themechange", {
+      detail: {
+        theme: selectedTheme
+      }
+    })
+  );
 }
 
 function initialiseTheme() {
   applyTheme(getSavedTheme());
 
-  document.addEventListener("click", function (event) {
-    const target = event.target;
+  document.addEventListener(
+    "click",
+    function (event) {
+      const target = event.target;
 
-    if (!(target instanceof Element)) return;
+      if (!(target instanceof Element)) return;
 
-    const button = target.closest(
-      "#themeToggle, #theme-toggle, .theme-toggle, [data-theme-toggle]"
-    );
+      const button = target.closest(
+        "#themeToggle, #theme-toggle, .theme-toggle, [data-theme-toggle]"
+      );
 
-    if (!button) return;
+      if (!button) return;
 
-    event.preventDefault();
-    event.stopImmediatePropagation();
+      event.preventDefault();
+      event.stopImmediatePropagation();
 
-    const currentTheme =
-      document.documentElement.getAttribute("data-theme") || "dark";
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme") || "dark";
 
-    applyTheme(
-      currentTheme === "dark" ? "light" : "dark"
-    );
-  }, true);
+      applyTheme(
+        currentTheme === "dark" ? "light" : "dark"
+      );
+    },
+    true
+  );
 }
 
 /* =========================================================
@@ -163,13 +200,10 @@ function initialiseMobileMenu() {
       document.getElementById("mobileMenu") ||
       document.getElementById("mobile-menu");
 
-    const hasNavigation = Boolean(
-      navigation || mobileMenu
-    );
-
-    if (!hasNavigation) return;
+    if (!navigation && !mobileMenu) return;
 
     button.setAttribute("aria-expanded", "false");
+
     button.setAttribute(
       "aria-label",
       "Open navigation menu"
@@ -233,13 +267,13 @@ function initialiseMobileMenu() {
 
     document.addEventListener("click", function (event) {
       if (
-        button.getAttribute("aria-expanded") !== "true" ||
-        button.contains(event.target)
+        button.getAttribute("aria-expanded") !== "true"
       ) {
         return;
       }
 
       if (
+        button.contains(event.target) ||
         navigation?.contains(event.target) ||
         mobileMenu?.contains(event.target)
       ) {
@@ -306,33 +340,32 @@ function initialiseKeyboardNavigation() {
    ========================================================= */
 
 /*
-  The actual Three.js engine is loaded separately by:
+  Three.js is loaded separately through:
 
   <script type="module" src="3d-animations.js"></script>
 
-  This function does NOT create another renderer or canvas.
+  The 3D engine creates and controls its own renderer.
 
-  It communicates with the existing engine through:
+  This file only communicates with:
+
   window.LEARNOVA3D
+
+  It does not create a second canvas or renderer.
 */
 
 function initialise3DAnimationBridge() {
+  let lastVisibilityState = document.hidden;
 
-  // Pause 3D animation when navigating away.
-  window.addEventListener("pagehide", function () {
-
+  function pauseAnimation() {
     if (
       window.LEARNOVA3D &&
       typeof window.LEARNOVA3D.pause === "function"
     ) {
       window.LEARNOVA3D.pause();
     }
+  }
 
-  });
-
-  // Resume animation when the page is restored.
-  window.addEventListener("pageshow", function () {
-
+  function resumeAnimation() {
     if (
       !document.hidden &&
       window.LEARNOVA3D &&
@@ -340,33 +373,46 @@ function initialise3DAnimationBridge() {
     ) {
       window.LEARNOVA3D.resume();
     }
+  }
 
+  window.addEventListener("pagehide", function () {
+    pauseAnimation();
   });
 
-  // Handle browser tab visibility.
-  document.addEventListener("visibilitychange", function () {
-
-    if (!window.LEARNOVA3D) return;
-
-    if (document.hidden) {
-
-      if (
-        typeof window.LEARNOVA3D.pause === "function"
-      ) {
-        window.LEARNOVA3D.pause();
-      }
-
-    } else {
-
-      if (
-        typeof window.LEARNOVA3D.resume === "function"
-      ) {
-        window.LEARNOVA3D.resume();
-      }
-
+  window.addEventListener("pageshow", function () {
+    if (!document.hidden) {
+      resumeAnimation();
     }
-
   });
+
+  document.addEventListener(
+    "visibilitychange",
+    function () {
+      if (document.hidden) {
+        pauseAnimation();
+      } else {
+        resumeAnimation();
+      }
+
+      lastVisibilityState = document.hidden;
+    }
+  );
+
+  /*
+    Handle engine initialisation after this script
+    has already loaded.
+  */
+
+  window.addEventListener(
+    "learnova3d:ready",
+    function () {
+      if (document.hidden) {
+        pauseAnimation();
+      } else {
+        resumeAnimation();
+      }
+    }
+  );
 
   console.info(
     "LEARNOVA.AI 3D animation bridge initialised."
@@ -374,32 +420,67 @@ function initialise3DAnimationBridge() {
 }
 
 /* =========================================================
-   OPTIONAL 3D SCENE CONTROL
+   3D SCENE MANAGEMENT
    ========================================================= */
 
 /*
-  Other website components can use:
+  Available scenes:
+
+  galaxy
+  neet
+  jee
+  mhtcet-pcm
+  mhtcet-pcb
+  boards
+
+  Example:
 
   LEARNOVA.switch3DScene("neet");
-  LEARNOVA.switch3DScene("jee");
-  LEARNOVA.switch3DScene("mhtcet-pcm");
-  LEARNOVA.switch3DScene("mhtcet-pcb");
-  LEARNOVA.switch3DScene("boards");
-  LEARNOVA.switch3DScene("galaxy");
 */
 
+function getSaved3DScene() {
+  try {
+    const savedScene = localStorage.getItem(
+      LEARNOVA.sceneStorageKey
+    );
+
+    if (LEARNOVA.allowedScenes.includes(savedScene)) {
+      return savedScene;
+    }
+  } catch (error) {
+    console.warn(
+      "LEARNOVA: Saved 3D scene could not be read:",
+      error
+    );
+  }
+
+  return LEARNOVA.defaultScene;
+}
+
+function save3DScene(sceneName) {
+  if (!LEARNOVA.allowedScenes.includes(sceneName)) {
+    return false;
+  }
+
+  try {
+    localStorage.setItem(
+      LEARNOVA.sceneStorageKey,
+      sceneName
+    );
+
+    return true;
+  } catch (error) {
+    console.warn(
+      "LEARNOVA: 3D scene preference could not be saved:",
+      error
+    );
+
+    return false;
+  }
+}
+
 function switchLearnova3DScene(sceneName) {
-
-  const allowedScenes = [
-    "galaxy",
-    "neet",
-    "jee",
-    "mhtcet-pcm",
-    "mhtcet-pcb",
-    "boards"
-  ];
-
-  if (!allowedScenes.includes(sceneName)) {
+  if (!LEARNOVA.allowedScenes.includes(sceneName)) {
     console.warn(
       "LEARNOVA: Invalid 3D scene:",
       sceneName
@@ -413,23 +494,56 @@ function switchLearnova3DScene(sceneName) {
     typeof window.LEARNOVA3D.switchScene !== "function"
   ) {
     console.warn(
-      "LEARNOVA 3D engine is not ready yet."
+      "LEARNOVA: 3D engine is not ready yet."
     );
 
     return false;
   }
 
-  window.LEARNOVA3D.switchScene(sceneName);
+  try {
+    window.LEARNOVA3D.switchScene(sceneName);
 
-  return true;
+    save3DScene(sceneName);
+
+    return true;
+  } catch (error) {
+    console.error(
+      "LEARNOVA: Could not switch 3D scene:",
+      error
+    );
+
+    return false;
+  }
 }
+
+/* =========================================================
+   3D SCENE API
+   ========================================================= */
+
+LEARNOVA.switch3DScene = switchLearnova3DScene;
+
+LEARNOVA.getSaved3DScene = getSaved3DScene;
+
+LEARNOVA.getAvailable3DScenes = function () {
+  return [...LEARNOVA.allowedScenes];
+};
+
+LEARNOVA.getCurrent3DScene = function () {
+  if (
+    window.LEARNOVA3D &&
+    typeof window.LEARNOVA3D.getCurrentScene === "function"
+  ) {
+    return window.LEARNOVA3D.getCurrentScene();
+  }
+
+  return getSaved3DScene();
+};
 
 /* =========================================================
    SERVICE WORKER / PWA
    ========================================================= */
 
 function initialiseServiceWorker() {
-
   if (!("serviceWorker" in navigator)) return;
 
   if (
@@ -439,40 +553,41 @@ function initialiseServiceWorker() {
     return;
   }
 
-  window.addEventListener("load", function () {
+  window.addEventListener(
+    "load",
+    function () {
+      navigator.serviceWorker
+        .register(LEARNOVA.serviceWorkerPath)
 
-    navigator.serviceWorker
-      .register(LEARNOVA.serviceWorkerPath)
+        .then((registration) => {
+          console.info(
+            "LEARNOVA.AI service worker registered:",
+            registration.scope
+          );
+        })
 
-      .then((registration) => {
-        console.info(
-          "LEARNOVA.AI service worker registered:",
-          registration.scope
-        );
-      })
-
-      .catch((error) => {
-        console.warn(
-          "Service worker registration failed:",
-          error
-        );
-      });
-
-  });
+        .catch((error) => {
+          console.warn(
+            "LEARNOVA.AI service worker registration failed:",
+            error
+          );
+        });
+    },
+    { once: true }
+  );
 }
 
 /* =========================================================
-   PUBLIC WEBSITE API
+   GLOBAL WEBSITE API
    ========================================================= */
 
-LEARNOVA.switch3DScene = switchLearnova3DScene;
+window.LEARNOVA = LEARNOVA;
 
 /* =========================================================
    WEBSITE INITIALISATION
    ========================================================= */
 
 function initialiseLearnova() {
-
   initialiseTheme();
 
   initialiseMobileMenu();
@@ -495,15 +610,12 @@ function initialiseLearnova() {
    ========================================================= */
 
 if (document.readyState === "loading") {
-
   document.addEventListener(
     "DOMContentLoaded",
     initialiseLearnova,
     { once: true }
   );
-
 } else {
-
   initialiseLearnova();
-
 }
+```
